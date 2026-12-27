@@ -1,0 +1,8 @@
+.DS_Store
+._*
+error_log
+*.log
+/log/
+/cgi-bin/
+/.well-known/
+.env

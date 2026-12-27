@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Gravit Verifier</title><meta name="robots" content="noindex">
+<style>
+:root{--bg:#fbfaf7;--ink:#14161a;--muted:#5b6170;--line:#e4e1d8;--card:#fff;--acc:#0a62a8}
+@media (prefers-color-scheme:dark){:root{--bg:#111315;--ink:#ecebe6;--muted:#a3a7b0;--line:#2a2d31;--card:#17191c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:680px;margin:0 auto;padding:40px 20px 60px}a{color:var(--acc)}
+h1{font:600 34px/1.2 Georgia,serif;margin:8px 0 10px}.muted{color:var(--muted)}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:22px}
+label{display:block;margin:0 0 14px;font-size:15px}
+input,select,textarea{display:block;width:100%;margin-top:5px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:15px inherit;font-family:inherit}
+textarea{min-height:150px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+.check{display:flex;gap:10px;align-items:flex-start}.check input{width:auto;margin-top:5px}
+button{border:0;border-radius:999px;background:var(--acc);color:#fff;font:600 16px inherit;font-family:inherit;padding:12px 24px;cursor:pointer}
+.msg{border-radius:12px;padding:14px 16px;margin-top:18px}.ok{background:#e3f1ed;color:#0f5c4e}.err{background:#fde8e8;color:#9b1c1c}
+.hp{position:absolute;left:-9999px}small{display:block;margin-top:16px}
+</style>
+<!-- share:start -->
+<meta property="og:title" content="Contact · Gravit Verifier">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gravitverifier.space/ko/contact/">
+<meta property="og:image" content="https://gravitverifier.space/share/og.png">
+<meta property="og:image:secure_url" content="https://gravitverifier.space/share/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="1440">
+<meta property="og:image:alt" content="Gravit Open Network">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://gravitverifier.space/share/og.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/share/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/share/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/share/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/share/apple-touch-icon.png">
+<!-- share:end -->
+</head><body><div class="wrap">
+<a href="/ko/">← Gravit Verifier</a>
+<h1>문의</h1>
+<p class="muted">여기에서 연락해 주세요. 모든 메시지를 읽고 이메일로 답장합니다.</p>
+<div class="msg ok" id="ok" hidden><b>감사합니다.</b> 메시지가 전송되었습니다. 이메일로 답장드리겠습니다.</div>
+<div class="msg err" id="err" hidden>이름, 유효한 이메일 주소, 메시지를 입력하고 데이터 관련 안내를 확인해 주세요.</div>
+<div class="msg err" id="errfile" hidden>첨부 파일은 5 MB 이하의 PDF여야 합니다.</div>
+<div class="msg err" id="errrate" hidden>지난 1시간 동안 고객님의 연결에서 메시지가 너무 많이 왔습니다. 나중에 다시 시도해 주세요.</div>
+<form method="post" action="/contact/send.php" enctype="multipart/form-data">
+<input type="hidden" name="t0" value=""><div class="hp" aria-hidden="true"><label>비워 두세요<input name="website2" tabindex="-1" autocomplete="off"></label></div>
+<div class="row"><label>이름 *<input name="name" required maxlength="120"></label><label>이메일 *<input type="email" name="email" required maxlength="200"></label></div>
+<div class="row"><label>조직<input name="org" maxlength="200"></label><label>주제<select name="topic"><option value="sales">영업 및 Enterprise</option><option value="billing">청구 및 결제</option><option value="api">API 및 통합</option><option value="security">보안 신고</option><option value="general">일반 문의</option></select></label></div>
+<label>메시지 *<textarea name="message" required maxlength="5000"></textarea></label>
+<label>첨부 (PDF, 최대 5 MB)<input type="file" name="file" accept="application/pdf"></label>
+<label class="check"><input type="checkbox" name="consent" value="1" required> 답변을 위해 제 메시지가 저장되는 데 동의합니다. *</label>
+<button type="submit">보내기</button>
+<small class="muted">제공하신 정보는 답변에만 사용하며 절대 공유하지 않습니다. 이 양식을 남용으로부터 보호하기 위해 각 메시지의 IP 주소를 30일간 보관한 뒤 삭제합니다. 이 사이트에는 추적이 없습니다.</small>
+</form>
+<script>document.querySelector('[name=t0]').value=Date.now();var q=location.search;
+if(q.indexOf('sent=1')>=0){ok.hidden=false;document.querySelector('form').hidden=true}
+if(q.indexOf('error=1')>=0)err.hidden=false;if(q.indexOf('error=file')>=0)errfile.hidden=false;if(q.indexOf('error=rate')>=0)errrate.hidden=false;</script>
+</div><script src="/share/gravit-family.js" defer></script>
+</body></html>

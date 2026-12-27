@@ -1,0 +1,28 @@
+# Folders without a trailing slash: redirect to https with the slash (the server's own redirect used http)
+RewriteEngine On
+# One domain: gravitverifier.online redirects to gravitverifier.space (308 keeps POST for the API)
+RewriteCond %{HTTP_HOST} ^(www\.)?gravitverifier\.online$ [NC]
+RewriteRule ^api/(.*)$ https://gravitverifier.space/api/$1 [R=308,L]
+RewriteCond %{HTTP_HOST} ^(www\.)?gravitverifier\.online$ [NC]
+RewriteRule ^(.*)$ https://gravitverifier.space/$1 [R=301,L]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(.*[^/])$ https://%{HTTP_HOST}/$1/ [R=301,L]
+
+DirectoryIndex index.html
+ErrorDocument 404 /index.html
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "DENY"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+<Files "waitlist_lib.php">
+    Require all denied
+</Files>
+
+# Archived page: not indexed
+<IfModule mod_headers.c>
+    <If "%{REQUEST_URI} =~ m#^/archive/#">
+        Header set X-Robots-Tag "noindex"
+    </If>
+</IfModule>

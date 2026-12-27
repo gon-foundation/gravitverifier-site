@@ -1,0 +1,8 @@
+RewriteEngine On
+# gravitverifier.online -> gravitverifier.space, 308 keeps the method (POST)
+RewriteCond %{HTTP_HOST} ^(www\.)?gravitverifier\.online$ [NC]
+RewriteRule ^(.*)$ https://gravitverifier.space/api/$1 [R=308,L]
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [QSA,L]

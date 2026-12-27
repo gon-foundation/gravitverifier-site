@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravit Verifier: decisions anyone can recheck</title>
+<meta name="description" content="Gravit Verifier is an open-source reference implementation (Python and Rust) that decides what a claim may be called (Verified Fact, Probabilistic Assessment or Speculative Claim) from signed, independent and fresh evidence, and records a decision anyone can reproduce.">
+<meta property="og:title" content="Gravit Verifier">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/theme.css">
+<script src="/css/theme.js"></script>
+<style>
+/* compact header: menu closer to the name, so every item fits */
+header .logo{margin-right:clamp(18px,2.2vw,36px)}
+nav ul{gap:clamp(12px,1.25vw,22px)}
+nav a{letter-spacing:.12em}
+
+.gv{--card:rgba(4,16,38,.72);--line:rgba(100,180,255,.18);--muted:rgba(200,225,255,.66);--glow:#00aaff;--glow-soft:rgba(0,170,255,.12);
+--ok:#5eead4;--warn:#fcd34d;--bad:#fca5a5;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+width:100%;max-width:1136px;font-size:17px;line-height:1.6;color:var(--text)}
+.gv a{color:var(--glow);text-underline-offset:3px}
+.gv h1,.gv h2,.gv h3{font-weight:700}
+.gv ul{padding-left:18px}
+.gv section:first-of-type{border-top:0}
+.gv a{color:var(--glow);text-underline-offset:3px}
+.gv .hero{padding:72px 0 56px;display:grid;grid-template-columns:1.2fr .9fr;gap:40px;align-items:center}
+@media(max-width:860px){.gv .hero{grid-template-columns:1fr;padding-top:44px}}
+.gv .kicker{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--glow);margin:0 0 14px}
+.gv h1{font-size:clamp(34px,5.6vw,56px);line-height:1.06;letter-spacing:-.025em;margin:0 0 20px}
+.gv h1 em{font-style:normal;color:var(--glow)}
+.gv .lead{font-size:19px;color:var(--muted);margin:0 0 26px;max-width:600px}
+.gv .btns{display:flex;gap:12px;flex-wrap:wrap}
+.gv .btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:650;font-size:15px;text-decoration:none}
+.gv .btn1{background:var(--glow);color:#00122a}
+.gv .btn1:hover{background:#4cc6ff}
+.gv .btn2{border:1.5px solid var(--line);color:var(--text)}
+.gv .btn2:hover{border-color:var(--glow)}
+.gv .states{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 0 60px var(--glow-soft)}
+.gv .state{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.gv .state:last-of-type{border-bottom:0}
+.gv .state b{font-weight:650}
+.gv .tag{font:700 11.5px var(--mono);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.gv .t-ok{background:rgba(94,234,212,.14);color:var(--ok)}
+.gv .t-warn{background:rgba(252,211,77,.14);color:var(--warn)}
+.gv .t-bad{background:rgba(252,165,165,.14);color:var(--bad)}
+.gv .t-plan{background:rgba(0,170,255,.14);color:var(--glow)}
+.gv .states p{margin:10px 4px 0;font-size:13.5px;color:var(--muted)}
+.gv section{padding:56px 0;border-top:1px solid var(--line)}
+.gv h2{font-size:clamp(26px,3.6vw,36px);line-height:1.15;letter-spacing:-.02em;margin:0 0 14px}
+.gv h3{font-size:18px;margin:0 0 8px}
+.gv p{margin:0 0 14px}
+.gv .muted{color:var(--muted)}
+.gv .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+@media(max-width:860px){.gv .grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.gv .grid{grid-template-columns:1fr}}
+.gv .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.gv .card p{color:var(--muted);font-size:15px;margin:0}
+.gv .card .rule{font:600 12px var(--mono);color:var(--glow);display:block;margin-bottom:6px}
+.gv pre{background:#000a18;border:1px solid var(--line);color:#cfe9ff;border-radius:14px;padding:14px 16px;overflow-x:auto;font:13.5px/1.55 var(--mono);margin:0 0 14px}
+.gv code{font-family:var(--mono);font-size:.9em}
+.gv table{width:100%;border-collapse:collapse;font-size:15px}
+.gv th,.gv td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.gv th{color:var(--muted);font-weight:600;font-size:13px}
+.gv .tablewrap{overflow-x:auto}
+.gv .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+@media(max-width:860px){.gv .plans{grid-template-columns:1fr}}
+.gv .plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;position:relative}
+.gv .plan .price{font-size:34px;font-weight:750;letter-spacing:-.02em;margin:6px 0 2px}
+.gv .plan .price small{font-size:15px;color:var(--muted);font-weight:400}
+.gv .plan ul{margin:14px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
+.gv .plan li{margin:5px 0}
+.gv .plan .tag{position:absolute;top:18px;right:18px}
+.gv .plans.four{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1100px){.gv .plans.four{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.gv .plans.four{grid-template-columns:1fr}}
+.gv .notice{border-left:4px solid var(--warn);background:rgba(252,211,77,.07);padding:14px 18px;border-radius:10px;margin:18px 0 0}
+.gv .correction{border-left:4px solid var(--glow);background:var(--glow-soft);padding:14px 18px;border-radius:10px;margin:14px 0}
+.gv .wl{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;max-width:760px;margin-top:8px}
+.gv .wl-field{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+.gv .wl input[type=email],.gv .wl select{background:rgba(0,10,24,.8);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px}
+.gv .wl input:focus,.gv .wl select:focus{outline:2px solid var(--glow);outline-offset:1px}
+.gv .wl-consent{grid-column:1/-1;font-size:14px;color:var(--muted);display:flex;gap:10px;align-items:flex-start}
+.gv .wl-consent input{margin-top:4px}
+.gv .wl button{grid-column:1/-1;justify-self:start;border:0;cursor:pointer;font:inherit;font-weight:650}
+.gv .wl-hp{position:absolute;left:-9999px}
+.gv .wl-ok{color:var(--ok);font-weight:600}.gv .wl-err{color:var(--bad);font-weight:600}
+@media(max-width:640px){.gv .wl{grid-template-columns:1fr}}
+
+nav li{white-space:nowrap}
+.gv .agora-line{font-size:var(--word-size,19.4px);line-height:1.5;font-weight:600;color:#fff;max-width:820px;margin:26px 0 0}
+.gv .agora-line a{color:var(--glow);text-decoration:none}.gv .agora-line a:hover{text-decoration:underline}
+.gv .agora-line em{font-style:normal;color:var(--glow)}
+
+/* ─── GRAVIT FAMILY (same strip on every Gravit site) ─── */
+.family { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 20px; margin: 0 0 18px;
+  font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
+.family a { color: var(--muted); text-decoration: none; }
+.family a:hover, .family a[aria-current] { color: #fff; }
+.family-label { color: #4fc3f7; }
+</style>
+<link rel="canonical" href="https://gravitverifier.space/ko/">
+<link rel="alternate" hreflang="de" href="https://gravitverifier.space/de/" />
+<link rel="alternate" hreflang="fr" href="https://gravitverifier.space/fr/" />
+<link rel="alternate" hreflang="it" href="https://gravitverifier.space/it/" />
+<link rel="alternate" hreflang="en" href="https://gravitverifier.space/" />
+<link rel="alternate" hreflang="es" href="https://gravitverifier.space/es/" />
+<link rel="alternate" hreflang="pt" href="https://gravitverifier.space/pt/" />
+<link rel="alternate" hreflang="pl" href="https://gravitverifier.space/pl/" />
+<link rel="alternate" hreflang="cs" href="https://gravitverifier.space/cs/" />
+<link rel="alternate" hreflang="sk" href="https://gravitverifier.space/sk/" />
+<link rel="alternate" hreflang="sl" href="https://gravitverifier.space/sl/" />
+<link rel="alternate" hreflang="sr" href="https://gravitverifier.space/sr/" />
+<link rel="alternate" hreflang="hu" href="https://gravitverifier.space/hu/" />
+<link rel="alternate" hreflang="lt" href="https://gravitverifier.space/lt/" />
+<link rel="alternate" hreflang="lv" href="https://gravitverifier.space/lv/" />
+<link rel="alternate" hreflang="et" href="https://gravitverifier.space/et/" />
+<link rel="alternate" hreflang="sv" href="https://gravitverifier.space/sv/" />
+<link rel="alternate" hreflang="no" href="https://gravitverifier.space/no/" />
+<link rel="alternate" hreflang="uk" href="https://gravitverifier.space/uk/" />
+<link rel="alternate" hreflang="be" href="https://gravitverifier.space/be/" />
+<link rel="alternate" hreflang="ru" href="https://gravitverifier.space/ru/" />
+<link rel="alternate" hreflang="ja" href="https://gravitverifier.space/ja/" />
+<link rel="alternate" hreflang="ko" href="https://gravitverifier.space/ko/" />
+<style>/* language menu (27 Nov 2026, as on gravitopennetwork.space) */
+/* language menu */
+.lang-menu { position: relative; margin-left: 18px; font-size: 13px; letter-spacing: .08em; }
+.lang-menu summary { display: flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; color: var(--muted, #9fb3c8); padding: 4px 8px; border: 1px solid rgba(120,170,255,.25); border-radius: 8px; }
+.lang-menu summary::-webkit-details-marker { display: none; }
+.lang-menu[open] summary { color: #fff; }
+.lang-menu > div { position: absolute; right: 0; top: 130%; z-index: 50; display: grid; grid-template-columns: repeat(2, max-content); gap: 4px 18px; padding: 12px 16px; background: rgba(2,12,30,.97); border: 1px solid rgba(120,170,255,.25); border-radius: 12px; }
+.lang-menu a { color: #cfe3ff; text-decoration: none; letter-spacing: 0; white-space: nowrap; }
+.lang-menu a[aria-current] { color: #fff; font-weight: 700; }
+
+</style>
+<style>/* language menu (27 Nov 2026, as on gravitopennetwork.space) */
+/* language menu */
+.lang-menu { position: relative; margin-left: 18px; font-size: 13px; letter-spacing: .08em; }
+.lang-menu summary { display: flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; color: var(--muted, #9fb3c8); padding: 4px 8px; border: 1px solid rgba(120,170,255,.25); border-radius: 8px; }
+.lang-menu summary::-webkit-details-marker { display: none; }
+.lang-menu[open] summary { color: #fff; }
+.lang-menu > div { position: absolute; right: 0; top: 130%; z-index: 50; display: grid; grid-template-columns: repeat(2, max-content); gap: 4px 18px; padding: 12px 16px; background: rgba(2,12,30,.97); border: 1px solid rgba(120,170,255,.25); border-radius: 12px; }
+.lang-menu a { color: #cfe3ff; text-decoration: none; letter-spacing: 0; white-space: nowrap; }
+.lang-menu a[aria-current] { color: #fff; font-weight: 700; }
+
+</style>
+
+<style id="l1-tiles-css">
+.l1-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:1200px;margin:0 auto 34px;padding:0 16px;box-sizing:border-box;position:relative;z-index:1}
+@media (max-width:900px){.l1-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.l1-tiles .tile{border:1px solid rgba(140,210,255,.25);border-radius:14px;padding:14px 14px 10px;background:rgba(2,12,30,.62);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;min-width:0;text-align:left}
+.l1-tiles .tile:hover{transform:translateY(-4px);border-color:rgba(140,210,255,.5);box-shadow:0 0 24px rgba(0,150,255,.25)}
+.l1-tiles .main{color:inherit;text-decoration:none;display:block}
+.l1-tiles b{display:block;color:#fff;font-size:22px}
+.l1-tiles .main span{display:block;color:rgba(200,225,255,.7);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.l1-tiles .sub{display:block;margin-top:4px;color:#4fc3f7;font-size:12px;text-decoration:none;overflow-wrap:anywhere}.l1-tiles .sub:hover{text-decoration:underline}
+.l1-tiles .spark{width:100%;height:44px;display:block;margin-top:8px;overflow:visible}
+.spark .ln{fill:none;stroke:#4fc3f7;stroke-width:1.6}.spark .ln.plan{stroke-dasharray:3 4;opacity:.7}
+.spark .dot{fill:#4fc3f7;stroke:#020c1e;stroke-width:1.5}.spark .dot.hollow{fill:#020c1e;stroke:#4fc3f7}.spark .hit{fill:transparent;cursor:pointer}.spark a:hover .dot{fill:#fff}
+.l1-tiles details{margin-top:6px;font-size:12.5px;color:rgba(200,225,255,.65)}
+.l1-tiles summary{cursor:pointer;color:#4fc3f7;font-size:12px;letter-spacing:.04em}
+.l1-tiles details table{width:100%;border-collapse:collapse;margin-top:6px;display:block;max-height:240px;overflow:auto}
+.l1-tiles td{padding:3px 6px 3px 0;border-bottom:1px solid rgba(140,210,255,.15);vertical-align:top}
+.l1-tiles td a{color:#4fc3f7}
+html[data-theme="light"] .l1-tiles .tile{background:rgba(255,255,255,.9)} html[data-theme="light"] .l1-tiles b{color:var(--text,#0a1a33)}
+html[data-theme="light"] .l1-tiles .main span,html[data-theme="light"] .l1-tiles details{color:rgba(10,30,60,.7)}
+html[data-theme="light"] .spark .dot{stroke:#fff} html[data-theme="light"] .spark .dot.hollow{fill:#fff}
+@media (prefers-reduced-motion:reduce){.l1-tiles .tile{transition:none}.l1-tiles .tile:hover{transform:none}}
+</style><style id="l1-tiles-v">.l1-tiles{width:min(1136px,calc(100vw - 32px));max-width:none;padding:0;box-sizing:border-box}</style>
+<!-- share:start -->
+<meta property="og:description" content="Gravit Verifier is an open-source reference implementation (Python and Rust) that decides what a claim may be called (Verified Fact, Probabilistic Assessment or Speculative Claim) from signed, independent and fresh evidence, and records a decision anyone can reproduce.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gravitverifier.space/ko/">
+<meta property="og:image" content="https://gravitverifier.space/share/og.png">
+<meta property="og:image:secure_url" content="https://gravitverifier.space/share/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="1440">
+<meta property="og:image:alt" content="Gravit Open Network">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://gravitverifier.space/share/og.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/share/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/share/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/share/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/share/apple-touch-icon.png">
+<!-- share:end -->
+</head>
+<body>
+<!-- Orbital background -->
+<div class="orbital-bg" aria-hidden="true">
+  <svg viewBox="0 0 900 900" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="cg" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#1a90ff" stop-opacity="0.9"/>
+        <stop offset="100%" stop-color="#0040a0" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <!-- glow center -->
+    <ellipse cx="450" cy="450" rx="90" ry="90" fill="url(#cg)" opacity="0.5"/>
+    <!-- orbital petals — 18 ellipses rotated -->
+    <g stroke="#3a9fff" stroke-width="0.8" fill="none" opacity="0.7">
+      <ellipse cx="450" cy="450" rx="60" ry="220" transform="rotate(0   450 450)"/>
+      <ellipse cx="450" cy="450" rx="60" ry="220" transform="rotate(20  450 450)"/>
+      <ellipse cx="450" cy="450" rx="60" ry="220" transform="rotate(40  450 450)"/>
+      <ellipse cx="450" cy="450" rx="60" ry="220" transform="rotate(60  450 450)"/>
+      <ellipse cx="450" cy="450" rx="60" ry="220" transform="rotate(80  450 450)"/>
+      <ellipse cx="450" cy="450" rx="60" ry="220" transform="rotate(100 450 450)"/>
+      <ellipse cx="450" cy="450" rx="60" ry="220" transform="rotate(120 450 450)"/>
+      <ellipse cx="450" cy="450" rx="60" ry="220" transform="rotate(140 450 450)"/>
+      <ellipse cx="450" cy="450" rx="60" ry="220" transform="rotate(160 450 450)"/>
+    </g>
+    <!-- spark dots -->
+    <g fill="#5bc8ff" opacity="0.85">
+      <circle cx="450" cy="230" r="2.5"/>
+      <circle cx="450" cy="670" r="2.5"/>
+      <circle cx="230" cy="450" r="2.5"/>
+      <circle cx="670" cy="450" r="2.5"/>
+      <circle cx="640" cy="260" r="2"/>
+      <circle cx="260" cy="640" r="2"/>
+      <circle cx="640" cy="640" r="2"/>
+      <circle cx="260" cy="260" r="2"/>
+      <circle cx="548" cy="236" r="1.5"/>
+      <circle cx="352" cy="664" r="1.5"/>
+      <circle cx="664" cy="548" r="1.5"/>
+      <circle cx="236" cy="352" r="1.5"/>
+      <circle cx="330" cy="248" r="1.5"/>
+      <circle cx="570" cy="652" r="1.5"/>
+    </g>
+  </svg>
+</div>
+
+<div class="page">
+  <header>
+    <a class="logo" href="https://gravitopennetwork.org/" aria-label="Gravit: home">
+    <img class="astra" src="/img/logo-gon-162.webp" srcset="/img/logo-gon-162.webp 1x, /img/logo-gon-324.webp 2x, /img/logo-gon-486.webp 3x" width="108" height="162" alt="" decoding="async" fetchpriority="high" />
+    
+    </a>
+    <nav aria-label="주 메뉴">
+      <ul>
+        <li><a href="#how">작동 방식</a></li>
+        <li><a href="#standards">보안</a></li>
+        <li><a href="/sandbox/">Sandbox</a></li>
+        <li><a href="/docs/">API</a></li>
+        <li><a href="#pilots">파일럿</a></li>
+        <li><a href="#plans">요금제</a></li>
+        <li><a href="#roadmap">다음 계획</a></li>
+        <li><a href="#start">무료 키</a></li>
+        <li><a href="#status">현황</a></li>
+      </ul>
+    </nav>
+    <details class="lang-menu"><summary aria-label="Language"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5S14.6 18.7 12 21.5M12 2.5C9.4 5.3 8.1 8.5 8.1 12s1.3 6.7 3.9 9.5"/></svg><span>KO</span></summary><div><a href="/de/" lang="de" hreflang="de">Deutsch</a><a href="/fr/" lang="fr" hreflang="fr">Français</a><a href="/it/" lang="it" hreflang="it">Italiano</a><a href="/" lang="en" hreflang="en">English</a><a href="/es/" lang="es" hreflang="es">Español</a><a href="/pt/" lang="pt" hreflang="pt">Português</a><a href="/pl/" lang="pl" hreflang="pl">Polski</a><a href="/cs/" lang="cs" hreflang="cs">Čeština</a><a href="/sk/" lang="sk" hreflang="sk">Slovenčina</a><a href="/sl/" lang="sl" hreflang="sl">Slovenščina</a><a href="/sr/" lang="sr" hreflang="sr">Српски</a><a href="/hu/" lang="hu" hreflang="hu">Magyar</a><a href="/lt/" lang="lt" hreflang="lt">Lietuvių</a><a href="/lv/" lang="lv" hreflang="lv">Latviešu</a><a href="/et/" lang="et" hreflang="et">Eesti</a><a href="/sv/" lang="sv" hreflang="sv">Svenska</a><a href="/no/" lang="no" hreflang="no">Norsk</a><a href="/uk/" lang="uk" hreflang="uk">Українська</a><a href="/be/" lang="be" hreflang="be">Беларуская</a><a href="/ru/" lang="ru" hreflang="ru">Русский</a><a href="/ja/" lang="ja" hreflang="ja">日本語</a><a href="/ko/" lang="ko" hreflang="ko" aria-current="true">한국어</a></div></details>
+  </header>
+
+  <main><div class="gv">
+
+
+<div class="hero">
+  <div>
+    <p class="kicker">오픈 소스 · Python, Rust, Go, TypeScript · v0.12.0</p>
+    <h1>AI 증거에 대한 결정, <em>누구나 다시 확인할 수 있게.</em></h1>
+    <p class="lead">AI 에이전트가 결제하거나 대출하거나 행동하기 전에, Gravit Verifier는 그 주장을 무엇이라고 부를 수 있는지 결정합니다. 서명되고 독립적이며 최신인 증거만이 그것을 Verified Fact로 만듭니다. 모든 결정은 누구나 우리에게 묻거나 우리를 믿지 않고도 바이트 단위로 재현할 수 있는 기록입니다.</p>
+    <p class="muted" style="font-size:14px"><b>현재 상황:</b> 참조 verifier(v0.12.0, Apache-2.0)와 호스팅 API를 이용할 수 있습니다. 공개된 레지스트리 키는 모두 테스트 키이며, 운영 키 세리머니는 아직 열리지 않았습니다. 고객사 운영 환경 배포도 아직 없습니다. <a href="#status">전체 현황</a></p>
+    <div class="btns"><a class="btn btn1" href="#start">무료 API 키 받기</a><a class="btn btn2" href="#plans">요금제</a><a class="btn btn2" href="/sandbox/">샌드박스 사용해 보기</a></div>
+  </div>
+  <div class="states">
+    <div class="state"><b>Verified Fact</b><span class="tag t-ok">독립 · 서명됨 · 최신</span></div>
+    <div class="state"><b>Probabilistic Assessment</b><span class="tag t-warn">단서일 뿐 증명이 아님</span></div>
+    <div class="state"><b>Speculative Claim</b><span class="tag t-bad">충분한 증거 없음</span></div>
+    <p>주장은 결코 증거를 넘어 격상되지 않습니다. 그 이상을 요구하는 주장은 이유가 기록된 <code>DEGRADED</code>를 받습니다.</p>
+  </div>
+</div>
+
+<!-- 5 Dec 2026: first layer = six tiles; the sections open on click -->
+<div class="l1"><a href="#plans"><div class="ic"></div><div class="t">요금제</div><div class="d">무료로 시작하고, 더 필요하면 Pro와 Enterprise로.</div><div class="m">요금제 보기 →</div></a><a href="#how"><div class="ic"></div><div class="t">결정 방식</div><div class="d">규칙, 상태, 그리고 Verified Fact의 조건.</div><div class="m">읽기 →</div></a><a href="#try"><div class="ic"></div><div class="t">직접 해 보고 우리를 확인하세요</div><div class="d">브라우저 속 샌드박스, 오프라인으로 확인하는 영수증.</div><div class="m">사용해 보기 →</div></a><a href="#standards"><div class="ic"></div><div class="t">보안과 표준</div><div class="d">IETF 초안, 서명된 영수증, 공개 테스트 벡터.</div><div class="m">읽기 →</div></a><a href="#pilots"><div class="ic"></div><div class="t">파일럿</div><div class="d">파트너와 함께 테스트하는 것.</div><div class="m">읽기 →</div></a><a href="#start"><div class="ic"></div><div class="t">무료 API 키</div><div class="d">월 1,000회 확인, 1분 만에 이메일로.</div><div class="m">키 받기 →</div></a></div>
+<section id="plans">
+  <h2>요금제</h2>
+  <p class="muted">verifier는 오픈 소스(Apache-2.0)이며 직접 무료로 운영할 수 있습니다. 호스팅 서비스는 1분 만에 무료로 시작하며, 더 필요할 때 언제든 업그레이드할 수 있습니다. <b>확인</b> 1회는 하나의 주장 또는 AI 에이전트의 한 가지 행동을 결정하는 API 호출 1회입니다. 가격은 30일 기준 스위스 프랑이며, 스테이블코인 USDC 또는 USDT, 또는 비트코인으로 재단의 자체 지갑에 직접 지불합니다. 부가가치세는 부과되지 않습니다(재단은 스위스 협회로서 부가가치세 등록이 되어 있지 않습니다).</p>
+  <div class="plans four">
+    <div class="plan"><h3>Free</h3><div class="price">CHF 0</div>
+      <p class="muted" style="margin:4px 0 0;font-size:14px">사용해 보려는 개발자용</p>
+      <ul><li>월 <b>1,000회 확인</b></li><li>아래 <a href="#included">모든 요금제에 포함</a>에 나열된 모든 것</li>
+        <li>명령 하나로 설치하는 SDK: <a href="https://pypi.org/project/gravit-verifier-client/">Python</a> 및 <a href="https://www.npmjs.com/package/gravit-verifier-client">TypeScript</a>, <a href="/docs/">5분 빠른 시작</a> 포함</li><li>커뮤니티 지원</li></ul>
+      <a class="btn btn2" href="#start" style="margin-top:14px">무료 키 받기</a></div>
+    <div class="plan" style="border-color:var(--glow)"><h3>Pro</h3><div class="price">CHF 7 <small>/ 30일</small></div>
+      <p class="muted" style="margin:0;font-size:12.5px">약 USD 8.50 / EUR 7.55</p>
+      <p style="margin:10px 0 0;font-size:14.5px"><span class="tag t-ok">출시 가격</span> 연간 결제: <b>월 CHF 5</b>, 연 CHF 60 (29 % 절약)</p>
+      <p class="muted" style="margin:4px 0 0;font-size:14px">AI 에이전트로 구축하고 테스트하는 팀용</p>
+      <ul><li>월 <b>100,000회 확인</b></li><li>Free의 모든 것</li><li>verifier를 만드는 사람들의 우선 이메일 지원</li>
+        <li>첫 Capability Gate 정책 작성 지원</li></ul>
+      <a class="btn btn1" href="/docs/#buy" style="margin-top:14px">Pro 구매</a></div>
+    <div class="plan"><h3>Enterprise</h3><div class="price">CHF 150 <small>/ 30일</small></div>
+      <p class="muted" style="margin:0;font-size:12.5px">약 USD 182 / EUR 162</p>
+      <p style="margin:10px 0 0;font-size:14.5px"><span class="tag t-ok">출시 가격</span> 연간 결제: <b>월 CHF 120</b>, 연 CHF 1,440 (20 % 절약)</p>
+      <p class="muted" style="margin:4px 0 0;font-size:14px">verifier를 평가하는 규제 대상 팀용 (파일럿 사용, 키 세리머니 전까지 테스트 레지스트리)</p>
+      <ul><li>월 <b>10,000,000회 확인</b></li><li>Pro의 모든 것</li>
+        <li>적합성 테스트: 공개된 테스트 벡터를 고객의 자체 구현에 실행하고 서명된 보고서를 드립니다</li>
+        <li>고객 시스템과의 통합 지원</li></ul>
+      <a class="btn btn1" href="/docs/#buy" style="margin-top:14px">Enterprise 구매</a></div>
+    <div class="plan"><h3>맞춤형</h3><div class="price">상담하기</div>
+      <p class="muted" style="margin:4px 0 0;font-size:14px">기관, 플랫폼, 공공기관용</p>
+      <ul><li>고객에 맞춘 물량과 조건</li><li>고객 자체 서버나 클라우드에서 운영하는 verifier</li>
+        <li>Verified Fact를 위한 독립적인 두 번째 운영자</li><li>자체 규칙 팩과 통합</li>
+        <li>규제 매핑(EU AI Act, MiCA)과 감사 지원</li><li>합의된 서비스 수준과 지정 담당자</li></ul>
+      <a class="btn btn2" href="/ko/contact/" style="margin-top:14px">영업팀 문의</a></div>
+  </div>
+
+  <h3 id="included" style="margin-top:30px">모든 요금제에 포함, Free 포함</h3>
+  <div class="plans">
+    <div class="plan"><h3 style="font-size:18px">방어할 수 있는 결정</h3>
+      <p class="muted" style="font-size:15px">모든 확인은 주장을 무엇이라고 부를 수 있는지 알려 줍니다: Verified Fact, Probabilistic Assessment 또는 Speculative Claim. 이유, 적용된 규칙, 거부된 모든 증거와 그 이유를 함께 제시합니다. 약하거나 서로 의존하는 신호는 아무리 많아도 Verified Fact가 되지 않습니다.</p></div>
+    <div class="plan"><h3 style="font-size:18px">Graviteron: 증거는 얼마나 강한가? <span class="tag t-warn">실험적</span></h3>
+      <p class="muted" style="font-size:15px">결정 옆에, 증거가 주장을 얼마나 강하게 뒷받침하는지 나타내는 0에서 1 사이의 숫자와, 그 뒤에 증거가 얼마나 있는지 나타내는 두 번째 숫자를 표시합니다. 실제 스테이블코인 시장 데이터로 테스트했습니다. 표준 <a href="https://datatracker.ietf.org/doc/draft-gravit-graviteron/">draft-gravit-graviteron-00</a>은 이 단위를 데시반 단위의 증거 가중치(튜링과 굿)로 정의합니다. 서비스는 아직 0에서 1 형식으로 표시하며 데시반으로 전환할 예정입니다. <a href="https://github.com/gon-foundation/graviteron">작동 방식</a></p></div>
+    <div class="plan"><h3 style="font-size:18px">변조를 드러내는 영수증</h3>
+      <p class="muted" style="font-size:15px">모든 응답에는 서비스가 서명하고 이전 영수증과 연결된 영수증이 붙습니다. 감사인은 우리에게 접근하지 않고 SDK로 전체 기록을 오프라인에서 확인하며, 이전 항목을 삭제하거나 바꾸면 탐지됩니다. 한 번의 호출로 모두 내보낼 수 있습니다. 영수증은 서비스가 무엇을 어떤 증거로 결정했는지 보여 줄 뿐, 주장이 참이라는 것을 보여 주지는 않습니다.</p></div>
+    <div class="plan"><h3 style="font-size:18px">눈치채지 못하게 다시 쓸 수 없는 공개 로그</h3>
+      <p class="muted" style="font-size:15px">매일 밤 모든 고객의 모든 영수증을 하나의 공개 기록으로 봉인하고, 세 곳의 독립 타임스탬프 기관(DigiCert, Sectigo, GlobalSign)이 그 시점을 확인합니다. 나중에 영수증이 삭제되거나 변경되면 그 변경은 탐지할 수 있습니다. <a href="/log/latest.json">오늘의 봉인</a> (그 <code>tree_size</code>는 지금까지 봉인된 영수증의 수입니다).</p>
+      <p class="muted" style="font-size:13px"><b>정정, 2026년 10월 26일:</b> 2026년 10월 22일부터 25일까지의 야간 봉인이 서버 이전 중에 수행되지 않았습니다. 영수증은 하나도 손실되지 않았으며, 다음 봉인이 모두 포함합니다. 이 기간에 발행된 영수증의 독립적인 시간 증명은 발행일이 아니라 중단 이후 첫 봉인의 날짜가 됩니다. 순서와 무결성은 영수증 체인이 보장합니다.</p></div>
+    <div class="plan"><h3 style="font-size:18px">AI 에이전트를 위한 Capability Gate</h3>
+      <p class="muted" style="font-size:15px">에이전트에게 무엇을 해도 되는지, 무엇이 먼저 증거를 필요로 하는지, 무엇이 금지되는지 알려 주세요. 목록에 없는 것은 모두 차단됩니다. 결제와 같은 위험한 행동은 바로 그 행동에 대한 Verified Fact가 있을 때만 통과합니다. <a href="/docs/#gate">예시 보기</a></p></div>
+    <div class="plan"><h3 style="font-size:18px">개방적이고 확인 가능</h3>
+      <p class="muted" style="font-size:15px">규칙은 IETF의 개방형 명세이고, 코드는 오픈 소스이며, 60개의 공개 테스트 벡터로 누구나 서비스가 코드대로 정확히 결정하는지 확인할 수 있습니다. <a href="/sandbox/">브라우저에서 사용해 보기</a></p></div>
+  </div>
+  <div class="correction"><b>첫해 출시 가격과 모든 고객을 위한 환불 보장.</b> 위의 연간 가격은 선불로 결제한 첫해에 적용됩니다. 유료 요금제가 맞지 않으면, 월간이든 연간이든 결제 후 30일 이내에 <a href="/ko/contact/">문의 양식</a>으로 연락해 주세요. 결제하신 통화로 전액 환불해 드립니다. 이유는 묻지 않습니다.<br><span class="muted" style="font-size:13px">USD와 EUR 금액은 2026년 10월 16일 ECB 환율 기준 근사치입니다. 결제는 항상 CHF 가격으로 합니다.</span></div>
+  <div class="notice">구매하려면 먼저 무료 키가 필요합니다: <a href="#start">1분 만에 받기</a>, 그다음 <a href="/docs/#buy">요금제 페이지</a>에서 USDC, USDT 또는 비트코인으로 결제하세요. 구매 문의: <a href="/ko/contact/">문의 양식</a>.</div>
+</section>
+
+<section id="roadmap">
+  <h2>다음 계획</h2>
+  <p class="muted">약속이 아닌 목표 날짜: 작업이 진행 중일 때 날짜를 공개하고, 바뀌면 솔직하게 알립니다.</p>
+  <div class="tablewrap"><table>
+    <tr><th>목표</th><th>내용</th></tr>
+    <tr><td><b>완료, 2026년 10월 27일</b></td><td>스테이블코인 USDC(Ethereum, Base)와 USDT(Ethereum)로 결제</td></tr>
+    <tr><td><b>완료, 2026년 10월 27일</b></td><td>TON으로 결제</td></tr>
+    <tr><td><b>연기, 날짜 추후 공지</b></td><td>스위스 프랑과 유로 스테이블코인 CHFAU, EURAU로 결제. USDC, USDT, TON과 함께 2026년 10월 29일로 계획했지만, 각 토큰의 계약과 준비금을 확인한 후에 추가하기 위해 연기했습니다.</td></tr>
+    <tr><td><b>2026년 11월</b></td><td>카드로 결제</td></tr>
+    <tr><td><b>2026년 12월</b></td><td>이 사이트에서 휴대폰과 데스크톱에 설치하는 Gravit 앱: QR 코드를 스캔해 오프라인으로 영수증 확인, verifier 샌드박스, 키, 사용량과 요금제</td></tr>
+    <tr><td><b>Q1 2027</b></td><td>App Store, Google Play, Microsoft Store, Mac App Store 출시</td></tr>
+  </table></div>
+  <h3 style="margin-top:26px">새로운 검증 서비스</h3>
+  <div class="grid">
+    <div class="card"><h3>스테이블코인 모니터</h3><p>토큰이 모든 거래소에서 액면가를 유지하는지, 공급량이 준비금과 일치하는지. 매일 확인 가능한 보고서.</p></div>
+    <div class="card"><h3>DeFi 풀 검증</h3><p>유동성 풀의 모든 스왑과 준비금을 공개 원장에서 다시 계산합니다. Solana 프로토콜에서 했던 방식 그대로입니다.</p></div>
+    <div class="card"><h3>준비금 증명 확인</h3><p>온체인 공급량을 발행자가 증명하는 준비금과 독립 운영자가 대조합니다.</p></div>
+    <div class="card"><h3>누구도 몰래 다시 쓸 수 없는 기록</h3><p>모든 기업 로그를 독립 기관의 타임스탬프로 봉인합니다. History Keeper 기반.</p></div>
+    <div class="card"><h3>AI 에이전트 감사</h3><p>인기 있는 에이전트 프레임워크를 위한 Capability Gate: 에이전트가 할 수 있는 일과, 실제로 한 일의 증명.</p></div>
+    <div class="card"><h3>회사 설립 확인</h3><p>Gravit Path: 새 회사의 서류를 제출 전에 날짜가 명시된 공식 규칙과 대조해 확인합니다.</p></div>
+  </div>
+  <h3 style="margin-top:26px">조직용, 영업팀을 통해</h3>
+  <div class="grid">
+    <div class="card"><h3>바로 실행 가능한 서버</h3><p>verifier, 영수증 로그, 두 번째 운영자가 미리 설치된 전용 서버를 하나의 패키지로 시작합니다.</p></div>
+    <div class="card"><h3>화이트 라벨</h3><p>verifier를 고객사의 브랜드로 고객에게 제공하세요. 엔진과 업데이트는 우리가 뒷받침합니다.</p></div>
+    <div class="card"><h3>통합과 교육</h3><p>verifier를 고객 시스템에 연결하고 팀을 교육합니다. <a href="/ko/contact/">문의 양식</a></p></div>
+  </div>
+</section>
+
+<section id="standards">
+  <h2>보안과 표준</h2>
+  <p class="muted">우리는 공개된 개방형 표준을 기반으로 구축하며, 어떤 표준을 어디까지 구현했는지 정확히 밝힙니다. 여기 있는 어떤 것도 인증이 아닙니다.</p>
+  <div class="tablewrap"><table>
+    <tr><th>표준</th><th>용도</th><th>현재</th></tr>
+    <tr><td><b>Ed25519</b> (RFC 8032)</td><td>모든 결정과 영수증에 서명</td><td><span class="tag t-ok">사용 중</span></td></tr>
+    <tr><td><b>SHA-256, SHA3-256</b> (FIPS 180-4, FIPS 202)</td><td>입력과 결정의 지문</td><td><span class="tag t-ok">사용 중</span></td></tr>
+    <tr><td><b>Certificate Transparency 머클 트리</b> (RFC 9162)</td><td>포함 증명이 있는 공개 영수증 로그</td><td><span class="tag t-ok">사용 중</span></td></tr>
+    <tr><td><b>신뢰할 수 있는 타임스탬프</b> (RFC 3161)</td><td>세 곳의 독립 기관이 찍는 일일 로그 루트</td><td><span class="tag t-ok">사용 중</span></td></tr>
+    <tr><td><b>양자내성 키 교환 ML-KEM</b> (NIST FIPS 203)</td><td>이 사이트와 API 연결은 하이브리드 X25519MLKEM768을 사용하는 TLS 1.3을 쓸 예정입니다</td><td><span class="tag t-plan">예정</span></td></tr>
+    <tr><td><b>양자내성 서명 ML-DSA</b> (NIST FIPS 204)</td><td>모든 결정에 Ed25519와 나란히 두 번째 서명을 붙여, 둘 다 유효할 때만 결과가 유효합니다</td><td><span class="tag t-plan">예정</span></td></tr>
+    <tr><td><b>해시 기반 서명 SLH-DSA</b> (NIST FIPS 205)</td><td>일일 로그 루트에 대한 장기 서명</td><td><span class="tag t-plan">예정</span></td></tr>
+  </table></div>
+  <p style="margin-top:16px"><b>왜 지금 양자내성인가.</b> 오늘 만드는 서명은 수십 년 후에도 확인할 수 있어야 합니다. NIST는 앞으로 몇 년에 걸쳐 오늘날 널리 쓰이는 공개키 알고리즘을 폐기할 계획이므로, 우리는 그 전에 새 양자내성 표준으로 공개 테스트 벡터와 함께 단계적으로 전환하고 있습니다.</p>
+  <p><b>개방적인 표준화 작업.</b> 우리의 검증 프로필은 IETF의 Internet-Draft(<a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/">draft-gravit-gevp</a>)입니다. 양자내성 암호와 AI 에이전트의 신원 및 보안에 관한 NIST의 작업을 따르고 있으며, 공개 의견 수렴 기간에 참여할 것입니다. 우리는 NIST와 제휴하거나 NIST의 승인을 받지 않았습니다.</p>
+</section>
+
+<section id="how">
+  <h2>결정 방식</h2>
+  <p class="muted">각 규칙은 공개되고 버전이 관리되는 바인딩입니다. 결정에는 적용한 모든 규칙이 나열됩니다.</p>
+  <div class="grid">
+    <div class="card"><span class="rule">CANON-NAL-001</span><h3>집계를 통한 세탁 없음</h3><p>약한 기록이 많아도 사실이 되지는 않습니다. 수렴은 독립적인 출처에서만 측정합니다.</p></div>
+    <div class="card"><span class="rule">CANON-IND-004 · SIG-011</span><h3>독립성</h3><p>기록은 등록되고 폐기되지 않은 키로 서명된 경우에만 계산됩니다. 한 운영자의 모든 키는 하나의 출처로 계산됩니다.</p></div>
+    <div class="card"><span class="rule">신뢰 루트</span><h3>5개 중 3개로 서명된 레지스트리</h3><p>검증자 레지스트리는 5개의 루트 키 중 최소 3개가 서명한 경우에만 받아들여집니다.</p></div>
+    <div class="card"><span class="rule">CANON-FRS-005</span><h3>최신성</h3><p>선언된 정책에 따라, 오래되었거나 미래이거나 형식이 잘못된 타임스탬프는 결과를 낮춥니다.</p></div>
+    <div class="card"><span class="rule">CANON-RES-012</span><h3>서명된 판정이 계산됨</h3><p>"확인 실패"로 서명된 기록은 Verified Fact를 막고, "판정 없음"은 지지가 아닙니다. v0.6.0에 추가.</p></div>
+    <div class="card"><span class="rule">decision_id</span><h3>재현 가능한 기록</h3><p>내용으로 주소 지정: 같은 입력은 어떤 기기에서든 Python과 Rust에서 같은 결정을 냅니다.</p></div>
+  </div>
+</section>
+
+<section id="try">
+  <h2>직접 해 보고 우리를 확인하세요</h2>
+  <p>가장 빠른 방법: <a href="/sandbox/">샌드박스</a>를 여세요. verifier가 브라우저에서 실행되며, 예시와 함께 60개의 테스트 벡터를 내 기기에서 모두 다시 확인하는 버튼이 있습니다.</p>
+  <p class="muted">깨끗한 사본에서 검증 스택의 모든 공개 수치를 재현하세요 (Python ≥ 3.10):</p>
+<pre><code>git clone https://github.com/gon-foundation/gravit-eval-pack
+cd gravit-eval-pack
+make eval        # 60 of 60 test vectors, adversarial benchmark, Sybil experiment</code></pre>
+  <p class="muted">또는 verifier로 하나의 산출물을 직접 결정하세요:</p>
+<pre><code>git clone https://github.com/gon-foundation/verifier
+cd verifier && pip install -e .
+gravit-verify examples/artifact_signed.json --bindings-dir bindings \
+    --registry tests/golden/registry.json --trust-root tests/golden/trust_root.json --pretty --explain</code></pre>
+  <p class="agora-line">verifier에 대한 우리 자신의 주장은, 주장을 확인하는 독립적인 공공 광장 <a href="https://agoranet.work/">agoranet.work</a>에 외부 확인을 위해 올려 두었습니다. <em>결과가 어떻든 그곳에 영수증을 보내 주세요.</em></p>
+</section>
+
+<section id="pilots">
+  <h2>파일럿</h2>
+  <p class="muted">verifier가 실제 용도에 어떻게 맞는지 보여 주기 위해 Gravit Open Network Foundation이 작성한 개념 증명 코드입니다. 따로 명시하지 않는 한, 언급된 기업은 이 코드를 승인하지 않았습니다.</p>
+  <div class="tablewrap"><table>
+    <tr><th>파일럿</th><th>보여 주는 것</th><th>현황</th><th>코드</th></tr>
+    <tr><td>SAFR v1.1 참조 어댑터</td><td>에이전트 결제를 위한 실행 중 거버넌스(MAS BuildFin.ai SAFR 프레임워크): 독립적으로 뒷받침된 행동 기록과 오프라인에서 감사할 수 있는 로그. MAS의 승인이 아닙니다.</td><td><span class="tag t-ok">VERIFIER 기반</span></td><td><a href="https://github.com/gon-foundation/gravit-safr-adapter">gravit-safr-adapter</a></td></tr>
+    <tr><td>스테이블코인을 통한 AI 에이전트 결제 (AllUnity)</td><td>CHFAU, EURAU 또는 SEKAU로 하는 에이전트의 x402 결제는 바로 이 결제에 묶인 독립 운영자의 서명된 증명이 있을 때만 정산됩니다.</td><td><span class="tag t-ok">VERIFIER 기반</span></td><td><a href="https://github.com/gon-foundation/gravit-allunity-poc">gravit-allunity-poc</a></td></tr>
+    <tr><td>규제 은행 업무 (Sygnum)</td><td>에이전트의 송금 제안은 독립적이고 최신인 증명을 거친 후에야 4개의 눈 원칙에 따라 사람에게 서명 요청으로 전달됩니다. CHF 100 000 이상은 운영자 3곳.</td><td><span class="tag t-ok">VERIFIER 기반</span></td><td><a href="https://github.com/gon-foundation/gravit-sygnum-poc">gravit-sygnum-poc</a></td></tr>
+    <tr><td>예측 시장 담보 (DWF)</td><td>예측 시장 포지션에 대한 대출은 오라클로 뒷받침된 가격에서만 이루어집니다. 이 저장소에 있던 이전의 "Solana에서 운영 중" 문구는 계획이었습니다: <a href="https://github.com/gon-foundation/gravit-dwf-poc/blob/main/CORRECTION.md">정정</a>.</td><td><span class="tag t-warn">검토 중</span></td><td><a href="https://github.com/gon-foundation/gravit-dwf-poc">gravit-dwf-poc</a></td></tr>
+    <tr><td>마켓 메이킹 (EasyMM)</td><td>호가 결정 전에 verifier가 시장 증거를 확인합니다.</td><td><span class="tag t-warn">검토 중</span></td><td><a href="https://github.com/gon-foundation/gravit-easymm-poc">gravit-easymm-poc</a></td></tr>
+    <tr><td>BNPL 신용 (Yumi)</td><td>신용 심사 입력을 확인하기 위한 구상. 현재 verifier 이전에 작성되었으며 그것을 기반으로 하지 않습니다.</td><td><span class="tag t-bad">초기 구상</span></td><td><a href="https://github.com/gon-foundation/gravit-yumi-poc">gravit-yumi-poc</a></td></tr>
+    <tr><td>여러 언어 모델을 쓰는 에이전트 (Grok)</td><td>여러 언어 모델의 답변을 증거로 다루기 위한 구상. 현재 verifier 이전에 작성되었으며 그것을 기반으로 하지 않습니다.</td><td><span class="tag t-bad">초기 구상</span></td><td><a href="https://github.com/gon-foundation/gravitnet-grok-poc">gravitnet-grok-poc</a></td></tr>
+  </table></div>
+  <p class="muted" style="margin-top:12px"><b>verifier 기반</b>: 공개 verifier에서 실행, 재현 가능. <b>검토 중</b>: verifier 기반 버전이 승인 대기 중. <b>초기 구상</b>: 우리가 검증하지 않은 주장이 담긴 이전 코드.</p>
+</section>
+
+
+<section id="start"><span id="waitlist"></span>
+  <h2>무료 API 키 받기</h2>
+  <p class="muted">이메일을 입력하고 한 번의 클릭으로 확인하세요. 바로 이어서 키가 이메일로 도착합니다. Free 요금제, 월 1,000회 호출. 언제든 Pro나 Enterprise로 업그레이드할 수 있습니다.</p>
+  <p class="wl-ok" id="wl-ok" hidden>거의 다 되었습니다. 이메일을 보내드렸습니다. 한 번의 클릭으로 주소를 확인하면 키가 도착합니다.</p>
+  <p class="wl-ok" id="wl-conf" hidden></p>
+  <p class="wl-err" id="wl-err" hidden>처리되지 않았습니다. 주소를 확인하고 다시 시도하시거나 <a href="/ko/contact/">문의 양식</a>으로 연락해 주세요.</p>
+  <form class="wl" method="post" action="/waitlist.php">
+    <label class="wl-field"><span>이메일</span><input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="you@company.kr"></label>
+    <label class="wl-hp" aria-hidden="true">비워 두세요 <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="wl-consent"><input type="checkbox" name="consent" value="yes" required><span>API 키 제공과 서비스의 중요한 변경 안내를 위해 Gravit Open Network Foundation이 제 이메일 주소를 저장하는 데 동의합니다. <a href="/ko/contact/">문의 양식</a>으로 언제든 삭제를 요청할 수 있습니다.</span></label>
+    <button class="btn btn1" type="submit">키 보내기</button>
+  </form>
+  <p class="muted" style="font-size:14px;margin-top:12px">이메일 주소와 가입 및 확인 날짜만 저장합니다. 추적 없음, 제3자와 공유 없음. 확인되지 않은 주소는 30일 이내에 삭제됩니다.</p>
+</section>
+
+<section id="status">
+  <h2>솔직한 현황</h2>
+  <div class="tablewrap"><table>
+    <tr><th>항목</th><th>현재</th></tr>
+    <tr><td>참조 구현, Python, Rust, Go, TypeScript, 197개 적합성 사례</td><td><span class="tag t-ok">예</span> v0.12.0, Apache-2.0</td></tr>
+    <tr><td>운영용 루트 키</td><td><span class="tag t-warn">아직 아님</span> 공개된 키는 모두 테스트 키이며, 키 세리머니는 아직 남아 있습니다</td></tr>
+    <tr><td>서명된 영수증을 갖춘 호스팅 API</td><td><span class="tag t-ok">이용 가능</span> <a href="/docs/">API</a>, 무료 키는 이메일로</td></tr>
+    <tr><td>유료 요금제</td><td><span class="tag t-ok">이용 가능</span> 2026년 10월 15일부터 비트코인으로, 2026년 10월 27일부터 USDC, USDT, TON으로 결제</td></tr>
+    <tr><td>고객사 운영 환경 배포</td><td><span class="tag t-bad">없음</span> 파일럿만</td></tr>
+    <tr><td>인증 (SOC 2 등)</td><td><span class="tag t-bad">없음</span></td></tr>
+  </table></div>
+  <div class="correction"><b>정정, 2026년 10월 13일.</b> 오늘까지 이 페이지는 99.99 % SLA와 SOC 2 / MiCAR 준수를 내세워 유료 요금제를 이용 가능한 것처럼 제공했고, verifier에 없는 기능("6D Trust Tensor", "Ω Trace", "quantum-resilient GQRVP")을 설명했으며, Revolut과 AMINA를 포함한 은행과 기업을 "통합"으로 나열했습니다. 실제로는 대부분 우리 자체의 개념 증명 코드만 있었고, Revolut과 AMINA에 대해서는 아무것도 없었습니다. 라이선스는 "Apache 2.0 with Commons Clause"로 표기되었지만 Apache-2.0입니다. 이전 페이지는 변경 없이 그대로 읽을 수 있습니다: <a href="/archive/2026-07-18/index.html">archive/2026-07-18</a>. 2026년 11월 25일에 보관 페이지에 배너 하나만 추가했습니다.</div>
+</section>
+
+  </div></main>
+
+  <!-- tiles:start -->
+<div class="l1-tiles"><div class="tile"><a class="main" href="https://github.com/gon-foundation/verifier/blob/main/conformance/README.md"><b>197/197</b><span>테스트 벡터</span></a><a class="sub" href="https://github.com/gon-foundation/verifier/blob/main/conformance/README.md">gevp-conformance 0.7 · Python · Rust · Go · TypeScript</a><svg viewBox="0 0 150 44" class="spark" role="img"><polyline class="ln" points="4.0,39.0 27.7,39.0 51.3,30.3 75.0,24.2 98.7,18.5 122.3,12.4 146.0,5.0"/><a href="https://github.com/gon-foundation/verifier/blob/main/conformance/suite-0.1.json"><circle cx="4.0" cy="39.0" r="3" class="dot"/><circle cx="4.0" cy="39.0" r="9" class="hit"><title>2026년 12월 20일 · gevp-conformance 0.1 · 119</title></circle></a><a href="https://github.com/gon-foundation/verifier/blob/main/conformance/suite-0.2.json"><circle cx="27.7" cy="39.0" r="3" class="dot"/><circle cx="27.7" cy="39.0" r="9" class="hit"><title>2026년 12월 21일 · gevp-conformance 0.2 · 119</title></circle></a><a href="https://github.com/gon-foundation/verifier/blob/main/conformance/suite-0.3.json"><circle cx="51.3" cy="30.3" r="3" class="dot"/><circle cx="51.3" cy="30.3" r="9" class="hit"><title>2026년 12월 21일 · gevp-conformance 0.3 · 139</title></circle></a><a href="https://github.com/gon-foundation/verifier/blob/main/conformance/suite-0.4.json"><circle cx="75.0" cy="24.2" r="3" class="dot"/><circle cx="75.0" cy="24.2" r="9" class="hit"><title>2026년 12월 22일 · gevp-conformance 0.4 · 153</title></circle></a><a href="https://github.com/gon-foundation/verifier/blob/main/conformance/suite-0.5.json"><circle cx="98.7" cy="18.5" r="3" class="dot"/><circle cx="98.7" cy="18.5" r="9" class="hit"><title>2026년 12월 23일 · gevp-conformance 0.5 · 166</title></circle></a><a href="https://github.com/gon-foundation/verifier/blob/main/conformance/suite-0.6.json"><circle cx="122.3" cy="12.4" r="3" class="dot"/><circle cx="122.3" cy="12.4" r="9" class="hit"><title>2026년 12월 23일 · gevp-conformance 0.6 · 180</title></circle></a><a href="https://github.com/gon-foundation/verifier/blob/main/conformance/suite-0.7.json"><circle cx="146.0" cy="5.0" r="3" class="dot"/><circle cx="146.0" cy="5.0" r="9" class="hit"><title>2026년 12월 23일 · gevp-conformance 0.7 · 197</title></circle></a></svg><details><summary>수치 보기</summary><table><tbody><tr><td>2026년 12월 20일</td><td><a href="https://github.com/gon-foundation/verifier/blob/main/conformance/suite-0.1.json">gevp-conformance 0.1</a></td><td>119</td></tr><tr><td>2026년 12월 21일</td><td><a href="https://github.com/gon-foundation/verifier/blob/main/conformance/suite-0.2.json">gevp-conformance 0.2</a></td><td>119</td></tr><tr><td>2026년 12월 21일</td><td><a href="https://github.com/gon-foundation/verifier/blob/main/conformance/suite-0.3.json">gevp-conformance 0.3</a></td><td>139</td></tr><tr><td>2026년 12월 22일</td><td><a href="https://github.com/gon-foundation/verifier/blob/main/conformance/suite-0.4.json">gevp-conformance 0.4</a></td><td>153</td></tr><tr><td>2026년 12월 23일</td><td><a href="https://github.com/gon-foundation/verifier/blob/main/conformance/suite-0.5.json">gevp-conformance 0.5</a></td><td>166</td></tr><tr><td>2026년 12월 23일</td><td><a href="https://github.com/gon-foundation/verifier/blob/main/conformance/suite-0.6.json">gevp-conformance 0.6</a></td><td>180</td></tr><tr><td>2026년 12월 23일</td><td><a href="https://github.com/gon-foundation/verifier/blob/main/conformance/suite-0.7.json">gevp-conformance 0.7</a></td><td>197</td></tr></tbody></table></details></div><div class="tile"><a class="main" href="https://github.com/gon-foundation/verifier/tree/main/reports/difftest-1b-500m-2026-12-17"><b>5억</b><span>동일한 결정</span></a><svg viewBox="0 0 150 44" class="spark" role="img"><polyline class="ln" points="4.0,39.0 8.0,16.3 14.0,12.9 74.0,10.9 88.0,8.4"/><polyline class="ln plan" points="88.0,8.4 146.0,5.0"/><a href="https://github.com/gon-foundation/verifier/pull/6"><circle cx="4.0" cy="39.0" r="3" class="dot"/><circle cx="4.0" cy="39.0" r="9" class="hit"><title>1 M · 2026년 11월 5일</title></circle></a><a href="https://github.com/gon-foundation/verifier/tree/main/reports/difftest-2026-11-07"><circle cx="8.0" cy="16.3" r="3" class="dot"/><circle cx="8.0" cy="16.3" r="9" class="hit"><title>100 M · 2026년 11월 7일</title></circle></a><a href="https://github.com/gon-foundation/verifier/tree/main/reports/difftest-ext-2026-11-10"><circle cx="14.0" cy="12.9" r="3" class="dot"/><circle cx="14.0" cy="12.9" r="9" class="hit"><title>200 M · 2026년 11월 10일</title></circle></a><a href="https://github.com/gon-foundation/verifier/tree/main/reports/difftest-ext-2026-12-10"><circle cx="74.0" cy="10.9" r="3" class="dot"/><circle cx="74.0" cy="10.9" r="9" class="hit"><title>300 M · 2026년 12월 10일</title></circle></a><a href="https://github.com/gon-foundation/verifier/tree/main/reports/difftest-1b-500m-2026-12-17"><circle cx="88.0" cy="8.4" r="3" class="dot"/><circle cx="88.0" cy="8.4" r="9" class="hit"><title>500 M · 2026년 12월 17일</title></circle></a><circle cx="146.0" cy="5.0" r="3" class="dot hollow"/><circle cx="146.0" cy="5.0" r="9" class="hit"><title>1 B · 예정</title></circle></svg><details><summary>수치 보기</summary><table><tbody><tr><td>2026년 11월 5일</td><td>1 M</td><td><a href="https://github.com/gon-foundation/verifier/pull/6">출처</a></td></tr><tr><td>2026년 11월 7일</td><td>100 M</td><td><a href="https://github.com/gon-foundation/verifier/tree/main/reports/difftest-2026-11-07">출처</a></td></tr><tr><td>2026년 11월 10일</td><td>200 M</td><td><a href="https://github.com/gon-foundation/verifier/tree/main/reports/difftest-ext-2026-11-10">출처</a></td></tr><tr><td>2026년 12월 10일</td><td>300 M</td><td><a href="https://github.com/gon-foundation/verifier/tree/main/reports/difftest-ext-2026-12-10">출처</a></td></tr><tr><td>2026년 12월 17일</td><td>500 M</td><td><a href="https://github.com/gon-foundation/verifier/tree/main/reports/difftest-1b-500m-2026-12-17">출처</a></td></tr><tr><td>예정</td><td>1 B</td><td></td></tr></tbody></table></details></div><div class="tile"><a class="main" href="https://datatracker.ietf.org/doc/draft-gravit-gevp/23/"><b>GEVP-23</b><span>IETF 초안</span></a><a class="sub" href="https://datatracker.ietf.org/doc/draft-gravit-agent-key-compromise/">+ agent-key-compromise-00</a><svg viewBox="0 0 150 44" class="spark" role="img"><polyline class="ln" points="4.0,39.0 4.9,37.8 5.8,36.6 5.8,35.4 5.8,34.1 6.7,32.9 7.6,31.7 18.6,30.5 18.6,29.3 22.2,28.1 24.9,26.9 80.5,25.6 81.4,24.4 89.6,23.2 90.5,22.0 98.7,20.8 99.6,19.6 131.4,18.4 131.4,17.1 134.2,15.9 141.4,14.7 142.4,13.5 142.4,12.3 142.4,11.1 143.3,9.9 144.2,8.6 145.1,7.4 146.0,6.2 146.0,5.0"/><a href="https://datatracker.ietf.org/doc/draft-gravit-vcp/00/"><circle cx="4.0" cy="39.0" r="3" class="dot"/><circle cx="4.0" cy="39.0" r="9" class="hit"><title>2026년 7월 20일 · draft-gravit-vcp-00</title></circle></a><a href="https://datatracker.ietf.org/doc/draft-gravit-vcp/01/"><circle cx="4.9" cy="37.8" r="3" class="dot"/><circle cx="4.9" cy="37.8" r="9" class="hit"><title>2026년 7월 21일 · draft-gravit-vcp-01</title></circle></a><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/00/"><circle cx="5.8" cy="36.6" r="3" class="dot"/><circle cx="5.8" cy="36.6" r="9" class="hit"><title>2026년 7월 22일 · draft-gravit-gevp-00</title></circle></a><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/01/"><circle cx="5.8" cy="35.4" r="3" class="dot"/><circle cx="5.8" cy="35.4" r="9" class="hit"><title>2026년 7월 22일 · draft-gravit-gevp-01</title></circle></a><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/02/"><circle cx="5.8" cy="34.1" r="3" class="dot"/><circle cx="5.8" cy="34.1" r="9" class="hit"><title>2026년 7월 22일 · draft-gravit-gevp-02</title></circle></a><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/03/"><circle cx="6.7" cy="32.9" r="3" class="dot"/><circle cx="6.7" cy="32.9" r="9" class="hit"><title>2026년 7월 23일 · draft-gravit-gevp-03</title></circle></a><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/04/"><circle cx="7.6" cy="31.7" r="3" class="dot"/><circle cx="7.6" cy="31.7" r="9" class="hit"><title>2026년 7월 24일 · draft-gravit-gevp-04</title></circle></a><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/05/"><circle cx="18.6" cy="30.5" r="3" class="dot"/><circle cx="18.6" cy="30.5" r="9" class="hit"><title>2026년 8월 5일 · draft-gravit-gevp-05</title></circle></a><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/06/"><circle cx="18.6" cy="29.3" r="3" class="dot"/><circle cx="18.6" cy="29.3" r="9" class="hit"><title>2026년 8월 5일 · draft-gravit-gevp-06</title></circle></a><a href="https://datatracker.ietf.org/doc/draft-gravit-verifiable-epistemic-decision/00/"><circle cx="22.2" cy="28.1" r="3" class="dot"/><circle cx="22.2" cy="28.1" r="9" class="hit"><title>2026년 8월 9일 · draft-gravit-veds-00</title></circle></a><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/07/"><circle cx="24.9" cy="26.9" r="3" class="dot"/><circle cx="24.9" cy="26.9" r="9" class="hit"><title>2026년 8월 12일 · draft-gravit-gevp-07</title></circle></a><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/08/"><circle cx="80.5" cy="25.6" r="3" class="dot"/><circle cx="80.5" cy="25.6" r="9" class="hit"><title>2026년 10월 12일 · draft-gravit-gevp-08</title></circle></a><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/09/"><circle cx="81.4" cy="24.4" r="3" class="dot"/><circle cx="81.4" cy="24.4" r="9" class="hit"><title>2026년 10월 13일 · draft-gravit-gevp-09</title></circle></a><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/10/"><circle cx="89.6" cy="23.2" r="3" class="dot"/><circle cx="89.6" cy="23.2" r="9" class="hit"><title>2026년 10월 22일 · draft-gravit-gevp-10</title></circle></a><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/11/"><circle cx="90.5" cy="22.0" r="3" class="dot"/><circle cx="90.5" cy="22.0" r="9" class="hit"><title>2026년 10월 23일 · draft-gravit-gevp-11</title></circle></a><a href="https://datatracker.ietf.org/doc/draft-gravit-graviteron/00/"><circle cx="98.7" cy="20.8" r="3" class="dot"/><circle cx="98.7" cy="20.8" r="9" class="hit"><title>2026년 11월 1일 · draft-gravit-graviteron-00</title></circle></a><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/12/"><circle cx="99.6" cy="19.6" r="3" class="dot"/><circle cx="99.6" cy="19.6" r="9" class="hit"><title>2026년 11월 2일 · draft-gravit-gevp-12</title></circle></a><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/13/"><circle cx="131.4" cy="18.4" r="3" class="dot"/><circle cx="131.4" cy="18.4" r="9" class="hit"><title>2026년 12월 7일 · draft-gravit-gevp-13</title></circle></a><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/14/"><circle cx="131.4" cy="17.1" r="3" class="dot"/><circle cx="131.4" cy="17.1" r="9" class="hit"><title>2026년 12월 7일 · draft-gravit-gevp-14</title></circle></a><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/15/"><circle cx="134.2" cy="15.9" r="3" class="dot"/><circle cx="134.2" cy="15.9" r="9" class="hit"><title>2026년 12월 10일 · draft-gravit-gevp-15</title></circle></a><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/16/"><circle cx="141.4" cy="14.7" r="3" class="dot"/><circle cx="141.4" cy="14.7" r="9" class="hit"><title>2026년 12월 18일 · draft-gravit-gevp-16</title></circle></a><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/17/"><circle cx="142.4" cy="13.5" r="3" class="dot"/><circle cx="142.4" cy="13.5" r="9" class="hit"><title>2026년 12월 19일 · draft-gravit-gevp-17</title></circle></a><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/18/"><circle cx="142.4" cy="12.3" r="3" class="dot"/><circle cx="142.4" cy="12.3" r="9" class="hit"><title>2026년 12월 19일 · draft-gravit-gevp-18</title></circle></a><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/19/"><circle cx="142.4" cy="11.1" r="3" class="dot"/><circle cx="142.4" cy="11.1" r="9" class="hit"><title>2026년 12월 19일 · draft-gravit-gevp-19</title></circle></a><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/20/"><circle cx="143.3" cy="9.9" r="3" class="dot"/><circle cx="143.3" cy="9.9" r="9" class="hit"><title>2026년 12월 20일 · draft-gravit-gevp-20</title></circle></a><a href="https://datatracker.ietf.org/doc/draft-gravit-agent-key-compromise/00/"><circle cx="144.2" cy="8.6" r="3" class="dot"/><circle cx="144.2" cy="8.6" r="9" class="hit"><title>2026년 12월 21일 · draft-gravit-agent-key-compromise-00</title></circle></a><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/21/"><circle cx="145.1" cy="7.4" r="3" class="dot"/><circle cx="145.1" cy="7.4" r="9" class="hit"><title>2026년 12월 22일 · draft-gravit-gevp-21</title></circle></a><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/22/"><circle cx="146.0" cy="6.2" r="3" class="dot"/><circle cx="146.0" cy="6.2" r="9" class="hit"><title>2026년 12월 23일 · draft-gravit-gevp-22</title></circle></a><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/23/"><circle cx="146.0" cy="5.0" r="3" class="dot"/><circle cx="146.0" cy="5.0" r="9" class="hit"><title>2026년 12월 23일 · draft-gravit-gevp-23</title></circle></a></svg><details><summary>수치 보기</summary><table><tbody><tr><td>2026년 7월 20일</td><td><a href="https://datatracker.ietf.org/doc/draft-gravit-vcp/00/">vcp-00</a></td></tr><tr><td>2026년 7월 21일</td><td><a href="https://datatracker.ietf.org/doc/draft-gravit-vcp/01/">vcp-01</a></td></tr><tr><td>2026년 7월 22일</td><td><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/00/">gevp-00</a></td></tr><tr><td>2026년 7월 22일</td><td><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/01/">gevp-01</a></td></tr><tr><td>2026년 7월 22일</td><td><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/02/">gevp-02</a></td></tr><tr><td>2026년 7월 23일</td><td><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/03/">gevp-03</a></td></tr><tr><td>2026년 7월 24일</td><td><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/04/">gevp-04</a></td></tr><tr><td>2026년 8월 5일</td><td><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/05/">gevp-05</a></td></tr><tr><td>2026년 8월 5일</td><td><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/06/">gevp-06</a></td></tr><tr><td>2026년 8월 9일</td><td><a href="https://datatracker.ietf.org/doc/draft-gravit-verifiable-epistemic-decision/00/">veds-00</a></td></tr><tr><td>2026년 8월 12일</td><td><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/07/">gevp-07</a></td></tr><tr><td>2026년 10월 12일</td><td><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/08/">gevp-08</a></td></tr><tr><td>2026년 10월 13일</td><td><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/09/">gevp-09</a></td></tr><tr><td>2026년 10월 22일</td><td><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/10/">gevp-10</a></td></tr><tr><td>2026년 10월 23일</td><td><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/11/">gevp-11</a></td></tr><tr><td>2026년 11월 1일</td><td><a href="https://datatracker.ietf.org/doc/draft-gravit-graviteron/00/">graviteron-00</a></td></tr><tr><td>2026년 11월 2일</td><td><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/12/">gevp-12</a></td></tr><tr><td>2026년 12월 7일</td><td><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/13/">gevp-13</a></td></tr><tr><td>2026년 12월 7일</td><td><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/14/">gevp-14</a></td></tr><tr><td>2026년 12월 10일</td><td><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/15/">gevp-15</a></td></tr><tr><td>2026년 12월 18일</td><td><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/16/">gevp-16</a></td></tr><tr><td>2026년 12월 19일</td><td><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/17/">gevp-17</a></td></tr><tr><td>2026년 12월 19일</td><td><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/18/">gevp-18</a></td></tr><tr><td>2026년 12월 19일</td><td><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/19/">gevp-19</a></td></tr><tr><td>2026년 12월 20일</td><td><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/20/">gevp-20</a></td></tr><tr><td>2026년 12월 21일</td><td><a href="https://datatracker.ietf.org/doc/draft-gravit-agent-key-compromise/00/">agent-key-compromise-00</a></td></tr><tr><td>2026년 12월 22일</td><td><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/21/">gevp-21</a></td></tr><tr><td>2026년 12월 23일</td><td><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/22/">gevp-22</a></td></tr><tr><td>2026년 12월 23일</td><td><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/23/">gevp-23</a></td></tr></tbody></table></details></div><div class="tile"><a class="main" href="https://gon.foundation/ko/#progress"><b>10</b><span>독립적 발견</span></a><svg viewBox="0 0 150 44" class="spark" role="img"><polyline class="ln" points="4.0,39.0 6.4,35.2 23.6,31.4 28.5,27.7 35.8,12.6 48.1,8.8 146.0,5.0"/><a href="https://github.com/gon-foundation/verifier/blob/main/CHANGELOG.md"><circle cx="4.0" cy="39.0" r="3" class="dot"/><circle cx="4.0" cy="39.0" r="9" class="hit"><title>2026년 10월 12일 · Iman Schrock</title></circle></a><a href="https://github.com/agoranet-work/claims/blob/main/receipts/A-004/2026-10-13-iman-schrock.json"><circle cx="6.4" cy="35.2" r="3" class="dot"/><circle cx="6.4" cy="35.2" r="9" class="hit"><title>2026년 10월 13일 · Iman Schrock</title></circle></a><circle cx="23.6" cy="31.4" r="3" class="dot"/><circle cx="23.6" cy="31.4" r="9" class="hit"><title>2026년 10월 20일 · Lars Kersten Kroehl</title></circle><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/10/"><circle cx="28.5" cy="27.7" r="3" class="dot"/><circle cx="28.5" cy="27.7" r="9" class="hit"><title>2026년 10월 22일 · Toshikatsu Oga</title></circle></a><a href="https://github.com/gon-foundation/verifier/blob/main/CHANGELOG.md"><circle cx="35.8" cy="12.6" r="3" class="dot"/><circle cx="35.8" cy="12.6" r="9" class="hit"><title>2026년 10월 25일 · Konrad Gruszka</title></circle></a><a href="https://github.com/gon-foundation/verifier/blob/main/CONFORMANCE.md"><circle cx="48.1" cy="8.8" r="3" class="dot"/><circle cx="48.1" cy="8.8" r="9" class="hit"><title>2026년 10월 30일 · James He</title></circle></a><a href="https://github.com/gon-foundation/verifier/blob/main/docs/post-quantum.md"><circle cx="146.0" cy="5.0" r="3" class="dot"/><circle cx="146.0" cy="5.0" r="9" class="hit"><title>2026년 12월 9일 · Konrad Gruszka</title></circle></a></svg><details><summary>수치 보기</summary><table><tbody><tr><td>2026년 10월 12일</td><td>Iman Schrock</td><td><a href="https://github.com/gon-foundation/verifier/blob/main/CHANGELOG.md">출처</a></td></tr><tr><td>2026년 10월 13일</td><td>Iman Schrock</td><td><a href="https://github.com/agoranet-work/claims/blob/main/receipts/A-004/2026-10-13-iman-schrock.json">출처</a></td></tr><tr><td>2026년 10월 20일</td><td>Lars Kersten Kroehl</td><td></td></tr><tr><td>2026년 10월 22일</td><td>Toshikatsu Oga</td><td><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/10/">출처</a></td></tr><tr><td>2026년 10월 25일</td><td>Konrad Gruszka (4)</td><td><a href="https://github.com/gon-foundation/verifier/blob/main/CHANGELOG.md">출처</a></td></tr><tr><td>2026년 10월 30일</td><td>James He</td><td><a href="https://github.com/gon-foundation/verifier/blob/main/CONFORMANCE.md">출처</a></td></tr><tr><td>2026년 12월 9일</td><td>Konrad Gruszka</td><td><a href="https://github.com/gon-foundation/verifier/blob/main/docs/post-quantum.md">출처</a></td></tr></tbody></table></details></div><div class="tile"><a class="main" href="https://gravitverifier.space/ko/"><b>v0.12.0</b><span>Gravit Verifier · 릴리스</span></a><a class="sub" href="https://github.com/gon-foundation/verifier">GitHub · Apache-2.0</a><svg viewBox="0 0 150 44" class="spark" role="img"><polyline class="ln" points="4.0,39.0 18.2,35.6 32.4,32.2 46.6,28.8 60.8,25.4 75.0,22.0 89.2,18.6 103.4,15.2 117.6,11.8 131.8,8.4 146.0,5.0"/><a href="https://github.com/gon-foundation/verifier/releases/tag/v0.3.1"><circle cx="4.0" cy="39.0" r="3" class="dot"/><circle cx="4.0" cy="39.0" r="9" class="hit"><title>2026년 10월 9일 · v0.3.1</title></circle></a><a href="https://github.com/gon-foundation/verifier/releases/tag/v0.4.0"><circle cx="18.2" cy="35.6" r="3" class="dot"/><circle cx="18.2" cy="35.6" r="9" class="hit"><title>2026년 10월 9일 · v0.4.0</title></circle></a><a href="https://github.com/gon-foundation/verifier/releases/tag/v0.5.0"><circle cx="32.4" cy="32.2" r="3" class="dot"/><circle cx="32.4" cy="32.2" r="9" class="hit"><title>2026년 10월 9일 · v0.5.0</title></circle></a><a href="https://github.com/gon-foundation/verifier/releases/tag/v0.6.0"><circle cx="46.6" cy="28.8" r="3" class="dot"/><circle cx="46.6" cy="28.8" r="9" class="hit"><title>2026년 10월 13일 · v0.6.0</title></circle></a><a href="https://github.com/gon-foundation/verifier/releases/tag/v0.7.0"><circle cx="60.8" cy="25.4" r="3" class="dot"/><circle cx="60.8" cy="25.4" r="9" class="hit"><title>2026년 10월 25일 · v0.7.0</title></circle></a><a href="https://github.com/gon-foundation/verifier/releases/tag/v0.8.0"><circle cx="75.0" cy="22.0" r="3" class="dot"/><circle cx="75.0" cy="22.0" r="9" class="hit"><title>2026년 12월 2일 · v0.8.0</title></circle></a><a href="https://github.com/gon-foundation/verifier/releases/tag/v0.9.0"><circle cx="89.2" cy="18.6" r="3" class="dot"/><circle cx="89.2" cy="18.6" r="9" class="hit"><title>2026년 12월 7일 · v0.9.0</title></circle></a><a href="https://github.com/gon-foundation/verifier/releases/tag/v0.9.1"><circle cx="103.4" cy="15.2" r="3" class="dot"/><circle cx="103.4" cy="15.2" r="9" class="hit"><title>2026년 12월 14일 · v0.9.1</title></circle></a><a href="https://github.com/gon-foundation/verifier/releases/tag/v0.10.0"><circle cx="117.6" cy="11.8" r="3" class="dot"/><circle cx="117.6" cy="11.8" r="9" class="hit"><title>2026년 12월 23일 · v0.10.0</title></circle></a><a href="https://github.com/gon-foundation/verifier/releases/tag/v0.11.0"><circle cx="131.8" cy="8.4" r="3" class="dot"/><circle cx="131.8" cy="8.4" r="9" class="hit"><title>2026년 12월 23일 · v0.11.0</title></circle></a><a href="https://github.com/gon-foundation/verifier/releases/tag/v0.12.0"><circle cx="146.0" cy="5.0" r="3" class="dot"/><circle cx="146.0" cy="5.0" r="9" class="hit"><title>2026년 12월 26일 · v0.12.0</title></circle></a></svg><details><summary>수치 보기</summary><table><tbody><tr><td>2026년 12월 26일</td><td><a href="https://github.com/gon-foundation/verifier/releases/tag/v0.12.0">v0.12.0</a></td></tr><tr><td>2026년 12월 23일</td><td><a href="https://github.com/gon-foundation/verifier/releases/tag/v0.11.0">v0.11.0</a></td></tr><tr><td>2026년 12월 23일</td><td><a href="https://github.com/gon-foundation/verifier/releases/tag/v0.10.0">v0.10.0</a></td></tr><tr><td>2026년 12월 14일</td><td><a href="https://github.com/gon-foundation/verifier/releases/tag/v0.9.1">v0.9.1</a></td></tr><tr><td>2026년 12월 7일</td><td><a href="https://github.com/gon-foundation/verifier/releases/tag/v0.9.0">v0.9.0</a></td></tr><tr><td>2026년 12월 2일</td><td><a href="https://github.com/gon-foundation/verifier/releases/tag/v0.8.0">v0.8.0</a></td></tr><tr><td>2026년 10월 25일</td><td><a href="https://github.com/gon-foundation/verifier/releases/tag/v0.7.0">v0.7.0</a></td></tr><tr><td>2026년 10월 13일</td><td><a href="https://github.com/gon-foundation/verifier/releases/tag/v0.6.0">v0.6.0</a></td></tr><tr><td>2026년 10월 9일</td><td><a href="https://github.com/gon-foundation/verifier/releases/tag/v0.5.0">v0.5.0</a></td></tr><tr><td>2026년 10월 9일</td><td><a href="https://github.com/gon-foundation/verifier/releases/tag/v0.4.0">v0.4.0</a></td></tr><tr><td>2026년 10월 9일</td><td><a href="https://github.com/gon-foundation/verifier/releases/tag/v0.3.1">v0.3.1</a></td></tr></tbody></table></details></div></div>
+<!-- tiles:end -->
+<footer>
+    <div class="family" aria-label="Gravit family">
+      <span class="family-label">Gravit 패밀리</span>
+      <a href="https://gon.foundation/">Foundation</a>
+      <a href="https://gravitopennetwork.org/">Network</a>
+      <a href="https://gravitverifier.space" aria-current="true">Verifier</a>
+      <a href="https://gravitpath.world/">Path</a>
+      <a href="https://github.com/gon-foundation">코드</a>
+      <a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/">표준</a>
+    </div>
+
+    <p class="footer-copy">Gravit Verifier · © 2026 Gravit Open Network Foundation, 취리히 · Apache-2.0 · 이 페이지에는 추적이 없습니다</p>
+
+    <div class="footer-socials">
+      <!-- LinkedIn -->
+      <a href="https://linkedin.com/company/gravit-open-network" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+      <!-- Telegram -->
+      <a href="https://t.me/gravitnet" target="_blank" rel="noopener" aria-label="Telegram">
+        <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.022c.242-.213-.054-.333-.373-.121l-6.869 4.326-2.96-.924c-.643-.204-.657-.643.136-.954l11.57-4.461c.538-.196 1.006.128.832.941z"/></svg>
+      </a>
+      <!-- GitHub -->
+      <a href="https://github.com/gon-foundation" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      </a>
+      <!-- X / Twitter -->
+      <a href="https://x.com/gravitopnetwork" target="_blank" rel="noopener" aria-label="X">
+        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <!-- Crunchbase -->
+      <a href="https://www.crunchbase.com/organization/gravit-open-network" target="_blank" rel="noopener" aria-label="Crunchbase">
+        <svg viewBox="0 0 24 24"><path d="M21.6 0H2.4A2.41 2.41 0 0 0 0 2.4v19.2A2.41 2.41 0 0 0 2.4 24h19.2a2.41 2.41 0 0 0 2.4-2.4V2.4A2.41 2.41 0 0 0 21.6 0zM7.045 14.465A2.11 2.11 0 0 0 9.84 13.42h1.66a3.69 3.69 0 1 1 0-1.75H9.84a2.11 2.11 0 1 0-2.795 2.795zm11.345.845a3.55 3.55 0 0 1-1.06.63 3.68 3.68 0 0 1-3.39-.38v.38h-1.51V5.37h1.5v4.11a3.74 3.74 0 0 1 1.8-.63H16a3.67 3.67 0 0 1 2.39 6.46zm-.223-2.766a2.104 2.104 0 1 1-4.207 0 2.104 2.104 0 0 1 4.207 0z"/></svg>
+      </a>
+      <!-- Medium -->
+      <a href="https://medium.com/@web_65522" target="_blank" rel="noopener" aria-label="Medium">
+        <svg viewBox="0 0 24 24"><path d="M2.01 6.02c.02-.2-.05-.39-.18-.53L.23 3.51V3.2h5.63l4.35 9.54L14.04 3.2h5.38v.31l-1.37 1.31c-.12.09-.18.24-.15.39v13.58c-.03.15.03.3.15.39l1.34 1.31v.31h-6.75v-.31l1.39-1.34c.14-.14.14-.18.14-.39V7.79L10.3 20.42h-.52L4.98 7.79v9.06c-.04.28.05.56.23.77l1.8 2.18v.31H2v-.31l1.8-2.18c.18-.21.26-.49.21-.77V6.02z"/></svg>
+      </a>
+      <!-- Substack -->
+      <a href="https://substack.com/@cibustametsi192967" target="_blank" rel="noopener" aria-label="Substack">
+        <svg viewBox="0 0 24 24"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
+      </a>
+    </div>
+
+    <div class="footer-origin">
+      <span></span>
+      <span class="flag-emoji" role="img" aria-label="Switzerland">🇨🇭</span>
+      <span>에서 전 세계로</span>
+    </div>
+  </footer>
+</div>
+<script>
+(function(){var q=location.search;if(q.indexOf('joined=1')>-1){document.getElementById('wl-ok').hidden=false;}
+if(q.indexOf('joined=0')>-1){document.getElementById('wl-err').hidden=false;}
+var m=q.match(/confirmed=(\d+)/);if(m){if(m[1]==='0'){document.getElementById('wl-err').hidden=false;}else{var c=document.getElementById('wl-conf');c.textContent='확인되었습니다. API 키를 이메일로 보내드리고 있습니다. 환영합니다!';c.hidden=false;}}})();
+</script>
+<script src="/share/gravit-family.js" defer></script>
+</body>
+</html>

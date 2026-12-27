@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravit Verifier Sandbox</title>
+<meta name="description" content="Run the Gravit Verifier in your browser. Nothing leaves your device.">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/theme.css">
+<script src="../css/theme.js"></script>
+<style>
+.sb{width:100%;max-width:1180px;color:var(--text);font-size:16px;line-height:1.55;
+  --card:rgba(4,16,38,.78);--line:rgba(100,180,255,.18);--muted:rgba(200,225,255,.66);--glow:#00aaff;
+  --ok:#5eead4;--warn:#fcd34d;--bad:#fca5a5;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.sb a{color:var(--glow)}
+.sb h1{font-size:clamp(26px,3.6vw,38px);letter-spacing:-.02em;margin:0 0 8px}
+.sb .sub{color:var(--muted);margin:0 0 18px;max-width:820px}
+.sb .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}
+.sb .pill{font:600 12px var(--mono);padding:5px 10px;border-radius:999px;background:rgba(0,170,255,.12);color:var(--glow)}
+.sb .pill.ok{background:rgba(94,234,212,.14);color:var(--ok)}.sb .pill.warn{background:rgba(252,211,77,.14);color:var(--warn)}.sb .pill.bad{background:rgba(252,165,165,.14);color:var(--bad)}
+.sb .grid{display:grid;grid-template-columns:330px 1fr;gap:18px;align-items:start}
+@media(max-width:900px){.sb .grid{grid-template-columns:1fr}}
+.sb .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.sb .panel h2{font-size:15px;margin:0 0 10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sb .ex{display:block;width:100%;text-align:left;background:transparent;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:10px 12px;margin:0 0 8px;cursor:pointer;font:inherit;font-size:14.5px}
+.sb .ex:hover,.sb .ex.on{border-color:var(--glow);background:rgba(0,170,255,.08)}
+.sb .ex small{display:block;color:var(--muted);font-size:12.5px}
+.sb .chat{display:flex;flex-direction:column;gap:14px;min-height:420px}
+.sb .msg{border-radius:18px;padding:14px 16px;max-width:100%}
+.sb .user{align-self:flex-end;background:rgba(0,170,255,.14);border:1px solid rgba(0,170,255,.35);max-width:92%}
+.sb .bot{align-self:flex-start;background:var(--card);border:1px solid var(--line);width:100%}
+.sb .who{font:600 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.sb .state{font-size:22px;font-weight:700;margin:2px 0 6px}
+.sb .reason{color:var(--muted);margin:0 0 10px}
+.sb table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 10px}
+.sb th,.sb td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.sb th{color:var(--muted);font-weight:600;font-size:12.5px}
+.sb textarea{width:100%;min-height:220px;background:#000a18;border:1px solid var(--line);color:#cfe9ff;border-radius:12px;padding:12px;font:13px/1.5 var(--mono);resize:vertical}
+.sb .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.sb .btn{display:inline-block;padding:10px 18px;border-radius:999px;font-weight:650;font-size:14.5px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.sb .btn1{background:var(--glow);color:#00122a}.sb .btn1:disabled{opacity:.45;cursor:wait}
+.sb .btn2{background:transparent;border:1.5px solid var(--line);color:var(--text)}
+.sb label.chk{font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.sb details{margin-top:8px}.sb summary{cursor:pointer;color:var(--muted);font-size:14px}
+.sb pre{background:#000a18;border:1px solid var(--line);border-radius:12px;padding:12px;overflow:auto;max-height:360px;font:12.5px/1.5 var(--mono);color:#cfe9ff}
+.sb .note{font-size:13.5px;color:var(--muted);margin-top:14px}
+
+nav li{white-space:nowrap}
+
+/* ─── GRAVIT FAMILY (same strip on every Gravit site) ─── */
+.family { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 20px; margin: 0 0 18px;
+  font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
+.family a { color: var(--muted); text-decoration: none; }
+.family a:hover, .family a[aria-current] { color: #fff; }
+.family-label { color: #4fc3f7; }
+</style>
+<link rel="canonical" href="https://gravitverifier.space/sandbox/">
+<!-- share:start -->
+<meta property="og:title" content="Gravit Verifier Sandbox">
+<meta property="og:description" content="Run the Gravit Verifier in your browser. Nothing leaves your device.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gravitverifier.space/sandbox/">
+<meta property="og:image" content="https://gravitverifier.space/share/og.png">
+<meta property="og:image:secure_url" content="https://gravitverifier.space/share/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="1440">
+<meta property="og:image:alt" content="Gravit Open Network">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://gravitverifier.space/share/og.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/share/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/share/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/share/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/share/apple-touch-icon.png">
+<!-- share:end -->
+</head>
+<body>
+<div class="orbital-bg" aria-hidden="true"></div>
+<div class="page">
+  <header>
+    <a class="logo" href="https://gravitopennetwork.org/" aria-label="Gravit Verifier">
+    <img class="astra" src="../img/logo-gon-162.webp" srcset="../img/logo-gon-162.webp 1x, ../img/logo-gon-324.webp 2x, ../img/logo-gon-486.webp 3x" width="108" height="162" alt="" decoding="async" fetchpriority="high" />
+    
+    </a>
+    <nav aria-label="Main"><ul>
+      <li><a href="../#how">How it works</a></li>
+      <li><a href="./" aria-current="page">Sandbox</a></li>
+      <li><a href="../docs/">API</a></li>
+      <li><a href="../#plans">Plans</a></li>
+      <li><a href="../#waitlist">Waitlist</a></li>
+        <li><a href="https://agoranet.work">Agoranet.work</a></li>
+    </ul></nav>
+  </header>
+
+  <main><div class="sb">
+    <h1>Sandbox</h1>
+    <p class="sub">The real Gravit Verifier runs here, in your browser. Pick an example or paste your own artifact, and see what
+      the claim may be called and why. Nothing you enter leaves your device.</p>
+    <div class="bar">
+      <span class="pill" id="st">Loading the verifier…</span>
+      <span class="pill" id="ver"></span>
+      <span class="pill warn">TEST KEYS ONLY</span>
+      <button class="btn btn2" id="selftest" disabled>Check us: run all test vectors here</button>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <h2>Examples</h2>
+        <div id="examples"></div>
+      </div>
+      <div>
+        <div class="chat" id="chat"></div>
+        <div class="panel" style="margin-top:14px">
+          <h2>Artifact</h2>
+          <textarea id="input" spellcheck="false"></textarea>
+          <div class="row">
+            <button class="btn btn1" id="run" disabled>Verify</button>
+            <label class="chk"><input type="checkbox" id="reg" checked> Use the test registry (3 of 5 test root keys)</label>
+          </div>
+          <p class="note">Records must be signed by keys in the registry to count towards a Verified Fact. The examples are signed with
+            public test keys from the verifier's test suite, so editing a signed field makes that record inadmissible: that is the point.
+            Your own keys and registry will come with the hosted plans (<a href="../#plans">planned</a>).</p>
+        </div>
+      </div>
+    </div>
+    <p class="note">Runs the verifier's Python code with <a href="https://pyodide.org">Pyodide</a>, which your browser loads from the jsDelivr CDN; what you enter stays in your browser. Source of the code shown here:
+      <a id="srclink" href="https://github.com/gon-foundation/verifier">verifier</a>. Bundle with file hashes:
+      <a href="bundle.json">bundle.json</a>.</p>
+  </div></main>
+
+  <footer>
+    <div class="family" aria-label="Gravit family">
+      <span class="family-label">Gravit family</span>
+      <a href="https://gon.foundation">Foundation</a>
+      <a href="https://gravitopennetwork.org">Network</a>
+      <a href="https://gravitverifier.space" aria-current="true">Verifier</a>
+      <a href="https://gravitpath.world">Path</a>
+      <a href="https://github.com/gon-foundation">Code</a>
+      <a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/">Standard</a>
+    </div>
+<p class="footer-copy">Gravit Verifier · © 2026 Gravit Open Network Foundation, Zurich · Apache-2.0 · No tracking on this page</p></footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script>
+const EXAMPLES = [
+  ["committed_two_strong", "Two independent operators", "Signed, strong, fresh"],
+  ["weak_aggregation_three", "Three weak records", "Weak evidence presented as a fact"],
+  ["single_high_theta", "One confident record", "A single source claims a fact"],
+  ["two_keys_one_operator", "One operator, two keys", "Looks like two sources, is one"],
+  ["tampered_theta_bad_signature", "Confidence raised after signing", "Signature no longer matches"],
+  ["result_false_contradicts", "A source signs \"check failed\"", "The claim is contradicted"],
+  ["result_null_is_no_support", "Signed without a verdict", "No verdict is not support"],
+  ["stale_by_one_second_demotes", "Evidence one second too old", "Freshness policy"],
+  ["no_registry_caps_at_prob", "No signed registry", "Verified Fact needs signed evidence"],
+];
+let py, vectors = {}, bundle;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function artifactFrom(v) {
+  return {artifact_id: v.name, claimed_state: v.claimed_state, context: v.context, evidence: v.evidence};
+}
+function pick(name) {
+  document.querySelectorAll(".ex").forEach(b => b.classList.toggle("on", b.dataset.n === name));
+  const v = vectors[name];
+  $("input").value = JSON.stringify(artifactFrom(v), null, 2);
+  $("reg").checked = v.use_registry;
+}
+function bubble(cls, who, html) {
+  const d = document.createElement("div");
+  d.className = "msg " + cls;
+  d.innerHTML = `<div class="who">${who}</div>` + html;
+  $("chat").appendChild(d);
+  d.scrollIntoView({behavior: "smooth", block: "nearest"});
+  return d;
+}
+function stateClass(s) { return s === "Verified Fact" ? "ok" : s === "Probabilistic Assessment" ? "warn" : "bad"; }
+
+async function boot() {
+  try {
+    bundle = await (await fetch("bundle.json")).json();
+    $("ver").textContent = `verifier ${bundle.verifier_tag} · ${bundle.verifier_commit.slice(0, 7)}`;
+    $("srclink").href = `${bundle.source}/tree/${bundle.verifier_tag}`;
+    for (const v of JSON.parse(bundle.files["tests/golden/vectors.json"])) vectors[v.name] = v;
+    py = await loadPyodide();
+    await py.loadPackage(["cryptography", "pyyaml"]);
+    py.FS.mkdirTree("/sb/gravit_verifier");
+    py.FS.mkdirTree("/sb/golden");
+    for (const [p, c] of Object.entries(bundle.files)) {
+      const dest = p.startsWith("gravit_verifier/") ? "/sb/" + p : "/sb/golden/" + p.split("/").pop();
+      py.FS.writeFile(dest, c);
+    }
+    await py.runPythonAsync(`
+import sys, json
+sys.path.insert(0, "/sb")
+from gravit_verifier.kernel import VerifierKernel, VerificationRequest, EvidenceRecord, EpistemicState
+from gravit_verifier.registry import TrustRoot, VerifierRegistry
+from gravit_verifier.explain import explain
+BINDINGS = json.load(open("/sb/golden/bindings.json"))
+ROOT = TrustRoot.from_file("/sb/golden/trust_root.json")
+REG = VerifierRegistry.from_file("/sb/golden/registry.json", ROOT)
+def kernel(use_registry):
+    k = VerifierKernel(REG if use_registry else None)
+    for b in BINDINGS:
+        k.load_binding(b)
+    return k
+def request(a):
+    ev = [EvidenceRecord(**{k: e.get(k, "" if k in ("key_id", "signature") else None) for k in
+          ("record_id", "theta", "result", "verifier_id", "timestamp", "provenance", "integrity_hash", "key_id", "signature")})
+          for e in a.get("evidence", [])]
+    cs = a.get("claimed_state")
+    return VerificationRequest(a["artifact_id"], EpistemicState(cs) if cs else None, ev, a.get("context", {}))
+def run(text, use_registry):
+    a = json.loads(text)
+    k = kernel(use_registry)
+    req = request(a)
+    d = k.verify(req)
+    return json.dumps({"decision": d.to_dict(), "explanation": explain(req, d, k)}, ensure_ascii=False)
+def selftest():
+    ok = 0; vs = json.load(open("/sb/golden/vectors.json"))
+    for v in vs:
+        got = kernel(v["use_registry"]).verify(request({"artifact_id": v["name"], "claimed_state": v["claimed_state"],
+              "context": v["context"], "evidence": v["evidence"]})).to_dict()
+        ok += got == v["expected"]
+    return json.dumps([ok, len(vs)])
+`);
+    $("st").textContent = "Verifier ready · runs in your browser";
+    $("st").className = "pill ok";
+    $("run").disabled = false; $("selftest").disabled = false;
+  } catch (e) {
+    $("st").textContent = "Could not load the verifier: " + e.message;
+    $("st").className = "pill bad";
+  }
+}
+
+function verify() {
+  let text = $("input").value, art;
+  try { art = JSON.parse(text); } catch (e) { bubble("bot", "Verifier", `<p class="reason">This is not valid JSON: ${esc(e.message)}</p>`); return; }
+  const n = (art.evidence || []).length;
+  bubble("user", "You", `<b>${esc(art.claimed_state || "No claim")}</b> for <code>${esc(art.artifact_id)}</code>, with ${n} evidence record${n === 1 ? "" : "s"}${$("reg").checked ? "" : ", without a registry"}.`);
+  let out;
+  try { out = JSON.parse(py.globals.get("run")(text, $("reg").checked)); }
+  catch (e) { bubble("bot", "Verifier", `<p class="reason">The artifact could not be read: ${esc(String(e.message).split("\n").slice(-2).join(" "))}</p>`); return; }
+  const d = out.decision, x = out.explanation;
+  const rules = x.rules_applied.map(r => `<tr><td><code>${esc(r.requirement_id)}</code></td><td>${esc(r.revision)}</td><td>${esc(r.title)}</td></tr>`).join("");
+  const excl = (d.excluded_evidence || []).map(e => `<li><code>${esc(e.record_id)}</code>: ${esc(e.reason)}</li>`).join("");
+  const blob = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], {type: "application/json"}));
+  bubble("bot", "Verifier", `
+    <div class="state"><span class="pill ${stateClass(d.final_epistemic_state)}">${esc(d.status)}</span> ${esc(d.final_epistemic_state || "No state")}</div>
+    <p class="reason">${esc(d.reason)}</p>
+    <p class="reason"><b>Independence:</b> ${esc(x.independence.conclusion)}</p>
+    ${excl ? `<p class="reason"><b>Not counted:</b></p><ul class="reason">${excl}</ul>` : ""}
+    <details><summary>Rules applied (${x.rules_applied.length})</summary><table><tr><th>Rule</th><th>Revision</th><th>Title</th></tr>${rules}</table></details>
+    <details><summary>Full decision record</summary><pre>${esc(JSON.stringify(out, null, 2))}</pre></details>
+    <div class="row"><a class="btn btn2" download="decision-${esc(d.decision_id)}.json" href="${blob}">Download the record</a>
+      <span class="pill">decision_id ${esc(d.decision_id)}</span></div>`);
+}
+
+function selftest() {
+  const [ok, n] = JSON.parse(py.globals.get("selftest")());
+  bubble("bot", "Verifier", `<div class="state"><span class="pill ${ok === n ? "ok" : "bad"}">${ok} of ${n}</span> test vectors reproduced in your browser</div>
+    <p class="reason">Each decision record, including its content-addressed <code>decision_id</code>, was compared byte for byte with the
+    published vectors of ${esc(bundle.verifier_tag)}. ${ok === n ? "Same result as in Python and Rust on our machines." : "Something differs: please tell us."}</p>`);
+}
+
+for (const [n, t, s] of EXAMPLES) {
+  const b = document.createElement("button");
+  b.className = "ex"; b.dataset.n = n; b.innerHTML = `${esc(t)}<small>${esc(s)}</small>`;
+  b.onclick = () => pick(n);
+  $("examples").appendChild(b);
+}
+$("run").onclick = verify;
+$("selftest").onclick = selftest;
+boot().then(() => { pick(EXAMPLES[0][0]); if (location.hash === "#autotest") { verify(); pick("result_false_contradicts"); verify(); selftest(); } });
+</script>
+<script src="/share/gravit-family.js" defer></script>
+</body>
+</html>
