@@ -1,0 +1,3 @@
+# Every change needs review from a maintainer other than its author.
+# Enforced by the "main protection" ruleset (require_code_owner_review).
+*  @gon-foundation/maintainers
