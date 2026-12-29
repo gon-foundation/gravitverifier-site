@@ -38,6 +38,25 @@ CSS = """<style>
 .gv .ev-out.ok{color:var(--ok)}
 .gv .ev-note{font-size:13.5px;color:var(--muted);margin:0}
 .gv .ev :focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.gv .ev2{padding:56px 0;border-top:1px solid var(--line)}
+.gv .ev2 h2{max-width:22em;text-wrap:balance}
+.gv .ev2>p{max-width:62ch}
+.gv .ev-q{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.gv .ev-q li{border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.gv .ev-q b{font-size:18px;line-height:1.3}
+.gv .ev-q span{color:var(--muted);font-size:15px}
+.gv .ev-q .us{background:var(--card);border:2px solid var(--glow);box-shadow:0 0 40px var(--glow-soft)}
+.gv .ev-q .us span{color:var(--glow);font-weight:650}
+.gv .ev-m{margin:26px 0 30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px}
+.gv .ev-m dt{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;font-size:20px;font-weight:700}
+.gv .ev-m code{font:500 14.5px var(--mono);color:var(--glow)}
+.gv .ev-m dd{margin:6px 0 0;color:var(--muted);max-width:52ch}
+.gv .ev-t th:not(:first-child),.gv .ev-t td:not(:first-child){width:19%}
+.gv .ev-t td:last-child{color:var(--warn);font-weight:650}
+.gv .ev-l{margin:22px 0 0;padding-left:22px;max-width:74ch}
+.gv .ev-l li{margin:0 0 12px;padding-left:4px}
+@media(max-width:860px){.gv .ev-q{grid-template-columns:repeat(2,minmax(0,1fr))}.gv .ev-m{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.gv .ev-q{grid-template-columns:minmax(0,1fr)}.gv .ev-q li{gap:4px;padding:14px 16px}.gv .ev-t{font-size:14px}.gv .ev-t th,.gv .ev-t td{padding:10px 6px;overflow-wrap:break-word}}
 @media(max-width:860px){.gv .ev{grid-template-columns:minmax(0,1fr);padding-top:40px}}
 </style>
 """
@@ -83,6 +102,39 @@ def main_block(t):
 {row('claimed', fact)}{row('supported', f'<span class="ev-level">{e["l2"]}</span>', ' class="gap" data-gap')}{row('required', fact)}    <p class="ev-out" aria-live="polite">{e['no']}</p>
     <p class="ev-note">{e['note']}</p>
   </div>
+</div>
+<div class="ev2">
+  <h2>{e['q_h']}</h2>
+  <p class="muted">{e['q_p']}</p>
+  <ol class="ev-q">
+    <li><b>{e['q1']}</b><span>{e['a1']}</span></li>
+    <li><b>{e['q2']}</b><span>{e['a2']}</span></li>
+    <li class="us"><b>{e['q3']}</b><span>{e['a3']}</span></li>
+    <li><b>{e['q4']}</b><span>{e['a4']}</span></li>
+  </ol>
+</div>
+<div class="ev2">
+  <h2>{e['m_h']}</h2>
+  <dl class="ev-m">
+    <div><dt>{e['m1']} <code>{e['m1f']}</code></dt><dd>{e['m1p']}</dd></div>
+    <div><dt>{e['m2']} <code>{e['m2f']}</code></dt><dd>{e['m2p']}</dd></div>
+  </dl>
+  <table class="ev-t">
+    <thead><tr><th scope="col">{e['th']}</th><th scope="col">{e['m1']}</th><th scope="col">{e['m2']}</th><th scope="col">{e['res']}</th></tr></thead>
+    <tbody><tr><td>{e['r1']}</td><td>1</td><td>1</td><td>{e['stop']}</td></tr>
+    <tr><td>{e['r2']}</td><td>0</td><td>1</td><td>{e['stop']}</td></tr></tbody>
+  </table>
+  <p class="ev-status">{e['steps']}</p>
+</div>
+<div class="ev2">
+  <h2>{e['l_h']}</h2>
+  <ul class="ev-l">
+    <li>{e['x1']}</li>
+    <li>{e['x2']}</li>
+    <li>{e['x3']}</li>
+    <li>{e['x4']}</li>
+    <li>{e['x5']}</li>
+  </ul>
 </div>
 </div></main>
 """

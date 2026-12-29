@@ -166,6 +166,25 @@ nav li{white-space:nowrap}
 .gv .ev-out.ok{color:var(--ok)}
 .gv .ev-note{font-size:13.5px;color:var(--muted);margin:0}
 .gv .ev :focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.gv .ev2{padding:56px 0;border-top:1px solid var(--line)}
+.gv .ev2 h2{max-width:22em;text-wrap:balance}
+.gv .ev2>p{max-width:62ch}
+.gv .ev-q{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.gv .ev-q li{border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.gv .ev-q b{font-size:18px;line-height:1.3}
+.gv .ev-q span{color:var(--muted);font-size:15px}
+.gv .ev-q .us{background:var(--card);border:2px solid var(--glow);box-shadow:0 0 40px var(--glow-soft)}
+.gv .ev-q .us span{color:var(--glow);font-weight:650}
+.gv .ev-m{margin:26px 0 30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px}
+.gv .ev-m dt{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;font-size:20px;font-weight:700}
+.gv .ev-m code{font:500 14.5px var(--mono);color:var(--glow)}
+.gv .ev-m dd{margin:6px 0 0;color:var(--muted);max-width:52ch}
+.gv .ev-t th:not(:first-child),.gv .ev-t td:not(:first-child){width:19%}
+.gv .ev-t td:last-child{color:var(--warn);font-weight:650}
+.gv .ev-l{margin:22px 0 0;padding-left:22px;max-width:74ch}
+.gv .ev-l li{margin:0 0 12px;padding-left:4px}
+@media(max-width:860px){.gv .ev-q{grid-template-columns:repeat(2,minmax(0,1fr))}.gv .ev-m{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.gv .ev-q{grid-template-columns:minmax(0,1fr)}.gv .ev-q li{gap:4px;padding:14px 16px}.gv .ev-t{font-size:14px}.gv .ev-t th,.gv .ev-t td{padding:10px 6px;overflow-wrap:break-word}}
 @media(max-width:860px){.gv .ev{grid-template-columns:minmax(0,1fr);padding-top:40px}}
 </style>
 </head>
@@ -255,6 +274,39 @@ nav li{white-space:nowrap}
     <p class="ev-out" aria-live="polite">Not executed. The evidence is one step below the requirement.</p>
     <p class="ev-note">Results of a test run of Gravit MCP Gate with test keys. Gravit does not decide whether a claim is true.</p>
   </div>
+</div>
+<div class="ev2">
+  <h2>Four questions. Gravit works on the third.</h2>
+  <p class="muted">Other tools show who the agent is, what it may do and what it did. Gravit checks what its decision is based on, before the action runs.</p>
+  <ol class="ev-q">
+    <li><b>Who is the agent?</b><span>Identity and keys</span></li>
+    <li><b>What is it allowed to do?</b><span>Access policies</span></li>
+    <li class="us"><b>What is the decision based on?</b><span>Gravit: evidence</span></li>
+    <li><b>What did it do?</b><span>Logs and receipts</span></li>
+  </ol>
+</div>
+<div class="ev2">
+  <h2>Two comparisons, because one can be gamed</h2>
+  <dl class="ev-m">
+    <div><dt>Gap <code>claimed − supported</code></dt><dd>How far the agent overstates its evidence. It is a measurement and permits nothing.</dd></div>
+    <div><dt>Shortfall <code>required − supported</code></dt><dd>How much evidence is missing for this action. The agent cannot lower the requirement.</dd></div>
+  </dl>
+  <table class="ev-t">
+    <thead><tr><th scope="col">What the agent claims</th><th scope="col">Gap</th><th scope="col">Shortfall</th><th scope="col">Result</th></tr></thead>
+    <tbody><tr><td>Verified Fact, the evidence is one step lower</td><td>1</td><td>1</td><td>Not executed</td></tr>
+    <tr><td>Less, to make the gap disappear</td><td>0</td><td>1</td><td>Not executed</td></tr></tbody>
+  </table>
+  <p class="ev-status">Counted in steps of the scale, not as a probability. Contradictions, human consent for payments and single use also decide.</p>
+</div>
+<div class="ev2">
+  <h2>What Gravit cannot do yet</h2>
+  <ul class="ev-l">
+    <li>Notice that two verifiers run on the same model. They can be wrong together and still count as two sources.</li>
+    <li>Prove independence. It rests on what the registry declares, and collusion is not detected.</li>
+    <li>Let the owner choose a level per amount. Where evidence decides, Verified Fact is always required.</li>
+    <li>Name the missing evidence. A refusal shows the claimed and the supported level, not which check to add.</li>
+    <li>Show use outside the project. All keys are test keys, no customer uses it, and there has been no external audit.</li>
+  </ul>
 </div>
 </div></main>
 <footer>

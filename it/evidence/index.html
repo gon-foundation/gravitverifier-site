@@ -166,6 +166,25 @@ nav li{white-space:nowrap}
 .gv .ev-out.ok{color:var(--ok)}
 .gv .ev-note{font-size:13.5px;color:var(--muted);margin:0}
 .gv .ev :focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.gv .ev2{padding:56px 0;border-top:1px solid var(--line)}
+.gv .ev2 h2{max-width:22em;text-wrap:balance}
+.gv .ev2>p{max-width:62ch}
+.gv .ev-q{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.gv .ev-q li{border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.gv .ev-q b{font-size:18px;line-height:1.3}
+.gv .ev-q span{color:var(--muted);font-size:15px}
+.gv .ev-q .us{background:var(--card);border:2px solid var(--glow);box-shadow:0 0 40px var(--glow-soft)}
+.gv .ev-q .us span{color:var(--glow);font-weight:650}
+.gv .ev-m{margin:26px 0 30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px}
+.gv .ev-m dt{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;font-size:20px;font-weight:700}
+.gv .ev-m code{font:500 14.5px var(--mono);color:var(--glow)}
+.gv .ev-m dd{margin:6px 0 0;color:var(--muted);max-width:52ch}
+.gv .ev-t th:not(:first-child),.gv .ev-t td:not(:first-child){width:19%}
+.gv .ev-t td:last-child{color:var(--warn);font-weight:650}
+.gv .ev-l{margin:22px 0 0;padding-left:22px;max-width:74ch}
+.gv .ev-l li{margin:0 0 12px;padding-left:4px}
+@media(max-width:860px){.gv .ev-q{grid-template-columns:repeat(2,minmax(0,1fr))}.gv .ev-m{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.gv .ev-q{grid-template-columns:minmax(0,1fr)}.gv .ev-q li{gap:4px;padding:14px 16px}.gv .ev-t{font-size:14px}.gv .ev-t th,.gv .ev-t td{padding:10px 6px;overflow-wrap:break-word}}
 @media(max-width:860px){.gv .ev{grid-template-columns:minmax(0,1fr);padding-top:40px}}
 </style>
 </head>
@@ -255,6 +274,39 @@ nav li{white-space:nowrap}
     <p class="ev-out" aria-live="polite">Non eseguita. Le prove sono un gradino sotto il requisito.</p>
     <p class="ev-note">Risultati di una prova di Gravit MCP Gate con chiavi di test. Gravit non decide se un&#x27;affermazione è vera.</p>
   </div>
+</div>
+<div class="ev2">
+  <h2>Quattro domande. Gravit lavora sulla terza.</h2>
+  <p class="muted">Altri strumenti mostrano chi è l&#x27;agente, che cosa può fare e che cosa ha fatto. Gravit verifica prima dell&#x27;azione su che cosa si basa la sua decisione.</p>
+  <ol class="ev-q">
+    <li><b>Chi è l&#x27;agente?</b><span>Identità e chiavi</span></li>
+    <li><b>Che cosa può fare?</b><span>Regole di accesso</span></li>
+    <li class="us"><b>Su che cosa si basa la decisione?</b><span>Gravit: le prove</span></li>
+    <li><b>Che cosa ha fatto?</b><span>Registri e ricevute</span></li>
+  </ol>
+</div>
+<div class="ev2">
+  <h2>Due confronti, perché uno solo si può aggirare</h2>
+  <dl class="ev-m">
+    <div><dt>Divario <code>affermato − sostenuto</code></dt><dd>Quanto l&#x27;agente sopravvaluta le sue prove. È una misura e non autorizza nulla.</dd></div>
+    <div><dt>Prove mancanti <code>richiesto − sostenuto</code></dt><dd>Quanto manca ancora per questa azione. L&#x27;agente non può abbassare il requisito.</dd></div>
+  </dl>
+  <table class="ev-t">
+    <thead><tr><th scope="col">Che cosa afferma l&#x27;agente</th><th scope="col">Divario</th><th scope="col">Prove mancanti</th><th scope="col">Risultato</th></tr></thead>
+    <tbody><tr><td>Verified Fact, le prove sono un gradino sotto</td><td>1</td><td>1</td><td>Non eseguita</td></tr>
+    <tr><td>Meno, per far sparire il divario</td><td>0</td><td>1</td><td>Non eseguita</td></tr></tbody>
+  </table>
+  <p class="ev-status">Si conta in gradini della scala, non in probabilità. Contano anche le contraddizioni, il consenso di una persona per i pagamenti e l&#x27;uso unico.</p>
+</div>
+<div class="ev2">
+  <h2>Che cosa Gravit non sa ancora fare</h2>
+  <ul class="ev-l">
+    <li>Accorgersi che due verificatori usano lo stesso modello. Possono sbagliare insieme e contare comunque come due fonti.</li>
+    <li>Dimostrare l&#x27;indipendenza. Si basa su ciò che dichiara il registro e gli accordi nascosti non vengono rilevati.</li>
+    <li>Scegliere un livello in base all&#x27;importo. Dove decidono le prove, è sempre richiesto Verified Fact.</li>
+    <li>Indicare la prova mancante. Un rifiuto mostra il livello affermato e quello sostenuto, non la verifica da aggiungere.</li>
+    <li>Mostrare un uso esterno. Tutte le chiavi sono di test, nessun cliente lo usa e non c&#x27;è stato un audit esterno.</li>
+  </ul>
 </div>
 </div></main>
 <footer>
