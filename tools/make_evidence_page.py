@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the chapter "evidence" (/evidence/ and /de/, /fr/, /it/ + evidence/).
+"""Build the chapter "evidence" (/evidence/ and /<lang>/evidence/ for all 22 languages).
 
 The shell (header, background, footer, styles) is taken from the start page of each language, so
 the chapter always looks like the site. The start pages are only read, never written.
@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HOST = "https://gravitverifier.space"
-LANGS = {"en": ("", "English"), "de": ("/de", "Deutsch"), "fr": ("/fr", "Français"), "it": ("/it", "Italiano")}
+LANGS = {"de": ("/de", "Deutsch"), "fr": ("/fr", "Français"), "it": ("/it", "Italiano"), "en": ("", "English"), "es": ("/es", "Español"), "pt": ("/pt", "Português"), "pl": ("/pl", "Polski"), "cs": ("/cs", "Čeština"), "sk": ("/sk", "Slovenčina"), "sl": ("/sl", "Slovenščina"), "sr": ("/sr", "Српски"), "hu": ("/hu", "Magyar"), "lt": ("/lt", "Lietuvių"), "lv": ("/lv", "Latviešu"), "et": ("/et", "Eesti"), "sv": ("/sv", "Svenska"), "no": ("/no", "Norsk"), "uk": ("/uk", "Українська"), "be": ("/be", "Беларуская"), "ru": ("/ru", "Русский"), "ja": ("/ja", "日本語"), "ko": ("/ko", "한국어")}
 TEXTS = json.loads((ROOT / "tools/evidence_texts.json").read_text(encoding="utf-8"))
 
 CSS = """<style>
