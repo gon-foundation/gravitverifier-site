@@ -133,7 +133,6 @@ def main_block(t):
     <li>{e['x2']}</li>
     <li>{e['x3']}</li>
     <li>{e['x4']}</li>
-    <li>{e['x5']}</li>
   </ul>
 </div>
 </div></main>
