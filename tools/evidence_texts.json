@@ -46,8 +46,7 @@
   "x1": "Notice that two verifiers run on the same model. They can be wrong together and still count as two sources.",
   "x2": "Prove independence. It rests on what the registry declares, and collusion is not detected.",
   "x3": "Let the owner choose a level per amount. Where evidence decides, Verified Fact is always required.",
-  "x4": "Name the missing evidence. A refusal shows the claimed and the supported level, not which check to add.",
-  "x5": "Show use outside the project. All keys are test keys, no customer uses it, and there has been no external audit."
+  "x4": "Show use outside the project. All keys are test keys, no customer uses it, and there has been no external audit."
  },
  "de": {
   "title": "Gravit: Nachweise, bevor ein KI-Agent handelt",
@@ -96,8 +95,7 @@
   "x1": "Erkennen, dass zwei Prüfer dasselbe Modell nutzen. Sie können gemeinsam irren und zählen trotzdem als zwei Quellen.",
   "x2": "Unabhängigkeit beweisen. Sie beruht auf den Angaben im Register, Absprachen werden nicht erkannt.",
   "x3": "Eine Stufe je nach Betrag festlegen. Wo Nachweise entscheiden, wird immer Verified Fact verlangt.",
-  "x4": "Den fehlenden Nachweis benennen. Eine Ablehnung zeigt die behauptete und die gestützte Stufe, nicht die nötige Prüfung.",
-  "x5": "Einen Einsatz ausserhalb des Projekts vorweisen. Alle Schlüssel sind Testschlüssel, kein Kunde nutzt es, und es gab kein externes Audit."
+  "x4": "Einen Einsatz ausserhalb des Projekts vorweisen. Alle Schlüssel sind Testschlüssel, kein Kunde nutzt es, und es gab kein externes Audit."
  },
  "fr": {
   "title": "Gravit : des preuves avant qu'un agent IA agisse",
@@ -146,8 +144,7 @@
   "x1": "Remarquer que deux vérificateurs utilisent le même modèle. Ils peuvent se tromper ensemble et compter quand même pour deux sources.",
   "x2": "Prouver l'indépendance. Elle repose sur les déclarations du registre, et une entente n'est pas détectée.",
   "x3": "Fixer un niveau selon le montant. Là où les preuves décident, Verified Fact est toujours exigé.",
-  "x4": "Nommer la preuve manquante. Un refus montre le niveau affirmé et le niveau étayé, pas la vérification à ajouter.",
-  "x5": "Montrer un usage extérieur. Toutes les clés sont des clés de test, aucun client ne l'utilise et il n'y a pas eu d'audit externe."
+  "x4": "Montrer un usage extérieur. Toutes les clés sont des clés de test, aucun client ne l'utilise et il n'y a pas eu d'audit externe."
  },
  "it": {
   "title": "Gravit: prove prima che un agente IA agisca",
@@ -196,7 +193,6 @@
   "x1": "Accorgersi che due verificatori usano lo stesso modello. Possono sbagliare insieme e contare comunque come due fonti.",
   "x2": "Dimostrare l'indipendenza. Si basa su ciò che dichiara il registro e gli accordi nascosti non vengono rilevati.",
   "x3": "Scegliere un livello in base all'importo. Dove decidono le prove, è sempre richiesto Verified Fact.",
-  "x4": "Indicare la prova mancante. Un rifiuto mostra il livello affermato e quello sostenuto, non la verifica da aggiungere.",
-  "x5": "Mostrare un uso esterno. Tutte le chiavi sono di test, nessun cliente lo usa e non c'è stato un audit esterno."
+  "x4": "Mostrare un uso esterno. Tutte le chiavi sono di test, nessun cliente lo usa e non c'è stato un audit esterno."
  }
 }
