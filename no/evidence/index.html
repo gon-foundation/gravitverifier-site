@@ -205,6 +205,16 @@ nav li{white-space:nowrap}
 @media(max-width:560px){.gv .ev-q{grid-template-columns:minmax(0,1fr)}.gv .ev-q li{gap:4px;padding:14px 16px}.gv .ev-t{font-size:14px}.gv .ev-t th,.gv .ev-t td{padding:10px 6px;overflow-wrap:break-word}}
 @media(max-width:860px){.gv .ev{grid-template-columns:minmax(0,1fr);padding-top:40px}}
 </style>
+<style>
+.gv .plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 40px}
+.gv .plan-grid .tag{display:inline-block;margin:0 0 12px;white-space:normal}
+.gv .plan-grid .card p{margin:0 0 10px}
+.gv .plan-grid .card p:last-child{margin-bottom:0}
+.gv .plan-grid .card b{color:var(--text)}
+@media(max-width:860px){.gv .plan-grid{grid-template-columns:1fr}}
+.gv #plan .btns{margin-top:22px}
+</style>
+<style>.gv .path{list-style:none;padding:0;margin:18px 0 26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.gv .path li{border:1px solid var(--glow);border-radius:14px;padding:12px 16px}.gv .path b{display:block;font-size:15px}.gv .path span{color:var(--muted);font-size:14.5px}@media(max-width:860px){.gv .path{grid-template-columns:minmax(0,1fr)}}</style>
 </head>
 <body>
 <!-- Orbital background -->
@@ -317,14 +327,56 @@ nav li{white-space:nowrap}
   </table>
   <p class="ev-status">Regnet i trinn på skalaen, ikke som sannsynlighet. Motsigelser, menneskelig samtykke til betalinger og engangsbruk avgjør også.</p>
 </div>
-<div class="ev2">
-  <h2>Hva Gravit ikke kan ennå</h2>
+<div class="ev2" id="plan">
+  <h2>Hva Gravit ikke kan ennå, og når det vil kunne</h2>
+  <p class="muted">Hver begrensning har en metode og en dato. Dette er måldatoer, ikke løfter. Hvis en dato flyttes, skriver vi det her.</p>
+  <p class="kicker">Veien i 2027</p><ol class="path"><li><b>Davos, 18. til 22. januar</b><span>disse fire begrensningene lukket</span></li><li><b>MWC Barcelona, 1. til 4. mars</b><span>resultater fra piloten</span></li><li><b>NVIDIA GTC, 15. til 18. mars</b><span>et verifiserbart svar fra en språkmodell</span></li></ol>
+  <div class="plan-grid">
+    <div class="card">
+      <h3>Oppdage en felles modell</h3>
+      <span class="tag t-plan">innen 10. januar 2027</span>
+      <p>To verifikatorer på samme modell kan ta feil sammen og likevel telle som to kilder.</p>
+      <p><b>Hvordan.</b> Operatørene oppgir i registeret hvilken modell hver nøkkel bruker. Nøkler på samme modell teller som én kilde, og det samme gjør nøkler uten oppgitt modell. Som neste steg måler vi, på spørsmål med kjente svar, hvor ofte ulike modeller tar feil sammen.</p>
+      <p><b>Ferdig når</b> en offentlig test viser at to signaturer på én modell ikke gir et Verified Fact.</p>
+      <p><b>Hva som gjenstår:</b> en falsk opplysning om en modell kan mistenkes ut fra like feil, men ikke alltid bevises.</p>
+    </div>
+    <div class="card">
+      <h3>Gjøre uavhengighet etterprøvbar</h3>
+      <span class="tag t-plan">innen 15. januar 2027</span>
+      <p>Uavhengighet hviler på det registeret erklærer, og samarbeid oppdages ikke.</p>
+      <p><b>Hvordan.</b> Vi publiserer hvem som eier hver operatør, hvor den kjører og hvem sine modeller og data den bruker. Operatørene bekrefter dette hvert år. De får kontrolloppgaver med kjente svar, og vi publiserer hvor feilene deres sammenfaller.</p>
+      <p><b>Ferdig når</b> hver operatør i produksjonsregisteret har en offentlig profil, og operatørene har fått de første kontrolloppgavene.</p>
+      <p><b>Hva som gjenstår:</b> uavhengighet kan ikke bevises fullt ut. Forsiktig samarbeid i ett enkelt tilfelle kan gå ubemerket hen.</p>
+    </div>
+    <div class="card">
+      <h3>Velge nivå etter beløp</h3>
+      <span class="tag t-plan">innen 12. januar 2027</span>
+      <p>Der bevis avgjør, kreves alltid Verified Fact, uansett beløp.</p>
+      <p><b>Hvordan.</b> Eieren setter trinn i policyen: opp til hvilket beløp hvilket nivå trengs, og fra hvor mange uavhengige operatører. For små beløp kan eieren godta et nivå under Verified Fact. Beløpet leses fra selve handlingen, og agenten kan ikke endre terskelen. En samlet grense per periode hindrer at en betaling deles opp. Hvis beløp eller valuta er uklart, gjelder den strengeste regelen.</p>
+      <p><b>Ferdig når</b> kode og tester for trinngrenser, oppdelte betalinger og ukjente valutaer er offentlige.</p>
+      <p><b>Hva som gjenstår:</b> eieren avgjør hvilken terskel som er fornuftig. Betalinger krever menneskelig samtykke uansett beløp.</p>
+    </div>
+    <div class="card">
+      <h3>Vise bruk utenfor prosjektet</h3>
+      <span class="tag t-plan">starter 15. januar 2027</span>
+      <p>Alle nøkler er testnøkler, ingen kunde bruker Gravit, og det har ikke vært ekstern revisjon.</p>
+      <p><b>Hvordan.</b> Innen 12. januar lager fem innehavere produksjonens rotnøkler, og minst tre må signere registeret. Fra 15. januar begynner to eksterne operatører og en pilot å arbeide. Den eksterne revisjonen starter rett etter at produksjonsnøklene er laget.</p>
+      <p><b>Ferdig når</b> produksjonsnøklene finnes, to eksterne operatører er i registeret, piloten pågår og revisorens rapport er publisert i sin helhet.</p>
+      <p><b>Hva som gjenstår:</b> en pilot som har startet, beviser ennå ikke sin verdi. Vi publiserer resultatene for seg, feil inkludert.</p>
+    </div>
+  </div>
+  <h2>Arbeid med oss</h2>
+  <p class="muted">Jo flere uavhengige deltakere, desto sterkere kontroll.</p>
   <ul class="ev-l">
-    <li>Merke at to verifikatorer kjører på samme modell. De kan ta feil sammen og likevel telle som to kilder.</li>
-    <li>Bevise uavhengighet. Den hviler på det registeret erklærer, og samarbeid oppdages ikke.</li>
-    <li>La eieren velge nivå etter beløp. Der bevis avgjør, kreves alltid Verified Fact.</li>
-    <li>Vise bruk utenfor prosjektet. Alle nøkler er testnøkler, ingen kunde bruker det, og det har ikke vært ekstern revisjon.</li>
+    <li><b>Operatører.</b> Kjør en uavhengig verifikator med egen nøkkel.</li>
+    <li><b>Forskere.</b> Skriv kontrollspørsmål, eller finn en feil i arbeidet vårt.</li>
+    <li><b>Organisasjoner.</b> Test én type beslutning i skyggemodus, uten virkning på driften.</li>
+    <li><b>Revisorer og finansiører.</b> Hjelp til å gjøre eksterne gjennomganger regelmessige.</li>
   </ul>
+  <div class="btns">
+    <a class="btn btn1" href="/no/contact/">Kontakt oss</a>
+    <a class="btn btn2" href="https://github.com/gon-foundation">Se koden</a>
+  </div>
 </div>
 </div></main>
 <footer>

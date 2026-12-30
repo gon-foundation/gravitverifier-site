@@ -205,6 +205,16 @@ nav li{white-space:nowrap}
 @media(max-width:560px){.gv .ev-q{grid-template-columns:minmax(0,1fr)}.gv .ev-q li{gap:4px;padding:14px 16px}.gv .ev-t{font-size:14px}.gv .ev-t th,.gv .ev-t td{padding:10px 6px;overflow-wrap:break-word}}
 @media(max-width:860px){.gv .ev{grid-template-columns:minmax(0,1fr);padding-top:40px}}
 </style>
+<style>
+.gv .plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 40px}
+.gv .plan-grid .tag{display:inline-block;margin:0 0 12px;white-space:normal}
+.gv .plan-grid .card p{margin:0 0 10px}
+.gv .plan-grid .card p:last-child{margin-bottom:0}
+.gv .plan-grid .card b{color:var(--text)}
+@media(max-width:860px){.gv .plan-grid{grid-template-columns:1fr}}
+.gv #plan .btns{margin-top:22px}
+</style>
+<style>.gv .path{list-style:none;padding:0;margin:18px 0 26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.gv .path li{border:1px solid var(--glow);border-radius:14px;padding:12px 16px}.gv .path b{display:block;font-size:15px}.gv .path span{color:var(--muted);font-size:14.5px}@media(max-width:860px){.gv .path{grid-template-columns:minmax(0,1fr)}}</style>
 </head>
 <body>
 <!-- Orbital background -->
@@ -317,14 +327,56 @@ nav li{white-space:nowrap}
   </table>
   <p class="ev-status">확률이 아니라 척도의 단계로 셉니다. 모순, 결제에 대한 사람의 동의, 1회 사용도 결정에 영향을 줍니다.</p>
 </div>
-<div class="ev2">
-  <h2>Gravit이 아직 할 수 없는 것</h2>
+<div class="ev2" id="plan">
+  <h2>Gravit이 아직 할 수 없는 것, 그리고 언제 할 수 있게 되는지</h2>
+  <p class="muted">각 한계에는 방법과 기한이 있습니다. 이는 목표 기한이며 약속이 아닙니다. 기한이 바뀌면 여기에서 알려드립니다.</p>
+  <p class="kicker">2027년의 길</p><ol class="path"><li><b>다보스, 1월 18일부터 22일</b><span>이 네 가지 한계 해소</span></li><li><b>MWC Barcelona, 3월 1일부터 4일</b><span>파일럿 결과</span></li><li><b>NVIDIA GTC, 3월 15일부터 18일</b><span>언어 모델의 검증 가능한 답변</span></li></ol>
+  <div class="plan-grid">
+    <div class="card">
+      <h3>공유 모델 알아차리기</h3>
+      <span class="tag t-plan">2027년 1월 10일까지</span>
+      <p>같은 모델에서 실행되는 두 검증자는 함께 틀릴 수 있는데도 두 출처로 계산됩니다.</p>
+      <p><b>방법.</b> 운영자는 각 키가 사용하는 모델을 레지스트리에 기재합니다. 같은 모델의 키는 하나의 출처로 계산되며, 모델을 기재하지 않은 키도 마찬가지입니다. 다음 단계로, 답이 알려진 질문을 통해 서로 다른 모델이 얼마나 자주 함께 틀리는지 측정합니다.</p>
+      <p><b>완료 조건:</b> 공개 테스트가 한 모델에서 나온 두 서명으로는 Verified Fact가 되지 않음을 보여줄 때.</p>
+      <p><b>남는 과제:</b> 모델에 대한 허위 신고는 동일한 오류로 의심할 수는 있지만 항상 증명할 수는 없습니다.</p>
+    </div>
+    <div class="card">
+      <h3>독립성을 검증 가능하게 하기</h3>
+      <span class="tag t-plan">2027년 1월 15일까지</span>
+      <p>독립성은 레지스트리의 신고에 근거하며, 담합은 탐지되지 않습니다.</p>
+      <p><b>방법.</b> 각 운영자의 소유자, 운영 위치, 사용하는 모델과 데이터의 출처를 공개합니다. 운영자는 이를 매년 확인합니다. 답이 알려진 확인 과제를 받게 되며, 오류가 일치하는 부분을 저희가 공개합니다.</p>
+      <p><b>완료 조건:</b> 운영 레지스트리의 모든 운영자에게 공개 프로필이 있고, 운영자들이 첫 확인 과제를 받았을 때.</p>
+      <p><b>남는 과제:</b> 독립성은 완전히 증명할 수 없습니다. 단 한 건의 신중한 담합은 발견되지 않을 수 있습니다.</p>
+    </div>
+    <div class="card">
+      <h3>금액에 따라 수준 선택하기</h3>
+      <span class="tag t-plan">2027년 1월 12일까지</span>
+      <p>증거가 결정하는 곳에서는 금액과 관계없이 항상 Verified Fact가 요구됩니다.</p>
+      <p><b>방법.</b> 소유자는 정책에서 단계를 정합니다. 어느 금액까지 어떤 수준이 필요한지, 몇 명의 독립 운영자가 필요한지입니다. 소액에는 Verified Fact보다 낮은 수준을 허용할 수 있습니다. 금액은 작업 자체에서 읽으며, 에이전트는 기준값을 바꿀 수 없습니다. 기간별 총 한도로 결제 분할을 막습니다. 금액이나 통화가 불분명하면 가장 엄격한 규칙이 적용됩니다.</p>
+      <p><b>완료 조건:</b> 단계 경계, 분할 결제, 알 수 없는 통화에 대한 코드와 테스트가 공개될 때.</p>
+      <p><b>남는 과제:</b> 어떤 기준값이 합리적인지는 소유자가 정합니다. 결제에는 금액과 관계없이 사람의 동의가 필요합니다.</p>
+    </div>
+    <div class="card">
+      <h3>프로젝트 밖에서의 사용 보여주기</h3>
+      <span class="tag t-plan">2027년 1월 15일 시작</span>
+      <p>모든 키는 테스트 키이며, Gravit을 사용하는 고객은 없고, 외부 감사도 없었습니다.</p>
+      <p><b>방법.</b> 1월 12일까지 다섯 명의 보유자가 운영 루트 키를 만들며, 최소 세 명이 레지스트리에 서명해야 합니다. 1월 15일부터 외부 운영자 두 곳과 파일럿이 작업을 시작합니다. 외부 감사는 운영 키를 만든 직후에 시작됩니다.</p>
+      <p><b>완료 조건:</b> 운영 키가 존재하고, 외부 운영자 두 곳이 레지스트리에 있으며, 파일럿이 진행 중이고, 감사인의 보고서가 전문 공개될 때.</p>
+      <p><b>남는 과제:</b> 시작된 파일럿만으로는 아직 가치가 증명되지 않습니다. 결과는 실패를 포함해 따로 공개합니다.</p>
+    </div>
+  </div>
+  <h2>함께 일해요</h2>
+  <p class="muted">독립적인 참여자가 많을수록 검증은 더 강해집니다.</p>
   <ul class="ev-l">
-    <li>두 검증자가 같은 모델에서 실행되는지 알아차리기. 함께 틀릴 수 있는데도 두 출처로 계산됩니다.</li>
-    <li>독립성 증명. 독립성은 레지스트리의 신고에 근거하며 담합은 탐지되지 않습니다.</li>
-    <li>소유자가 금액별로 수준을 선택하게 하기. 증거가 결정하는 곳에서는 항상 Verified Fact가 요구됩니다.</li>
-    <li>프로젝트 밖에서의 사용 사례 제시. 모든 키는 테스트 키이고 사용하는 고객이 없으며 외부 감사도 없었습니다.</li>
+    <li><b>운영자.</b> 자신의 키로 독립 검증자를 운영하세요.</li>
+    <li><b>연구자.</b> 확인용 질문을 만들거나 저희 작업에서 오류를 찾아주세요.</li>
+    <li><b>조직.</b> 한 가지 유형의 결정을 운영에 영향이 없는 섀도 모드로 시험해 보세요.</li>
+    <li><b>감사인과 후원자.</b> 외부 검토가 정기적으로 이루어지도록 도와주세요.</li>
   </ul>
+  <div class="btns">
+    <a class="btn btn1" href="/ko/contact/">문의하기</a>
+    <a class="btn btn2" href="https://github.com/gon-foundation">코드 보기</a>
+  </div>
 </div>
 </div></main>
 <footer>

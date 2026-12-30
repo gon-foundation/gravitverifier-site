@@ -205,6 +205,16 @@ nav li{white-space:nowrap}
 @media(max-width:560px){.gv .ev-q{grid-template-columns:minmax(0,1fr)}.gv .ev-q li{gap:4px;padding:14px 16px}.gv .ev-t{font-size:14px}.gv .ev-t th,.gv .ev-t td{padding:10px 6px;overflow-wrap:break-word}}
 @media(max-width:860px){.gv .ev{grid-template-columns:minmax(0,1fr);padding-top:40px}}
 </style>
+<style>
+.gv .plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 40px}
+.gv .plan-grid .tag{display:inline-block;margin:0 0 12px;white-space:normal}
+.gv .plan-grid .card p{margin:0 0 10px}
+.gv .plan-grid .card p:last-child{margin-bottom:0}
+.gv .plan-grid .card b{color:var(--text)}
+@media(max-width:860px){.gv .plan-grid{grid-template-columns:1fr}}
+.gv #plan .btns{margin-top:22px}
+</style>
+<style>.gv .path{list-style:none;padding:0;margin:18px 0 26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.gv .path li{border:1px solid var(--glow);border-radius:14px;padding:12px 16px}.gv .path b{display:block;font-size:15px}.gv .path span{color:var(--muted);font-size:14.5px}@media(max-width:860px){.gv .path{grid-template-columns:minmax(0,1fr)}}</style>
 </head>
 <body>
 <!-- Orbital background -->
@@ -317,14 +327,56 @@ nav li{white-space:nowrap}
   </table>
   <p class="ev-status">A skála fokaiban számolva, nem valószínűségként. Döntenek az ellentmondások, a fizetésekhez szükséges emberi hozzájárulás és az egyszeri felhasználás is.</p>
 </div>
-<div class="ev2">
-  <h2>Amit a Gravit még nem tud</h2>
+<div class="ev2" id="plan">
+  <h2>Amit a Gravit még nem tud, és mikorra fogja tudni</h2>
+  <p class="muted">Minden korlátnak van módszere és határideje. Ezek célidőpontok, nem ígéretek. Ha egy időpont változik, itt jelezzük.</p>
+  <p class="kicker">Az út 2027-ben</p><ol class="path"><li><b>Davos, január 18. és 22. között</b><span>ez a négy korlát lezárva</span></li><li><b>MWC Barcelona, március 1. és 4. között</b><span>a pilot eredményei</span></li><li><b>NVIDIA GTC, március 15. és 18. között</b><span>egy nyelvi modell ellenőrizhető válasza</span></li></ol>
+  <div class="plan-grid">
+    <div class="card">
+      <h3>Észrevenni a közös modellt</h3>
+      <span class="tag t-plan">2027. január 10-ig</span>
+      <p>Két ellenőrző ugyanazon a modellen együtt tévedhet, és mégis két forrásnak számít.</p>
+      <p><b>Hogyan.</b> Az üzemeltetők a nyilvántartásban megadják, melyik modellt használja az egyes kulcs. Az azonos modellen futó kulcsok egy forrásnak számítanak, és a modell megadása nélküli kulcsok is. Következő lépésként ismert válaszú kérdéseken mérjük, milyen gyakran tévednek együtt különböző modellek.</p>
+      <p><b>Kész, ha</b> egy nyilvános teszt mutatja, hogy egy modellen két aláírás nem ad Verified Fact-ot.</p>
+      <p><b>Ami marad:</b> a modellről tett hamis állítás azonos hibákból gyanítható, de nem mindig bizonyítható.</p>
+    </div>
+    <div class="card">
+      <h3>Ellenőrizhetővé tenni a függetlenséget</h3>
+      <span class="tag t-plan">2027. január 15-ig</span>
+      <p>A függetlenség azon alapul, amit a nyilvántartás kijelent, és az összejátszást nem észleli.</p>
+      <p><b>Hogyan.</b> Közzétesszük, ki birtokolja az egyes üzemeltetőket, hol működnek, és kinek a modelljeit és adatait használják. Az üzemeltetők ezt évente megerősítik. Ismert válaszú ellenőrző feladatokat kapnak, mi pedig közzétesszük, hol esnek egybe a hibáik.</p>
+      <p><b>Kész, ha</b> az éles nyilvántartás minden üzemeltetőjének van nyilvános profilja, és az üzemeltetők megkapták az első ellenőrző feladatokat.</p>
+      <p><b>Ami marad:</b> a függetlenség teljesen nem bizonyítható. Egy óvatos összejátszás egyetlen esetben észrevétlen maradhat.</p>
+    </div>
+    <div class="card">
+      <h3>Szintet választani összeg szerint</h3>
+      <span class="tag t-plan">2027. január 12-ig</span>
+      <p>Ahol bizonyítékok döntenek, mindig Verified Fact szükséges, összegtől függetlenül.</p>
+      <p><b>Hogyan.</b> A tulajdonos a szabályzatban sávokat állít be: mekkora összegig milyen szint kell, és hány független üzemeltetőtől. Kis összegeknél elfogadhat a Verified Fact alatti szintet is. Az összeget magából a műveletből olvassuk ki, és az ügynök nem módosíthatja a küszöböt. Egy időszakra vonatkozó összkorlát megakadályozza a fizetés szétdarabolását. Ha az összeg vagy a pénznem nem egyértelmű, a legszigorúbb szabály érvényes.</p>
+      <p><b>Kész, ha</b> a sávhatárok, a szétdarabolt fizetések és az ismeretlen pénznemek kódja és tesztjei nyilvánosak.</p>
+      <p><b>Ami marad:</b> hogy melyik küszöb ésszerű, a tulajdonos dönti el. A fizetésekhez bármekkora összegnél emberi hozzájárulás kell.</p>
+    </div>
+    <div class="card">
+      <h3>Projekten kívüli használat felmutatása</h3>
+      <span class="tag t-plan">kezdés 2027. január 15.</span>
+      <p>Minden kulcs tesztkulcs, egyetlen ügyfél sem használja a Gravitot, és külső audit nem volt.</p>
+      <p><b>Hogyan.</b> Január 12-ig öt kulcstartó létrehozza az éles gyökérkulcsokat, és legalább háromnak alá kell írnia a nyilvántartást. Január 15-től két külső üzemeltető és egy pilot kezdi meg a munkát. A külső audit közvetlenül az éles kulcsok létrehozása után indul.</p>
+      <p><b>Kész, ha</b> az éles kulcsok léteznek, két külső üzemeltető szerepel a nyilvántartásban, a pilot fut, és az auditor jelentése teljes egészében megjelent.</p>
+      <p><b>Ami marad:</b> egy elindult pilot még nem bizonyítja az értékét. Eredményeit, a kudarcokat is, külön tesszük közzé.</p>
+    </div>
+  </div>
+  <h2>Dolgozzon velünk</h2>
+  <p class="muted">Minél több a független résztvevő, annál erősebb az ellenőrzés.</p>
   <ul class="ev-l">
-    <li>Észrevenni, hogy két ellenőrző ugyanazon a modellen fut. Együtt tévedhetnek, és mégis két forrásnak számítanak.</li>
-    <li>Bizonyítani a függetlenséget. Ez azon alapul, amit a nyilvántartás kijelent, és az összejátszást nem észleli.</li>
-    <li>Hagyni, hogy a tulajdonos összeg szerint válasszon szintet. Ahol bizonyítékok döntenek, mindig Verified Fact szükséges.</li>
-    <li>Projekten kívüli használatot felmutatni. Minden kulcs tesztkulcs, egyetlen ügyfél sem használja, és külső audit nem volt.</li>
+    <li><b>Üzemeltetők.</b> Futtasson független ellenőrzőt saját kulccsal.</li>
+    <li><b>Kutatók.</b> Írjon ellenőrző kérdéseket, vagy találjon hibát a munkánkban.</li>
+    <li><b>Szervezetek.</b> Teszteljen egy döntéstípust árnyék üzemmódban, a működésére gyakorolt hatás nélkül.</li>
+    <li><b>Auditorok és támogatók.</b> Segítsenek rendszeressé tenni a külső felülvizsgálatokat.</li>
   </ul>
+  <div class="btns">
+    <a class="btn btn1" href="/hu/contact/">Írjon nekünk</a>
+    <a class="btn btn2" href="https://github.com/gon-foundation">A kód megtekintése</a>
+  </div>
 </div>
 </div></main>
 <footer>

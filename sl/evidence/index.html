@@ -205,6 +205,16 @@ nav li{white-space:nowrap}
 @media(max-width:560px){.gv .ev-q{grid-template-columns:minmax(0,1fr)}.gv .ev-q li{gap:4px;padding:14px 16px}.gv .ev-t{font-size:14px}.gv .ev-t th,.gv .ev-t td{padding:10px 6px;overflow-wrap:break-word}}
 @media(max-width:860px){.gv .ev{grid-template-columns:minmax(0,1fr);padding-top:40px}}
 </style>
+<style>
+.gv .plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 40px}
+.gv .plan-grid .tag{display:inline-block;margin:0 0 12px;white-space:normal}
+.gv .plan-grid .card p{margin:0 0 10px}
+.gv .plan-grid .card p:last-child{margin-bottom:0}
+.gv .plan-grid .card b{color:var(--text)}
+@media(max-width:860px){.gv .plan-grid{grid-template-columns:1fr}}
+.gv #plan .btns{margin-top:22px}
+</style>
+<style>.gv .path{list-style:none;padding:0;margin:18px 0 26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.gv .path li{border:1px solid var(--glow);border-radius:14px;padding:12px 16px}.gv .path b{display:block;font-size:15px}.gv .path span{color:var(--muted);font-size:14.5px}@media(max-width:860px){.gv .path{grid-template-columns:minmax(0,1fr)}}</style>
 </head>
 <body>
 <!-- Orbital background -->
@@ -317,14 +327,56 @@ nav li{white-space:nowrap}
   </table>
   <p class="ev-status">Šteje se v stopnjah lestvice, ne kot verjetnost. Odločajo tudi protislovja, človeško soglasje za plačila in enkratna uporaba.</p>
 </div>
-<div class="ev2">
-  <h2>Česa Gravit še ne zmore</h2>
+<div class="ev2" id="plan">
+  <h2>Česa Gravit še ne zmore in kdaj bo</h2>
+  <p class="muted">Vsaka omejitev ima metodo in rok. To so ciljni roki, ne obljube. Če se rok premakne, bomo to zapisali tukaj.</p>
+  <p class="kicker">Pot v letu 2027</p><ol class="path"><li><b>Davos, od 18. do 22. januarja</b><span>te štiri omejitve zaprte</span></li><li><b>MWC Barcelona, od 1. do 4. marca</b><span>rezultati pilota</span></li><li><b>NVIDIA GTC, od 15. do 18. marca</b><span>preverljiv odgovor jezikovnega modela</span></li></ol>
+  <div class="plan-grid">
+    <div class="card">
+      <h3>Opaziti skupni model</h3>
+      <span class="tag t-plan">do 10. januarja 2027</span>
+      <p>Dva preverjevalca na istem modelu se lahko zmotita skupaj in se vseeno štejeta kot dva vira.</p>
+      <p><b>Kako.</b> Operaterji bodo v registru navedli, kateri model uporablja vsak ključ. Ključi na istem modelu bodo šteli kot en vir, prav tako ključi brez navedenega modela. Kot naslednji korak bomo na vprašanjih z znanim odgovorom izmerili, kako pogosto se različni modeli zmotijo skupaj.</p>
+      <p><b>Končano, ko</b> javni test pokaže, da dva podpisa na enem modelu ne dasta Verified Fact.</p>
+      <p><b>Kaj ostane:</b> lažen podatek o modelu je mogoče slutiti po enakih napakah, ne pa vedno dokazati.</p>
+    </div>
+    <div class="card">
+      <h3>Narediti neodvisnost preverljivo</h3>
+      <span class="tag t-plan">do 15. januarja 2027</span>
+      <p>Neodvisnost temelji na tem, kar navaja register, dogovarjanje pa se ne zazna.</p>
+      <p><b>Kako.</b> Objavili bomo, kdo je lastnik vsakega operaterja, kje deluje ter čigave modele in podatke uporablja. Operaterji to potrdijo vsako leto. Prejeli bodo kontrolne naloge z znanim odgovorom, mi pa bomo objavili, kje se njihove napake ujemajo.</p>
+      <p><b>Končano, ko</b> ima vsak operater produkcijskega registra javni profil in so operaterji prejeli prve kontrolne naloge.</p>
+      <p><b>Kaj ostane:</b> neodvisnosti ni mogoče povsem dokazati. Previdno dogovarjanje v enem primeru lahko ostane neopaženo.</p>
+    </div>
+    <div class="card">
+      <h3>Izbrati stopnjo glede na znesek</h3>
+      <span class="tag t-plan">do 12. januarja 2027</span>
+      <p>Kjer odločajo dokazi, se vedno zahteva Verified Fact, ne glede na znesek.</p>
+      <p><b>Kako.</b> Lastnik bo v politiki določil razrede: do katerega zneska je potrebna katera stopnja in od koliko neodvisnih operaterjev. Pri majhnih zneskih lahko sprejme stopnjo pod Verified Fact. Znesek se prebere iz samega dejanja in agent praga ne more spremeniti. Skupna omejitev za obdobje prepreči razdelitev plačila. Če znesek ali valuta nista jasna, velja najstrožje pravilo.</p>
+      <p><b>Končano, ko</b> so koda in testi za meje razredov, razdeljena plačila in neznane valute javni.</p>
+      <p><b>Kaj ostane:</b> kateri prag je smiseln, odloči lastnik. Plačila zahtevajo človeško soglasje pri vsakem znesku.</p>
+    </div>
+    <div class="card">
+      <h3>Pokazati uporabo zunaj projekta</h3>
+      <span class="tag t-plan">začetek 15. januarja 2027</span>
+      <p>Vsi ključi so testni, nobena stranka ne uporablja Gravita in zunanje revizije ni bilo.</p>
+      <p><b>Kako.</b> Do 12. januarja bo pet imetnikov ustvarilo produkcijske korenske ključe, register pa morajo podpisati vsaj trije. Od 15. januarja začneta delati dva zunanja operaterja in pilot. Zunanja revizija se začne takoj po ustvarjanju produkcijskih ključev.</p>
+      <p><b>Končano, ko</b> produkcijski ključi obstajajo, dva zunanja operaterja sta v registru, pilot teče in poročilo revizorja je objavljeno v celoti.</p>
+      <p><b>Kaj ostane:</b> začeti pilot še ne dokazuje svoje vrednosti. Njegove rezultate, tudi neuspehe, bomo objavili posebej.</p>
+    </div>
+  </div>
+  <h2>Delajte z nami</h2>
+  <p class="muted">Več ko je neodvisnih udeležencev, močnejše je preverjanje.</p>
   <ul class="ev-l">
-    <li>Opaziti, da dva preverjevalca tečeta na istem modelu. Lahko se zmotita skupaj in se vseeno štejeta kot dva vira.</li>
-    <li>Dokazati neodvisnosti. Temelji na tem, kar navaja register, dogovarjanje pa se ne zazna.</li>
-    <li>Lastniku omogočiti izbiro stopnje glede na znesek. Kjer odločajo dokazi, se vedno zahteva Verified Fact.</li>
-    <li>Pokazati uporabe zunaj projekta. Vsi ključi so testni, nobena stranka ga ne uporablja in zunanje revizije ni bilo.</li>
+    <li><b>Operaterji.</b> Zaženite neodvisen preverjevalnik z lastnim ključem.</li>
+    <li><b>Raziskovalci.</b> Napišite kontrolna vprašanja ali najdite napako v našem delu.</li>
+    <li><b>Organizacije.</b> Preizkusite eno vrsto odločitev v senčnem načinu, brez vpliva na delovanje.</li>
+    <li><b>Revizorji in financerji.</b> Pomagajte, da bodo zunanji pregledi redni.</li>
   </ul>
+  <div class="btns">
+    <a class="btn btn1" href="/sl/contact/">Pišite nam</a>
+    <a class="btn btn2" href="https://github.com/gon-foundation">Poglejte kodo</a>
+  </div>
 </div>
 </div></main>
 <footer>

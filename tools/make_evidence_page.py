@@ -61,6 +61,18 @@ CSS = """<style>
 </style>
 """
 
+PLAN_CSS = """<style>
+.gv .plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 40px}
+.gv .plan-grid .tag{display:inline-block;margin:0 0 12px;white-space:normal}
+.gv .plan-grid .card p{margin:0 0 10px}
+.gv .plan-grid .card p:last-child{margin-bottom:0}
+.gv .plan-grid .card b{color:var(--text)}
+@media(max-width:860px){.gv .plan-grid{grid-template-columns:1fr}}
+.gv #plan .btns{margin-top:22px}
+</style>
+<style>.gv .path{list-style:none;padding:0;margin:18px 0 26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.gv .path li{border:1px solid var(--glow);border-radius:14px;padding:12px 16px}.gv .path b{display:block;font-size:15px}.gv .path span{color:var(--muted);font-size:14.5px}@media(max-width:860px){.gv .path{grid-template-columns:minmax(0,1fr)}}</style>
+"""
+
 SCRIPT = """<script>
 (function(){var box=document.querySelector('.ev-box'),out=box.querySelector('.ev-out'),
 level=box.querySelector('.ev-level'),gap=box.querySelector('[data-gap]');
@@ -79,8 +91,8 @@ def one(pattern, text, flags=re.S):
     return found[0]
 
 
-def main_block(t):
-    e = {k: html.escape(v) for k, v in t.items()}
+def main_block(t, prefix):
+    e = {k: html.escape(v) for k, v in t.items() if isinstance(v, str)}
     row = lambda name, level, gap="": (
         f'    <div class="ev-row"><div><span>{e[name]}</span>{level}</div>'
         f'<div class="ev-seg" aria-hidden="true"><i></i><i></i><i{gap}></i></div></div>\n')
@@ -126,16 +138,39 @@ def main_block(t):
   </table>
   <p class="ev-status">{e['steps']}</p>
 </div>
-<div class="ev2">
-  <h2>{e['l_h']}</h2>
+{plan_block(t, prefix)}</div></main>
+"""
+
+
+def plan_block(t, prefix):
+    """What Gravit cannot do yet, and when it will (30 Dec 2026). Texts in t["plan"] are HTML-ready."""
+    p = t["plan"]
+    path = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in p["path"])
+    cards = "".join(f"""    <div class="card">
+      <h3>{h}</h3>
+      <span class="tag t-plan">{tag}</span>
+      <p>{lim}</p>
+      <p><b>{p['how']}</b> {how}</p>
+      <p><b>{p['done']}</b> {done}</p>
+      <p><b>{p['rem']}</b> {rem}</p>
+    </div>
+""" for h, tag, lim, how, done, rem in p["cards"])
+    work = "".join(f"    <li><b>{a}</b> {b}</li>\n" for a, b in p["w"])
+    return f"""<div class="ev2" id="plan">
+  <h2>{p['h']}</h2>
+  <p class="muted">{p['intro']}</p>
+  <p class="kicker">{p['path_h']}</p><ol class="path">{path}</ol>
+  <div class="plan-grid">
+{cards}  </div>
+  <h2>{p['w_h']}</h2>
+  <p class="muted">{p['w_p']}</p>
   <ul class="ev-l">
-    <li>{e['x1']}</li>
-    <li>{e['x2']}</li>
-    <li>{e['x3']}</li>
-    <li>{e['x4']}</li>
-  </ul>
+{work}  </ul>
+  <div class="btns">
+    <a class="btn btn1" href="{prefix}/contact/">{p['btn1']}</a>
+    <a class="btn btn2" href="https://github.com/gon-foundation">{p['btn2']}</a>
+  </div>
 </div>
-</div></main>
 """
 
 
@@ -155,14 +190,14 @@ def build(lang):
     head = re.sub(r'<link rel="alternate" hreflang=[^>]*>\n?', "", head)
     head = re.sub(r'<style id="l1-tiles[^>]*>.*?</style>', "", head, flags=re.S)
     alternates = "".join(f'<link rel="alternate" hreflang="{l}" href="{HOST}{p}/evidence/">\n' for l, (p, _) in LANGS.items())
-    head = head.replace("</head>", alternates + CSS + "</head>")
+    head = head.replace("</head>", alternates + CSS + PLAN_CSS + "</head>")
 
     top = one(r"</head>(.*?)<main>", home)
     menu = "".join(f'<a href="{p}/evidence/" lang="{l}" hreflang="{l}"{" aria-current=" + chr(34) + "true" + chr(34) if l == lang else ""}>{n}</a>'
                    for l, (p, n) in LANGS.items())
     top = re.sub(r"(</summary><div>).*?(</div></details>)", lambda m: m[1] + menu + m[2], top, flags=re.S)
     foot = one(r"(<footer>.*?</footer>)", home)
-    page = (head + top + main_block(t) + foot + "\n</div>\n" + SCRIPT
+    page = (head + top + main_block(t, prefix) + foot + "\n</div>\n" + SCRIPT
             + '<script src="/share/gravit-family.js" defer></script>\n</body>\n</html>\n')
     page = re.sub(r'((?:href|src)=")#', lambda m: f"{m[1]}{prefix}/#", page)
     page = re.sub(r'((?:href|src|srcset)=")(?!/|https?:|#|mailto:)', r"\1/", page)
