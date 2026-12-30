@@ -205,6 +205,16 @@ nav li{white-space:nowrap}
 @media(max-width:560px){.gv .ev-q{grid-template-columns:minmax(0,1fr)}.gv .ev-q li{gap:4px;padding:14px 16px}.gv .ev-t{font-size:14px}.gv .ev-t th,.gv .ev-t td{padding:10px 6px;overflow-wrap:break-word}}
 @media(max-width:860px){.gv .ev{grid-template-columns:minmax(0,1fr);padding-top:40px}}
 </style>
+<style>
+.gv .plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 40px}
+.gv .plan-grid .tag{display:inline-block;margin:0 0 12px;white-space:normal}
+.gv .plan-grid .card p{margin:0 0 10px}
+.gv .plan-grid .card p:last-child{margin-bottom:0}
+.gv .plan-grid .card b{color:var(--text)}
+@media(max-width:860px){.gv .plan-grid{grid-template-columns:1fr}}
+.gv #plan .btns{margin-top:22px}
+</style>
+<style>.gv .path{list-style:none;padding:0;margin:18px 0 26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.gv .path li{border:1px solid var(--glow);border-radius:14px;padding:12px 16px}.gv .path b{display:block;font-size:15px}.gv .path span{color:var(--muted);font-size:14.5px}@media(max-width:860px){.gv .path{grid-template-columns:minmax(0,1fr)}}</style>
 </head>
 <body>
 <!-- Orbital background -->
@@ -317,14 +327,56 @@ nav li{white-space:nowrap}
   </table>
   <p class="ev-status">Compté en degrés de l&#x27;échelle, pas en probabilité. Les contradictions, l&#x27;accord d&#x27;une personne pour les paiements et l&#x27;usage unique comptent aussi.</p>
 </div>
-<div class="ev2">
-  <h2>Ce que Gravit ne sait pas encore faire</h2>
+<div class="ev2" id="plan">
+  <h2>Ce que Gravit ne sait pas encore faire, et quand il le saura</h2>
+  <p class="muted">Chaque limite a une méthode et une date. Ce sont des dates cibles, pas des promesses. Si une date change, nous l'écrirons ici.</p>
+  <p class="kicker">Le chemin en 2027</p><ol class="path"><li><b>Davos, du 18 au 22 janvier</b><span>ces quatre limites levées</span></li><li><b>MWC Barcelona, du 1er au 4 mars</b><span>résultats du pilote</span></li><li><b>NVIDIA GTC, du 15 au 18 mars</b><span>une réponse vérifiable d'un modèle de langage</span></li></ol>
+  <div class="plan-grid">
+    <div class="card">
+      <h3>Remarquer un modèle commun</h3>
+      <span class="tag t-plan">d'ici le 10 janvier 2027</span>
+      <p>Deux vérificateurs qui utilisent le même modèle peuvent se tromper ensemble et compter quand même pour deux sources.</p>
+      <p><b>Comment.</b> Chaque opérateur indiquera dans le registre le modèle utilisé par chaque clé. Les clés liées au même modèle compteront pour une seule source, tout comme les clés sans modèle déclaré. Ensuite, nous mesurerons, sur des questions dont la réponse est connue, combien de fois des modèles différents se trompent ensemble.</p>
+      <p><b>Terminé quand</b> un test public montre que deux signatures sur un même modèle ne donnent pas Verified Fact.</p>
+      <p><b>Ce qui reste&nbsp;:</b> une fausse déclaration de modèle peut être soupçonnée grâce à des erreurs identiques, mais pas toujours prouvée.</p>
+    </div>
+    <div class="card">
+      <h3>Rendre l'indépendance vérifiable</h3>
+      <span class="tag t-plan">d'ici le 15 janvier 2027</span>
+      <p>L'indépendance repose sur les déclarations du registre, et une entente n'est pas détectée.</p>
+      <p><b>Comment.</b> Nous publierons à qui appartient chaque opérateur, où il travaille, et quels modèles et données il utilise. Ces informations seront confirmées chaque année. Les opérateurs recevront des tâches de contrôle dont la réponse est connue, et nous publierons les erreurs qu'ils ont en commun.</p>
+      <p><b>Terminé quand</b> chaque opérateur du registre de production a une fiche publique et que les opérateurs ont reçu les premières tâches de contrôle.</p>
+      <p><b>Ce qui reste&nbsp;:</b> l'indépendance ne peut pas être entièrement prouvée. Une entente prudente dans un cas isolé peut passer inaperçue.</p>
+    </div>
+    <div class="card">
+      <h3>Fixer un niveau selon le montant</h3>
+      <span class="tag t-plan">d'ici le 12 janvier 2027</span>
+      <p>Là où les preuves décident, Verified Fact est toujours exigé, quel que soit le montant.</p>
+      <p><b>Comment.</b> Le propriétaire fixera des paliers : jusqu'à quel montant quel niveau est exigé, et de combien d'opérateurs indépendants. Pour de petits montants, il pourra accepter un niveau inférieur à Verified Fact. Le montant est lu dans l'action elle-même, et l'agent ne peut pas modifier le seuil. Une limite totale par période empêche de fractionner un paiement. Si le montant ou la devise n'est pas clair, la règle la plus stricte s'applique.</p>
+      <p><b>Terminé quand</b> le code et les tests sont publics pour les limites de paliers, les paiements fractionnés et les devises inconnues.</p>
+      <p><b>Ce qui reste&nbsp;:</b> le propriétaire décide du seuil raisonnable. Un paiement exige l'accord d'une personne, quel que soit le montant.</p>
+    </div>
+    <div class="card">
+      <h3>Montrer un usage extérieur</h3>
+      <span class="tag t-plan">début le 15 janvier 2027</span>
+      <p>Toutes les clés sont des clés de test, aucun client n'utilise Gravit et il n'y a pas eu d'audit externe.</p>
+      <p><b>Comment.</b> D'ici le 12 janvier, cinq détenteurs créeront les clés racines de production, et au moins trois devront signer le registre. À partir du 15 janvier, deux opérateurs externes et un pilote commencent. L'audit externe commence dès la création des clés de production.</p>
+      <p><b>Terminé quand</b> les clés de production existent, que deux opérateurs externes figurent au registre, que le pilote est en cours et que le rapport d'audit est publié en entier.</p>
+      <p><b>Ce qui reste&nbsp;:</b> le début d'un pilote ne prouve pas encore son utilité. Nous publierons ses résultats à part, échecs compris.</p>
+    </div>
+  </div>
+  <h2>Travaillez avec nous</h2>
+  <p class="muted">Plus il y a de participants indépendants, plus la vérification est solide.</p>
   <ul class="ev-l">
-    <li>Remarquer que deux vérificateurs utilisent le même modèle. Ils peuvent se tromper ensemble et compter quand même pour deux sources.</li>
-    <li>Prouver l&#x27;indépendance. Elle repose sur les déclarations du registre, et une entente n&#x27;est pas détectée.</li>
-    <li>Fixer un niveau selon le montant. Là où les preuves décident, Verified Fact est toujours exigé.</li>
-    <li>Montrer un usage extérieur. Toutes les clés sont des clés de test, aucun client ne l&#x27;utilise et il n&#x27;y a pas eu d&#x27;audit externe.</li>
+    <li><b>Opérateurs.</b> Faites fonctionner un vérificateur indépendant avec votre propre clé.</li>
+    <li><b>Chercheurs.</b> Rédigez des questions de contrôle ou trouvez une erreur chez nous.</li>
+    <li><b>Organisations.</b> Testez un type de décision en parallèle, sans effet sur votre activité.</li>
+    <li><b>Auditeurs et financeurs.</b> Aidez à rendre les contrôles externes réguliers.</li>
   </ul>
+  <div class="btns">
+    <a class="btn btn1" href="/fr/contact/">Nous écrire</a>
+    <a class="btn btn2" href="https://github.com/gon-foundation">Voir le code</a>
+  </div>
 </div>
 </div></main>
 <footer>

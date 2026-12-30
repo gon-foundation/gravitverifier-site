@@ -205,6 +205,16 @@ nav li{white-space:nowrap}
 @media(max-width:560px){.gv .ev-q{grid-template-columns:minmax(0,1fr)}.gv .ev-q li{gap:4px;padding:14px 16px}.gv .ev-t{font-size:14px}.gv .ev-t th,.gv .ev-t td{padding:10px 6px;overflow-wrap:break-word}}
 @media(max-width:860px){.gv .ev{grid-template-columns:minmax(0,1fr);padding-top:40px}}
 </style>
+<style>
+.gv .plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 40px}
+.gv .plan-grid .tag{display:inline-block;margin:0 0 12px;white-space:normal}
+.gv .plan-grid .card p{margin:0 0 10px}
+.gv .plan-grid .card p:last-child{margin-bottom:0}
+.gv .plan-grid .card b{color:var(--text)}
+@media(max-width:860px){.gv .plan-grid{grid-template-columns:1fr}}
+.gv #plan .btns{margin-top:22px}
+</style>
+<style>.gv .path{list-style:none;padding:0;margin:18px 0 26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.gv .path li{border:1px solid var(--glow);border-radius:14px;padding:12px 16px}.gv .path b{display:block;font-size:15px}.gv .path span{color:var(--muted);font-size:14.5px}@media(max-width:860px){.gv .path{grid-template-columns:minmax(0,1fr)}}</style>
 </head>
 <body>
 <!-- Orbital background -->
@@ -317,14 +327,56 @@ nav li{white-space:nowrap}
   </table>
   <p class="ev-status">Counted in steps of the scale, not as a probability. Contradictions, human consent for payments and single use also decide.</p>
 </div>
-<div class="ev2">
-  <h2>What Gravit cannot do yet</h2>
+<div class="ev2" id="plan">
+  <h2>What Gravit cannot do yet, and when it will</h2>
+  <p class="muted">Each limit has a method and a date. These are target dates, not promises. If a date moves, we will say so here.</p>
+  <p class="kicker">The path in 2027</p><ol class="path"><li><b>Davos, 18 to 22 January</b><span>these four limits closed</span></li><li><b>MWC Barcelona, 1 to 4 March</b><span>results of the pilot</span></li><li><b>NVIDIA GTC, 15 to 18 March</b><span>a verifiable answer of a language model</span></li></ol>
+  <div class="plan-grid">
+    <div class="card">
+      <h3>Notice a shared model</h3>
+      <span class="tag t-plan">by 10 January 2027</span>
+      <p>Two verifiers on the same model can be wrong together and still count as two sources.</p>
+      <p><b>How.</b> Operators will state in the registry which model each key uses. Keys on the same model will count as one source, and so will keys with no model stated. As a next step we will measure, on questions with known answers, how often different models are wrong together.</p>
+      <p><b>Done when</b> a public test shows that two signatures on one model do not make a Verified Fact.</p>
+      <p><b>What remains:</b> a false statement about a model can be suspected from identical errors, but not always proven.</p>
+    </div>
+    <div class="card">
+      <h3>Make independence checkable</h3>
+      <span class="tag t-plan">by 15 January 2027</span>
+      <p>Independence rests on what the registry declares, and collusion is not detected.</p>
+      <p><b>How.</b> We will publish who owns each operator, where it runs, and whose models and data it uses. Operators confirm this every year. They will receive control tasks with known answers, and we will publish where their errors coincide.</p>
+      <p><b>Done when</b> every operator in the production registry has a public profile, and operators have received the first control tasks.</p>
+      <p><b>What remains:</b> independence cannot be fully proven. Careful collusion in a single case may go unnoticed.</p>
+    </div>
+    <div class="card">
+      <h3>Choose a level per amount</h3>
+      <span class="tag t-plan">by 12 January 2027</span>
+      <p>Where evidence decides, Verified Fact is always required, whatever the amount.</p>
+      <p><b>How.</b> The owner will set tiers in the policy: up to which amount which level is needed, and from how many independent operators. For small amounts the owner may accept a level below Verified Fact. The amount is read from the action itself, and the agent cannot change the threshold. A total limit per period stops a payment from being split. If the amount or currency is unclear, the strictest rule applies.</p>
+      <p><b>Done when</b> code and tests are public for tier limits, split payments and unknown currencies.</p>
+      <p><b>What remains:</b> the owner decides which threshold is sensible. Payments need human consent at any amount.</p>
+    </div>
+    <div class="card">
+      <h3>Show use outside the project</h3>
+      <span class="tag t-plan">starts 15 January 2027</span>
+      <p>All keys are test keys, no customer uses Gravit, and there has been no external audit.</p>
+      <p><b>How.</b> By 12 January five holders will create the production root keys, and at least three must sign the registry. From 15 January two outside operators and a pilot start work. The external audit starts right after the production keys are created.</p>
+      <p><b>Done when</b> the production keys exist, two outside operators are in the registry, the pilot is running, and the auditor's report is published in full.</p>
+      <p><b>What remains:</b> a pilot that has started does not yet prove its value. We will publish its results separately, failures included.</p>
+    </div>
+  </div>
+  <h2>Work with us</h2>
+  <p class="muted">The more independent participants, the stronger the check.</p>
   <ul class="ev-l">
-    <li>Notice that two verifiers run on the same model. They can be wrong together and still count as two sources.</li>
-    <li>Prove independence. It rests on what the registry declares, and collusion is not detected.</li>
-    <li>Let the owner choose a level per amount. Where evidence decides, Verified Fact is always required.</li>
-    <li>Show use outside the project. All keys are test keys, no customer uses it, and there has been no external audit.</li>
+    <li><b>Operators.</b> Run an independent verifier with your own key.</li>
+    <li><b>Researchers.</b> Write control questions, or find a mistake in our work.</li>
+    <li><b>Organisations.</b> Test one type of decision in shadow mode, with no effect on your operations.</li>
+    <li><b>Auditors and funders.</b> Help make external reviews regular.</li>
   </ul>
+  <div class="btns">
+    <a class="btn btn1" href="/contact/">Contact us</a>
+    <a class="btn btn2" href="https://github.com/gon-foundation">See the code</a>
+  </div>
 </div>
 </div></main>
 <footer>
