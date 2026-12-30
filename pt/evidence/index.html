@@ -205,6 +205,16 @@ nav li{white-space:nowrap}
 @media(max-width:560px){.gv .ev-q{grid-template-columns:minmax(0,1fr)}.gv .ev-q li{gap:4px;padding:14px 16px}.gv .ev-t{font-size:14px}.gv .ev-t th,.gv .ev-t td{padding:10px 6px;overflow-wrap:break-word}}
 @media(max-width:860px){.gv .ev{grid-template-columns:minmax(0,1fr);padding-top:40px}}
 </style>
+<style>
+.gv .plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 40px}
+.gv .plan-grid .tag{display:inline-block;margin:0 0 12px;white-space:normal}
+.gv .plan-grid .card p{margin:0 0 10px}
+.gv .plan-grid .card p:last-child{margin-bottom:0}
+.gv .plan-grid .card b{color:var(--text)}
+@media(max-width:860px){.gv .plan-grid{grid-template-columns:1fr}}
+.gv #plan .btns{margin-top:22px}
+</style>
+<style>.gv .path{list-style:none;padding:0;margin:18px 0 26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.gv .path li{border:1px solid var(--glow);border-radius:14px;padding:12px 16px}.gv .path b{display:block;font-size:15px}.gv .path span{color:var(--muted);font-size:14.5px}@media(max-width:860px){.gv .path{grid-template-columns:minmax(0,1fr)}}</style>
 </head>
 <body>
 <!-- Orbital background -->
@@ -317,14 +327,56 @@ nav li{white-space:nowrap}
   </table>
   <p class="ev-status">Contado em níveis da escala, não como probabilidade. Também decidem as contradições, o consentimento humano para pagamentos e o uso único.</p>
 </div>
-<div class="ev2">
-  <h2>O que o Gravit ainda não consegue fazer</h2>
+<div class="ev2" id="plan">
+  <h2>O que o Gravit ainda não consegue fazer, e quando conseguirá</h2>
+  <p class="muted">Cada limite tem um método e uma data. São datas-alvo, não promessas. Se uma data mudar, diremos aqui.</p>
+  <p class="kicker">O caminho em 2027</p><ol class="path"><li><b>Davos, de 18 a 22 de janeiro</b><span>estes quatro limites fechados</span></li><li><b>MWC Barcelona, de 1 a 4 de março</b><span>resultados do piloto</span></li><li><b>NVIDIA GTC, de 15 a 18 de março</b><span>uma resposta verificável de um modelo de linguagem</span></li></ol>
+  <div class="plan-grid">
+    <div class="card">
+      <h3>Detetar um modelo partilhado</h3>
+      <span class="tag t-plan">até 10 de janeiro de 2027</span>
+      <p>Dois verificadores no mesmo modelo podem errar juntos e contar ainda assim como duas fontes.</p>
+      <p><b>Como.</b> Os operadores indicarão no registo que modelo cada chave usa. Chaves no mesmo modelo contarão como uma só fonte, e também as chaves sem modelo indicado. Como passo seguinte mediremos, com perguntas de resposta conhecida, com que frequência modelos diferentes erram juntos.</p>
+      <p><b>Concluído quando</b> um teste público mostra que duas assinaturas num mesmo modelo não dão um Verified Fact.</p>
+      <p><b>O que fica:</b> uma declaração falsa sobre um modelo pode ser suspeitada por erros idênticos, mas nem sempre provada.</p>
+    </div>
+    <div class="card">
+      <h3>Tornar a independência verificável</h3>
+      <span class="tag t-plan">até 15 de janeiro de 2027</span>
+      <p>A independência assenta no que o registo declara, e o conluio não é detetado.</p>
+      <p><b>Como.</b> Publicaremos quem detém cada operador, onde funciona e que modelos e dados usa. Os operadores confirmam isto todos os anos. Receberão tarefas de controlo com resposta conhecida, e publicaremos onde os seus erros coincidem.</p>
+      <p><b>Concluído quando</b> cada operador do registo de produção tem um perfil público e os operadores receberam as primeiras tarefas de controlo.</p>
+      <p><b>O que fica:</b> a independência não pode ser totalmente provada. Um conluio cuidadoso num único caso pode passar despercebido.</p>
+    </div>
+    <div class="card">
+      <h3>Escolher um nível por montante</h3>
+      <span class="tag t-plan">até 12 de janeiro de 2027</span>
+      <p>Onde as provas decidem, exige-se sempre Verified Fact, seja qual for o montante.</p>
+      <p><b>Como.</b> O proprietário definirá escalões na política: até que montante é necessário que nível e de quantos operadores independentes. Para montantes pequenos poderá aceitar um nível abaixo de Verified Fact. O montante é lido da própria ação e o agente não pode alterar o limiar. Um limite total por período impede que um pagamento seja dividido. Se o montante ou a moeda não forem claros, aplica-se a regra mais estrita.</p>
+      <p><b>Concluído quando</b> o código e os testes para limites de escalão, pagamentos divididos e moedas desconhecidas são públicos.</p>
+      <p><b>O que fica:</b> o proprietário decide que limiar é sensato. Os pagamentos precisam de consentimento humano em qualquer montante.</p>
+    </div>
+    <div class="card">
+      <h3>Mostrar uso fora do projeto</h3>
+      <span class="tag t-plan">começa a 15 de janeiro de 2027</span>
+      <p>Todas as chaves são de teste, nenhum cliente usa o Gravit e não houve auditoria externa.</p>
+      <p><b>Como.</b> Até 12 de janeiro cinco detentores criarão as chaves raiz de produção, e pelo menos três têm de assinar o registo. A partir de 15 de janeiro começam a trabalhar dois operadores externos e um piloto. A auditoria externa começa logo após a criação das chaves de produção.</p>
+      <p><b>Concluído quando</b> as chaves de produção existem, dois operadores externos estão no registo, o piloto está em curso e o relatório do auditor é publicado na íntegra.</p>
+      <p><b>O que fica:</b> um piloto que começou ainda não prova o seu valor. Publicaremos os seus resultados à parte, incluindo falhas.</p>
+    </div>
+  </div>
+  <h2>Trabalhe connosco</h2>
+  <p class="muted">Quanto mais participantes independentes, mais forte é a verificação.</p>
   <ul class="ev-l">
-    <li>Detetar que dois verificadores correm no mesmo modelo. Podem errar juntos e contar ainda assim como duas fontes.</li>
-    <li>Provar a independência. Assenta no que o registo declara, e o conluio não é detetado.</li>
-    <li>Deixar o proprietário escolher um nível por montante. Onde as provas decidem, exige-se sempre Verified Fact.</li>
-    <li>Mostrar uso fora do projeto. Todas as chaves são de teste, nenhum cliente o usa e não houve auditoria externa.</li>
+    <li><b>Operadores.</b> Execute um verificador independente com a sua própria chave.</li>
+    <li><b>Investigadores.</b> Escreva perguntas de controlo ou encontre um erro no nosso trabalho.</li>
+    <li><b>Organizações.</b> Teste um tipo de decisão em modo sombra, sem efeito nas suas operações.</li>
+    <li><b>Auditores e financiadores.</b> Ajudem a tornar regulares as revisões externas.</li>
   </ul>
+  <div class="btns">
+    <a class="btn btn1" href="/pt/contact/">Contacte-nos</a>
+    <a class="btn btn2" href="https://github.com/gon-foundation">Ver o código</a>
+  </div>
 </div>
 </div></main>
 <footer>

@@ -46,7 +46,85 @@
   "x1": "Notice that two verifiers run on the same model. They can be wrong together and still count as two sources.",
   "x2": "Prove independence. It rests on what the registry declares, and collusion is not detected.",
   "x3": "Let the owner choose a level per amount. Where evidence decides, Verified Fact is always required.",
-  "x4": "Show use outside the project. All keys are test keys, no customer uses it, and there has been no external audit."
+  "x4": "Show use outside the project. All keys are test keys, no customer uses it, and there has been no external audit.",
+  "plan": {
+   "h": "What Gravit cannot do yet, and when it will",
+   "intro": "Each limit has a method and a date. These are target dates, not promises. If a date moves, we will say so here.",
+   "path_h": "The path in 2027",
+   "path": [
+    [
+     "Davos, 18 to 22 January",
+     "these four limits closed"
+    ],
+    [
+     "MWC Barcelona, 1 to 4 March",
+     "results of the pilot"
+    ],
+    [
+     "NVIDIA GTC, 15 to 18 March",
+     "a verifiable answer of a language model"
+    ]
+   ],
+   "how": "How.",
+   "done": "Done when",
+   "rem": "What remains:",
+   "cards": [
+    [
+     "Notice a shared model",
+     "by 10 January 2027",
+     "Two verifiers on the same model can be wrong together and still count as two sources.",
+     "Operators will state in the registry which model each key uses. Keys on the same model will count as one source, and so will keys with no model stated. As a next step we will measure, on questions with known answers, how often different models are wrong together.",
+     "a public test shows that two signatures on one model do not make a Verified Fact.",
+     "a false statement about a model can be suspected from identical errors, but not always proven."
+    ],
+    [
+     "Make independence checkable",
+     "by 15 January 2027",
+     "Independence rests on what the registry declares, and collusion is not detected.",
+     "We will publish who owns each operator, where it runs, and whose models and data it uses. Operators confirm this every year. They will receive control tasks with known answers, and we will publish where their errors coincide.",
+     "every operator in the production registry has a public profile, and operators have received the first control tasks.",
+     "independence cannot be fully proven. Careful collusion in a single case may go unnoticed."
+    ],
+    [
+     "Choose a level per amount",
+     "by 12 January 2027",
+     "Where evidence decides, Verified Fact is always required, whatever the amount.",
+     "The owner will set tiers in the policy: up to which amount which level is needed, and from how many independent operators. For small amounts the owner may accept a level below Verified Fact. The amount is read from the action itself, and the agent cannot change the threshold. A total limit per period stops a payment from being split. If the amount or currency is unclear, the strictest rule applies.",
+     "code and tests are public for tier limits, split payments and unknown currencies.",
+     "the owner decides which threshold is sensible. Payments need human consent at any amount."
+    ],
+    [
+     "Show use outside the project",
+     "starts 15 January 2027",
+     "All keys are test keys, no customer uses Gravit, and there has been no external audit.",
+     "By 12 January five holders will create the production root keys, and at least three must sign the registry. From 15 January two outside operators and a pilot start work. The external audit starts right after the production keys are created.",
+     "the production keys exist, two outside operators are in the registry, the pilot is running, and the auditor's report is published in full.",
+     "a pilot that has started does not yet prove its value. We will publish its results separately, failures included."
+    ]
+   ],
+   "w_h": "Work with us",
+   "w_p": "The more independent participants, the stronger the check.",
+   "w": [
+    [
+     "Operators.",
+     "Run an independent verifier with your own key."
+    ],
+    [
+     "Researchers.",
+     "Write control questions, or find a mistake in our work."
+    ],
+    [
+     "Organisations.",
+     "Test one type of decision in shadow mode, with no effect on your operations."
+    ],
+    [
+     "Auditors and funders.",
+     "Help make external reviews regular."
+    ]
+   ],
+   "btn1": "Contact us",
+   "btn2": "See the code"
+  }
  },
  "de": {
   "title": "Gravit: Nachweise, bevor ein KI-Agent handelt",
@@ -95,7 +173,85 @@
   "x1": "Erkennen, dass zwei Prüfer dasselbe Modell nutzen. Sie können gemeinsam irren und zählen trotzdem als zwei Quellen.",
   "x2": "Unabhängigkeit beweisen. Sie beruht auf den Angaben im Register, Absprachen werden nicht erkannt.",
   "x3": "Eine Stufe je nach Betrag festlegen. Wo Nachweise entscheiden, wird immer Verified Fact verlangt.",
-  "x4": "Einen Einsatz ausserhalb des Projekts vorweisen. Alle Schlüssel sind Testschlüssel, kein Kunde nutzt es, und es gab kein externes Audit."
+  "x4": "Einen Einsatz ausserhalb des Projekts vorweisen. Alle Schlüssel sind Testschlüssel, kein Kunde nutzt es, und es gab kein externes Audit.",
+  "plan": {
+   "h": "Was Gravit noch nicht kann, und ab wann",
+   "intro": "Jede Grenze hat eine Methode und einen Termin. Das sind Zieltermine, keine Versprechen. Verschiebt sich ein Termin, schreiben wir es hier.",
+   "path_h": "Der Weg 2027",
+   "path": [
+    [
+     "Davos, 18. bis 22. Januar",
+     "diese vier Grenzen geschlossen"
+    ],
+    [
+     "MWC Barcelona, 1. bis 4. März",
+     "Ergebnisse des Pilotprojekts"
+    ],
+    [
+     "NVIDIA GTC, 15. bis 18. März",
+     "eine überprüfbare Antwort eines Sprachmodells"
+    ]
+   ],
+   "how": "Wie.",
+   "done": "Fertig, wenn",
+   "rem": "Was bleibt:",
+   "cards": [
+    [
+     "Ein gemeinsames Modell erkennen",
+     "bis 10. Januar 2027",
+     "Zwei Prüfer mit demselben Modell können gemeinsam irren und zählen trotzdem als zwei Quellen.",
+     "Betreiber geben im Register an, welches Modell jeder Schlüssel nutzt. Schlüssel mit demselben Modell zählen dann als eine Quelle, Schlüssel ohne Angabe zum Modell ebenso. Als nächsten Schritt messen wir an Fragen mit bekannter Antwort, wie oft verschiedene Modelle gemeinsam irren.",
+     "ein öffentlicher Test zeigt: Zwei Signaturen mit demselben Modell ergeben kein Verified Fact.",
+     "Falsche Angaben zum Modell fallen durch gleiche Fehler auf, lassen sich aber nicht immer beweisen."
+    ],
+    [
+     "Unabhängigkeit prüfbar machen",
+     "bis 15. Januar 2027",
+     "Unabhängigkeit beruht auf den Angaben im Register, Absprachen werden nicht erkannt.",
+     "Wir veröffentlichen, wem ein Betreiber gehört, wo er arbeitet und wessen Modelle und Daten er nutzt. Die Angaben werden jedes Jahr bestätigt. Betreiber erhalten Kontrollaufgaben mit bekannter Antwort, und wir veröffentlichen, wo sich ihre Fehler decken.",
+     "jeder Betreiber im produktiven Register ein öffentliches Profil hat und die Betreiber die ersten Kontrollaufgaben erhalten haben.",
+     "Vollständig beweisen lässt sich Unabhängigkeit nicht. Eine vorsichtige Absprache im Einzelfall kann unbemerkt bleiben."
+    ],
+    [
+     "Eine Stufe je nach Betrag festlegen",
+     "bis 12. Januar 2027",
+     "Wo Nachweise entscheiden, wird immer Verified Fact verlangt, unabhängig vom Betrag.",
+     "Der Eigentümer legt Stufen fest: bis zu welchem Betrag welche Stufe nötig ist und von wie vielen unabhängigen Betreibern. Für kleine Beträge kann er eine Stufe unter Verified Fact zulassen. Der Betrag wird aus der Aktion selbst gelesen, und der Agent kann die Schwelle nicht ändern. Eine Gesamtgrenze pro Zeitraum verhindert, dass eine Zahlung aufgeteilt wird. Ist Betrag oder Währung unklar, gilt die strengste Regel.",
+     "Code und Tests zu Betragsgrenzen, aufgeteilten Zahlungen und unbekannten Währungen öffentlich sind.",
+     "Welche Schwelle sinnvoll ist, entscheidet der Eigentümer. Zahlungen brauchen bei jedem Betrag die Zustimmung eines Menschen."
+    ],
+    [
+     "Einen Einsatz ausserhalb des Projekts zeigen",
+     "Start 15. Januar 2027",
+     "Alle Schlüssel sind Testschlüssel, kein Kunde nutzt Gravit, und es gab kein externes Audit.",
+     "Bis 12. Januar erzeugen fünf Personen die produktiven Root-Schlüssel, mindestens drei müssen das Register signieren. Ab 15. Januar beginnen zwei externe Betreiber und ein Pilot. Das externe Audit beginnt direkt nach der Erstellung der produktiven Schlüssel.",
+     "die produktiven Schlüssel erzeugt sind, zwei externe Betreiber im Register stehen, der Pilot läuft und der Auditbericht vollständig veröffentlicht ist.",
+     "Der Start eines Pilots beweist noch keinen Nutzen. Die Ergebnisse veröffentlichen wir separat, auch Misserfolge."
+    ]
+   ],
+   "w_h": "Arbeiten Sie mit uns",
+   "w_p": "Je mehr unabhängige Beteiligte, desto verlässlicher die Prüfung.",
+   "w": [
+    [
+     "Betreiber.",
+     "Betreiben Sie einen unabhängigen Prüfer mit eigenem Schlüssel."
+    ],
+    [
+     "Forschende.",
+     "Entwerfen Sie Kontrollfragen oder finden Sie einen Fehler bei uns."
+    ],
+    [
+     "Organisationen.",
+     "Testen Sie eine Art von Entscheidung im Schattenbetrieb, ohne Einfluss auf Ihre Abläufe."
+    ],
+    [
+     "Prüfgesellschaften und Förderer.",
+     "Helfen Sie, externe Prüfungen regelmässig zu machen."
+    ]
+   ],
+   "btn1": "Kontakt",
+   "btn2": "Code ansehen"
+  }
  },
  "fr": {
   "title": "Gravit : des preuves avant qu'un agent IA agisse",
@@ -144,7 +300,85 @@
   "x1": "Remarquer que deux vérificateurs utilisent le même modèle. Ils peuvent se tromper ensemble et compter quand même pour deux sources.",
   "x2": "Prouver l'indépendance. Elle repose sur les déclarations du registre, et une entente n'est pas détectée.",
   "x3": "Fixer un niveau selon le montant. Là où les preuves décident, Verified Fact est toujours exigé.",
-  "x4": "Montrer un usage extérieur. Toutes les clés sont des clés de test, aucun client ne l'utilise et il n'y a pas eu d'audit externe."
+  "x4": "Montrer un usage extérieur. Toutes les clés sont des clés de test, aucun client ne l'utilise et il n'y a pas eu d'audit externe.",
+  "plan": {
+   "h": "Ce que Gravit ne sait pas encore faire, et quand il le saura",
+   "intro": "Chaque limite a une méthode et une date. Ce sont des dates cibles, pas des promesses. Si une date change, nous l'écrirons ici.",
+   "path_h": "Le chemin en 2027",
+   "path": [
+    [
+     "Davos, du 18 au 22 janvier",
+     "ces quatre limites levées"
+    ],
+    [
+     "MWC Barcelona, du 1er au 4 mars",
+     "résultats du pilote"
+    ],
+    [
+     "NVIDIA GTC, du 15 au 18 mars",
+     "une réponse vérifiable d'un modèle de langage"
+    ]
+   ],
+   "how": "Comment.",
+   "done": "Terminé quand",
+   "rem": "Ce qui reste&nbsp;:",
+   "cards": [
+    [
+     "Remarquer un modèle commun",
+     "d'ici le 10 janvier 2027",
+     "Deux vérificateurs qui utilisent le même modèle peuvent se tromper ensemble et compter quand même pour deux sources.",
+     "Chaque opérateur indiquera dans le registre le modèle utilisé par chaque clé. Les clés liées au même modèle compteront pour une seule source, tout comme les clés sans modèle déclaré. Ensuite, nous mesurerons, sur des questions dont la réponse est connue, combien de fois des modèles différents se trompent ensemble.",
+     "un test public montre que deux signatures sur un même modèle ne donnent pas Verified Fact.",
+     "une fausse déclaration de modèle peut être soupçonnée grâce à des erreurs identiques, mais pas toujours prouvée."
+    ],
+    [
+     "Rendre l'indépendance vérifiable",
+     "d'ici le 15 janvier 2027",
+     "L'indépendance repose sur les déclarations du registre, et une entente n'est pas détectée.",
+     "Nous publierons à qui appartient chaque opérateur, où il travaille, et quels modèles et données il utilise. Ces informations seront confirmées chaque année. Les opérateurs recevront des tâches de contrôle dont la réponse est connue, et nous publierons les erreurs qu'ils ont en commun.",
+     "chaque opérateur du registre de production a une fiche publique et que les opérateurs ont reçu les premières tâches de contrôle.",
+     "l'indépendance ne peut pas être entièrement prouvée. Une entente prudente dans un cas isolé peut passer inaperçue."
+    ],
+    [
+     "Fixer un niveau selon le montant",
+     "d'ici le 12 janvier 2027",
+     "Là où les preuves décident, Verified Fact est toujours exigé, quel que soit le montant.",
+     "Le propriétaire fixera des paliers : jusqu'à quel montant quel niveau est exigé, et de combien d'opérateurs indépendants. Pour de petits montants, il pourra accepter un niveau inférieur à Verified Fact. Le montant est lu dans l'action elle-même, et l'agent ne peut pas modifier le seuil. Une limite totale par période empêche de fractionner un paiement. Si le montant ou la devise n'est pas clair, la règle la plus stricte s'applique.",
+     "le code et les tests sont publics pour les limites de paliers, les paiements fractionnés et les devises inconnues.",
+     "le propriétaire décide du seuil raisonnable. Un paiement exige l'accord d'une personne, quel que soit le montant."
+    ],
+    [
+     "Montrer un usage extérieur",
+     "début le 15 janvier 2027",
+     "Toutes les clés sont des clés de test, aucun client n'utilise Gravit et il n'y a pas eu d'audit externe.",
+     "D'ici le 12 janvier, cinq détenteurs créeront les clés racines de production, et au moins trois devront signer le registre. À partir du 15 janvier, deux opérateurs externes et un pilote commencent. L'audit externe commence dès la création des clés de production.",
+     "les clés de production existent, que deux opérateurs externes figurent au registre, que le pilote est en cours et que le rapport d'audit est publié en entier.",
+     "le début d'un pilote ne prouve pas encore son utilité. Nous publierons ses résultats à part, échecs compris."
+    ]
+   ],
+   "w_h": "Travaillez avec nous",
+   "w_p": "Plus il y a de participants indépendants, plus la vérification est solide.",
+   "w": [
+    [
+     "Opérateurs.",
+     "Faites fonctionner un vérificateur indépendant avec votre propre clé."
+    ],
+    [
+     "Chercheurs.",
+     "Rédigez des questions de contrôle ou trouvez une erreur chez nous."
+    ],
+    [
+     "Organisations.",
+     "Testez un type de décision en parallèle, sans effet sur votre activité."
+    ],
+    [
+     "Auditeurs et financeurs.",
+     "Aidez à rendre les contrôles externes réguliers."
+    ]
+   ],
+   "btn1": "Nous écrire",
+   "btn2": "Voir le code"
+  }
  },
  "it": {
   "title": "Gravit: prove prima che un agente IA agisca",
@@ -193,7 +427,85 @@
   "x1": "Accorgersi che due verificatori usano lo stesso modello. Possono sbagliare insieme e contare comunque come due fonti.",
   "x2": "Dimostrare l'indipendenza. Si basa su ciò che dichiara il registro e gli accordi nascosti non vengono rilevati.",
   "x3": "Scegliere un livello in base all'importo. Dove decidono le prove, è sempre richiesto Verified Fact.",
-  "x4": "Mostrare un uso esterno. Tutte le chiavi sono di test, nessun cliente lo usa e non c'è stato un audit esterno."
+  "x4": "Mostrare un uso esterno. Tutte le chiavi sono di test, nessun cliente lo usa e non c'è stato un audit esterno.",
+  "plan": {
+   "h": "Che cosa Gravit non sa ancora fare, e quando lo saprà fare",
+   "intro": "Ogni limite ha un metodo e una data. Sono date obiettivo, non promesse. Se una data cambia, lo scriveremo qui.",
+   "path_h": "Il percorso nel 2027",
+   "path": [
+    [
+     "Davos, dal 18 al 22 gennaio",
+     "questi quattro limiti superati"
+    ],
+    [
+     "MWC Barcelona, dall'1 al 4 marzo",
+     "risultati del pilota"
+    ],
+    [
+     "NVIDIA GTC, dal 15 al 18 marzo",
+     "una risposta verificabile di un modello linguistico"
+    ]
+   ],
+   "how": "Come.",
+   "done": "Fatto quando",
+   "rem": "Che cosa resta:",
+   "cards": [
+    [
+     "Accorgersi di un modello comune",
+     "entro il 10 gennaio 2027",
+     "Due verificatori che usano lo stesso modello possono sbagliare insieme e contare comunque come due fonti.",
+     "Ogni operatore indicherà nel registro il modello usato da ciascuna chiave. Le chiavi con lo stesso modello conteranno come una sola fonte, e così le chiavi senza modello dichiarato. Come passo successivo misureremo, su domande con risposta nota, quanto spesso modelli diversi sbagliano insieme.",
+     "un test pubblico mostra che due firme sullo stesso modello non danno Verified Fact.",
+     "una dichiarazione falsa sul modello si può sospettare da errori identici, ma non sempre dimostrare."
+    ],
+    [
+     "Rendere verificabile l'indipendenza",
+     "entro il 15 gennaio 2027",
+     "L'indipendenza si basa su ciò che dichiara il registro e gli accordi nascosti non vengono rilevati.",
+     "Pubblicheremo a chi appartiene ogni operatore, dove lavora e quali modelli e dati usa. Le informazioni vengono confermate ogni anno. Gli operatori riceveranno compiti di controllo con risposta nota, e pubblicheremo dove i loro errori coincidono.",
+     "ogni operatore del registro di produzione ha una scheda pubblica e gli operatori hanno ricevuto i primi compiti di controllo.",
+     "l'indipendenza non si può dimostrare del tutto. Un accordo prudente in un singolo caso può passare inosservato."
+    ],
+    [
+     "Scegliere un livello in base all'importo",
+     "entro il 12 gennaio 2027",
+     "Dove decidono le prove, è sempre richiesto Verified Fact, qualunque sia l'importo.",
+     "Il proprietario fisserà delle soglie: fino a quale importo serve quale livello e da quanti operatori indipendenti. Per piccoli importi potrà accettare un livello inferiore a Verified Fact. L'importo si legge dall'azione stessa e l'agente non può cambiare la soglia. Un limite totale per periodo impedisce di frazionare un pagamento. Se l'importo o la valuta non sono chiari, vale la regola più severa.",
+     "il codice e i test su soglie, pagamenti frazionati e valute sconosciute sono pubblici.",
+     "quale soglia sia ragionevole lo decide il proprietario. Per i pagamenti serve il consenso di una persona, qualunque sia l'importo."
+    ],
+    [
+     "Mostrare un uso esterno",
+     "inizio 15 gennaio 2027",
+     "Tutte le chiavi sono di test, nessun cliente usa Gravit e non c'è stato un audit esterno.",
+     "Entro il 12 gennaio cinque detentori creeranno le chiavi radice di produzione, e almeno tre dovranno firmare il registro. Dal 15 gennaio iniziano due operatori esterni e un progetto pilota. L'audit esterno inizia subito dopo la creazione delle chiavi di produzione.",
+     "le chiavi di produzione esistono, due operatori esterni sono nel registro, il progetto pilota è in corso e il rapporto di audit è pubblicato per intero.",
+     "l'inizio di un progetto pilota non ne dimostra ancora l'utilità. Pubblicheremo i risultati a parte, compresi gli insuccessi."
+    ]
+   ],
+   "w_h": "Lavorate con noi",
+   "w_p": "Più partecipanti indipendenti ci sono, più solida è la verifica.",
+   "w": [
+    [
+     "Operatori.",
+     "Gestite un verificatore indipendente con la vostra chiave."
+    ],
+    [
+     "Ricercatori.",
+     "Scrivete domande di controllo o trovate un errore da noi."
+    ],
+    [
+     "Organizzazioni.",
+     "Provate un tipo di decisione in parallelo, senza effetti sulla vostra attività."
+    ],
+    [
+     "Revisori e finanziatori.",
+     "Aiutate a rendere regolari le verifiche esterne."
+    ]
+   ],
+   "btn1": "Scriveteci",
+   "btn2": "Vedere il codice"
+  }
  },
  "es": {
   "title": "Gravit: pruebas antes de que actúe un agente de IA",
@@ -242,7 +554,85 @@
   "x1": "Detectar que dos verificadores funcionan con el mismo modelo. Pueden equivocarse juntos y contar igualmente como dos fuentes.",
   "x2": "Demostrar la independencia. Se basa en lo que declara el registro, y la colusión no se detecta.",
   "x3": "Permitir al propietario elegir un nivel según el importe. Donde deciden las pruebas, siempre se exige Verified Fact.",
-  "x4": "Mostrar uso fuera del proyecto. Todas las claves son de prueba, ningún cliente lo usa y no ha habido auditoría externa."
+  "x4": "Mostrar uso fuera del proyecto. Todas las claves son de prueba, ningún cliente lo usa y no ha habido auditoría externa.",
+  "plan": {
+   "h": "Lo que Gravit aún no puede hacer, y cuándo podrá",
+   "intro": "Cada límite tiene un método y una fecha. Son fechas objetivo, no promesas. Si una fecha se mueve, lo diremos aquí.",
+   "path_h": "El camino en 2027",
+   "path": [
+    [
+     "Davos, del 18 al 22 de enero",
+     "estos cuatro límites cerrados"
+    ],
+    [
+     "MWC Barcelona, del 1 al 4 de marzo",
+     "resultados del piloto"
+    ],
+    [
+     "NVIDIA GTC, del 15 al 18 de marzo",
+     "una respuesta verificable de un modelo de lenguaje"
+    ]
+   ],
+   "how": "Cómo.",
+   "done": "Listo cuando",
+   "rem": "Lo que queda:",
+   "cards": [
+    [
+     "Detectar un modelo compartido",
+     "antes del 10 de enero de 2027",
+     "Dos verificadores sobre el mismo modelo pueden equivocarse juntos y seguir contando como dos fuentes.",
+     "Los operadores indicarán en el registro qué modelo usa cada clave. Las claves con el mismo modelo contarán como una sola fuente, y también las claves sin modelo indicado. Como siguiente paso mediremos, con preguntas de respuesta conocida, con qué frecuencia se equivocan juntos modelos distintos.",
+     "una prueba pública muestra que dos firmas sobre un mismo modelo no dan un Verified Fact.",
+     "una declaración falsa sobre un modelo se puede sospechar por errores idénticos, pero no siempre probar."
+    ],
+    [
+     "Hacer comprobable la independencia",
+     "antes del 15 de enero de 2027",
+     "La independencia se basa en lo que declara el registro, y la colusión no se detecta.",
+     "Publicaremos quién es el propietario de cada operador, dónde funciona y qué modelos y datos usa. Los operadores lo confirman cada año. Recibirán tareas de control con respuesta conocida, y publicaremos dónde coinciden sus errores.",
+     "cada operador del registro de producción tiene un perfil público y los operadores han recibido las primeras tareas de control.",
+     "la independencia no se puede probar por completo. Una colusión cuidadosa en un solo caso puede pasar inadvertida."
+    ],
+    [
+     "Elegir un nivel según el importe",
+     "antes del 12 de enero de 2027",
+     "Donde deciden las pruebas, siempre se exige Verified Fact, sea cual sea el importe.",
+     "El propietario fijará tramos en la política: hasta qué importe se necesita qué nivel y de cuántos operadores independientes. Para importes pequeños podrá aceptar un nivel inferior a Verified Fact. El importe se lee de la propia acción y el agente no puede cambiar el umbral. Un límite total por periodo impide fraccionar un pago. Si el importe o la moneda no están claros, se aplica la regla más estricta.",
+     "el código y las pruebas para los límites de tramo, los pagos fraccionados y las monedas desconocidas son públicos.",
+     "el propietario decide qué umbral es razonable. Los pagos necesitan el consentimiento humano con cualquier importe."
+    ],
+    [
+     "Mostrar uso fuera del proyecto",
+     "comienza el 15 de enero de 2027",
+     "Todas las claves son de prueba, ningún cliente usa Gravit y no ha habido auditoría externa.",
+     "Antes del 12 de enero cinco titulares crearán las claves raíz de producción, y al menos tres deben firmar el registro. Desde el 15 de enero empiezan a trabajar dos operadores externos y un piloto. La auditoría externa empieza justo después de crear las claves de producción.",
+     "las claves de producción existen, dos operadores externos están en el registro, el piloto está en marcha y el informe del auditor se publica íntegro.",
+     "un piloto que ha empezado aún no demuestra su valor. Publicaremos sus resultados por separado, fallos incluidos."
+    ]
+   ],
+   "w_h": "Trabaje con nosotros",
+   "w_p": "Cuantos más participantes independientes, más sólida es la comprobación.",
+   "w": [
+    [
+     "Operadores.",
+     "Ejecute un verificador independiente con su propia clave."
+    ],
+    [
+     "Investigadores.",
+     "Redacte preguntas de control o encuentre un error en nuestro trabajo."
+    ],
+    [
+     "Organizaciones.",
+     "Pruebe un tipo de decisión en modo sombra, sin efecto en sus operaciones."
+    ],
+    [
+     "Auditores y financiadores.",
+     "Ayuden a que las revisiones externas sean periódicas."
+    ]
+   ],
+   "btn1": "Contáctenos",
+   "btn2": "Ver el código"
+  }
  },
  "pt": {
   "title": "Gravit: provas antes de um agente de IA agir",
@@ -291,7 +681,85 @@
   "x1": "Detetar que dois verificadores correm no mesmo modelo. Podem errar juntos e contar ainda assim como duas fontes.",
   "x2": "Provar a independência. Assenta no que o registo declara, e o conluio não é detetado.",
   "x3": "Deixar o proprietário escolher um nível por montante. Onde as provas decidem, exige-se sempre Verified Fact.",
-  "x4": "Mostrar uso fora do projeto. Todas as chaves são de teste, nenhum cliente o usa e não houve auditoria externa."
+  "x4": "Mostrar uso fora do projeto. Todas as chaves são de teste, nenhum cliente o usa e não houve auditoria externa.",
+  "plan": {
+   "h": "O que o Gravit ainda não consegue fazer, e quando conseguirá",
+   "intro": "Cada limite tem um método e uma data. São datas-alvo, não promessas. Se uma data mudar, diremos aqui.",
+   "path_h": "O caminho em 2027",
+   "path": [
+    [
+     "Davos, de 18 a 22 de janeiro",
+     "estes quatro limites fechados"
+    ],
+    [
+     "MWC Barcelona, de 1 a 4 de março",
+     "resultados do piloto"
+    ],
+    [
+     "NVIDIA GTC, de 15 a 18 de março",
+     "uma resposta verificável de um modelo de linguagem"
+    ]
+   ],
+   "how": "Como.",
+   "done": "Concluído quando",
+   "rem": "O que fica:",
+   "cards": [
+    [
+     "Detetar um modelo partilhado",
+     "até 10 de janeiro de 2027",
+     "Dois verificadores no mesmo modelo podem errar juntos e contar ainda assim como duas fontes.",
+     "Os operadores indicarão no registo que modelo cada chave usa. Chaves no mesmo modelo contarão como uma só fonte, e também as chaves sem modelo indicado. Como passo seguinte mediremos, com perguntas de resposta conhecida, com que frequência modelos diferentes erram juntos.",
+     "um teste público mostra que duas assinaturas num mesmo modelo não dão um Verified Fact.",
+     "uma declaração falsa sobre um modelo pode ser suspeitada por erros idênticos, mas nem sempre provada."
+    ],
+    [
+     "Tornar a independência verificável",
+     "até 15 de janeiro de 2027",
+     "A independência assenta no que o registo declara, e o conluio não é detetado.",
+     "Publicaremos quem detém cada operador, onde funciona e que modelos e dados usa. Os operadores confirmam isto todos os anos. Receberão tarefas de controlo com resposta conhecida, e publicaremos onde os seus erros coincidem.",
+     "cada operador do registo de produção tem um perfil público e os operadores receberam as primeiras tarefas de controlo.",
+     "a independência não pode ser totalmente provada. Um conluio cuidadoso num único caso pode passar despercebido."
+    ],
+    [
+     "Escolher um nível por montante",
+     "até 12 de janeiro de 2027",
+     "Onde as provas decidem, exige-se sempre Verified Fact, seja qual for o montante.",
+     "O proprietário definirá escalões na política: até que montante é necessário que nível e de quantos operadores independentes. Para montantes pequenos poderá aceitar um nível abaixo de Verified Fact. O montante é lido da própria ação e o agente não pode alterar o limiar. Um limite total por período impede que um pagamento seja dividido. Se o montante ou a moeda não forem claros, aplica-se a regra mais estrita.",
+     "o código e os testes para limites de escalão, pagamentos divididos e moedas desconhecidas são públicos.",
+     "o proprietário decide que limiar é sensato. Os pagamentos precisam de consentimento humano em qualquer montante."
+    ],
+    [
+     "Mostrar uso fora do projeto",
+     "começa a 15 de janeiro de 2027",
+     "Todas as chaves são de teste, nenhum cliente usa o Gravit e não houve auditoria externa.",
+     "Até 12 de janeiro cinco detentores criarão as chaves raiz de produção, e pelo menos três têm de assinar o registo. A partir de 15 de janeiro começam a trabalhar dois operadores externos e um piloto. A auditoria externa começa logo após a criação das chaves de produção.",
+     "as chaves de produção existem, dois operadores externos estão no registo, o piloto está em curso e o relatório do auditor é publicado na íntegra.",
+     "um piloto que começou ainda não prova o seu valor. Publicaremos os seus resultados à parte, incluindo falhas."
+    ]
+   ],
+   "w_h": "Trabalhe connosco",
+   "w_p": "Quanto mais participantes independentes, mais forte é a verificação.",
+   "w": [
+    [
+     "Operadores.",
+     "Execute um verificador independente com a sua própria chave."
+    ],
+    [
+     "Investigadores.",
+     "Escreva perguntas de controlo ou encontre um erro no nosso trabalho."
+    ],
+    [
+     "Organizações.",
+     "Teste um tipo de decisão em modo sombra, sem efeito nas suas operações."
+    ],
+    [
+     "Auditores e financiadores.",
+     "Ajudem a tornar regulares as revisões externas."
+    ]
+   ],
+   "btn1": "Contacte-nos",
+   "btn2": "Ver o código"
+  }
  },
  "pl": {
   "title": "Gravit: dowody, zanim agent AI zacznie działać",
@@ -340,7 +808,85 @@
   "x1": "Zauważyć, że dwa weryfikatory działają na tym samym modelu. Mogą razem się mylić i nadal liczyć się jako dwa źródła.",
   "x2": "Udowodnić niezależności. Opiera się ona na tym, co deklaruje rejestr, a zmowa nie jest wykrywana.",
   "x3": "Pozwolić właścicielowi wybrać poziom według kwoty. Tam, gdzie decydują dowody, zawsze wymagany jest Verified Fact.",
-  "x4": "Pokazać użycia poza projektem. Wszystkie klucze są testowe, żaden klient z tego nie korzysta i nie było audytu zewnętrznego."
+  "x4": "Pokazać użycia poza projektem. Wszystkie klucze są testowe, żaden klient z tego nie korzysta i nie było audytu zewnętrznego.",
+  "plan": {
+   "h": "Czego Gravit jeszcze nie potrafi i kiedy będzie potrafił",
+   "intro": "Każde ograniczenie ma metodę i termin. To terminy docelowe, nie obietnice. Jeśli termin się przesunie, napiszemy o tym tutaj.",
+   "path_h": "Droga w 2027",
+   "path": [
+    [
+     "Davos, 18 do 22 stycznia",
+     "te cztery ograniczenia zamknięte"
+    ],
+    [
+     "MWC Barcelona, 1 do 4 marca",
+     "wyniki pilotażu"
+    ],
+    [
+     "NVIDIA GTC, 15 do 18 marca",
+     "weryfikowalna odpowiedź modelu językowego"
+    ]
+   ],
+   "how": "Jak.",
+   "done": "Gotowe, gdy",
+   "rem": "Co zostaje:",
+   "cards": [
+    [
+     "Wykryć wspólny model",
+     "do 10 stycznia 2027",
+     "Dwa weryfikatory na tym samym modelu mogą się razem mylić i nadal liczyć się jako dwa źródła.",
+     "Operatorzy podadzą w rejestrze, jakiego modelu używa każdy klucz. Klucze na tym samym modelu będą liczone jako jedno źródło, podobnie klucze bez podanego modelu. W kolejnym kroku zmierzymy na pytaniach o znanej odpowiedzi, jak często różne modele mylą się razem.",
+     "publiczny test pokazuje, że dwa podpisy na jednym modelu nie dają Verified Fact.",
+     "fałszywą informację o modelu można podejrzewać po identycznych błędach, ale nie zawsze udowodnić."
+    ],
+    [
+     "Uczynić niezależność sprawdzalną",
+     "do 15 stycznia 2027",
+     "Niezależność opiera się na tym, co deklaruje rejestr, a zmowa nie jest wykrywana.",
+     "Opublikujemy, kto jest właścicielem każdego operatora, gdzie działa i czyich modeli i danych używa. Operatorzy potwierdzają to co roku. Otrzymają zadania kontrolne o znanej odpowiedzi, a my opublikujemy, gdzie ich błędy się pokrywają.",
+     "każdy operator rejestru produkcyjnego ma publiczny profil, a operatorzy otrzymali pierwsze zadania kontrolne.",
+     "niezależności nie da się w pełni udowodnić. Ostrożna zmowa w pojedynczym przypadku może pozostać niezauważona."
+    ],
+    [
+     "Wybierać poziom według kwoty",
+     "do 12 stycznia 2027",
+     "Tam, gdzie decydują dowody, zawsze wymagany jest Verified Fact, bez względu na kwotę.",
+     "Właściciel ustali w polityce progi: do jakiej kwoty potrzebny jest jaki poziom i od ilu niezależnych operatorów. Przy małych kwotach może przyjąć poziom niższy niż Verified Fact. Kwota jest odczytywana z samej akcji, a agent nie może zmienić progu. Łączny limit na okres nie pozwala podzielić płatności. Jeśli kwota lub waluta jest niejasna, obowiązuje najsurowsza reguła.",
+     "kod i testy dla granic progów, dzielenia płatności i nieznanych walut są publiczne.",
+     "właściciel decyduje, jaki próg jest rozsądny. Płatności wymagają zgody człowieka przy każdej kwocie."
+    ],
+    [
+     "Pokazać użycie poza projektem",
+     "start 15 stycznia 2027",
+     "Wszystkie klucze są testowe, żaden klient nie korzysta z Gravit i nie było audytu zewnętrznego.",
+     "Do 12 stycznia pięciu posiadaczy utworzy produkcyjne klucze główne, a co najmniej trzech musi podpisać rejestr. Od 15 stycznia pracę zaczynają dwaj zewnętrzni operatorzy i pilotaż. Audyt zewnętrzny zaczyna się zaraz po utworzeniu kluczy produkcyjnych.",
+     "klucze produkcyjne istnieją, dwaj zewnętrzni operatorzy są w rejestrze, pilotaż trwa, a raport audytora jest opublikowany w całości.",
+     "rozpoczęty pilotaż nie dowodzi jeszcze swojej wartości. Jego wyniki, w tym porażki, opublikujemy osobno."
+    ]
+   ],
+   "w_h": "Pracuj z nami",
+   "w_p": "Im więcej niezależnych uczestników, tym silniejsza weryfikacja.",
+   "w": [
+    [
+     "Operatorzy.",
+     "Uruchom niezależny weryfikator z własnym kluczem."
+    ],
+    [
+     "Badacze.",
+     "Napisz pytania kontrolne albo znajdź błąd w naszej pracy."
+    ],
+    [
+     "Organizacje.",
+     "Przetestuj jeden rodzaj decyzji w trybie cienia, bez wpływu na działalność."
+    ],
+    [
+     "Audytorzy i fundatorzy.",
+     "Pomóżcie uczynić przeglądy zewnętrzne regularnymi."
+    ]
+   ],
+   "btn1": "Napisz do nas",
+   "btn2": "Zobacz kod"
+  }
  },
  "cs": {
   "title": "Gravit: důkazy dříve, než agent AI jedná",
@@ -389,7 +935,85 @@
   "x1": "Poznat, že dva ověřovatelé běží na stejném modelu. Mohou se mýlit společně a přesto se počítat jako dva zdroje.",
   "x2": "Prokázat nezávislost. Opírá se o to, co deklaruje registr, a tajná dohoda se nezjišťuje.",
   "x3": "Nechat vlastníka zvolit úroveň podle částky. Kde rozhodují důkazy, vyžaduje se vždy Verified Fact.",
-  "x4": "Ukázat použití mimo projekt. Všechny klíče jsou testovací, žádný zákazník to nepoužívá a externí audit nebyl."
+  "x4": "Ukázat použití mimo projekt. Všechny klíče jsou testovací, žádný zákazník to nepoužívá a externí audit nebyl.",
+  "plan": {
+   "h": "Co Gravit zatím neumí a kdy to bude umět",
+   "intro": "Každé omezení má metodu a termín. Jsou to cílové termíny, ne sliby. Pokud se termín posune, napíšeme to zde.",
+   "path_h": "Cesta v roce 2027",
+   "path": [
+    [
+     "Davos, 18. až 22. ledna",
+     "tato čtyři omezení uzavřena"
+    ],
+    [
+     "MWC Barcelona, 1. až 4. března",
+     "výsledky pilotu"
+    ],
+    [
+     "NVIDIA GTC, 15. až 18. března",
+     "ověřitelná odpověď jazykového modelu"
+    ]
+   ],
+   "how": "Jak.",
+   "done": "Hotovo, když",
+   "rem": "Co zůstává:",
+   "cards": [
+    [
+     "Poznat sdílený model",
+     "do 10. ledna 2027",
+     "Dva ověřovatelé na stejném modelu se mohou mýlit společně a přesto se počítat jako dva zdroje.",
+     "Operátoři uvedou v registru, jaký model každý klíč používá. Klíče na stejném modelu se budou počítat jako jeden zdroj, stejně jako klíče bez uvedeného modelu. Dalším krokem změříme na otázkách se známou odpovědí, jak často se různé modely mýlí společně.",
+     "veřejný test ukazuje, že dva podpisy na jednom modelu nedávají Verified Fact.",
+     "nepravdivý údaj o modelu lze podezírat podle shodných chyb, ale ne vždy prokázat."
+    ],
+    [
+     "Udělat nezávislost ověřitelnou",
+     "do 15. ledna 2027",
+     "Nezávislost stojí na tom, co deklaruje registr, a tajná dohoda se nezjišťuje.",
+     "Zveřejníme, kdo každého operátora vlastní, kde běží a čí modely a data používá. Operátoři to každý rok potvrzují. Dostanou kontrolní úlohy se známou odpovědí a my zveřejníme, kde se jejich chyby shodují.",
+     "každý operátor produkčního registru má veřejný profil a operátoři dostali první kontrolní úlohy.",
+     "nezávislost nelze plně prokázat. Opatrná tajná dohoda v jediném případě může zůstat nepovšimnuta."
+    ],
+    [
+     "Volit úroveň podle částky",
+     "do 12. ledna 2027",
+     "Kde rozhodují důkazy, vyžaduje se vždy Verified Fact, bez ohledu na částku.",
+     "Vlastník nastaví v politice stupně: do jaké částky je potřeba jaká úroveň a od kolika nezávislých operátorů. U malých částek může přijmout úroveň nižší než Verified Fact. Částka se čte ze samotné akce a agent nemůže změnit práh. Celkový limit za období brání rozdělení platby. Pokud je částka nebo měna nejasná, platí nejpřísnější pravidlo.",
+     "kód a testy pro hranice stupňů, dělené platby a neznámé měny jsou veřejné.",
+     "jaký práh je rozumný, rozhoduje vlastník. Platby vyžadují lidský souhlas při jakékoli částce."
+    ],
+    [
+     "Ukázat použití mimo projekt",
+     "začíná 15. ledna 2027",
+     "Všechny klíče jsou testovací, žádný zákazník Gravit nepoužívá a externí audit nebyl.",
+     "Do 12. ledna pět držitelů vytvoří produkční kořenové klíče a nejméně tři musí podepsat registr. Od 15. ledna začnou pracovat dva externí operátoři a pilot. Externí audit začíná hned po vytvoření produkčních klíčů.",
+     "produkční klíče existují, dva externí operátoři jsou v registru, pilot běží a zpráva auditora je zveřejněna celá.",
+     "zahájený pilot ještě neprokazuje svou hodnotu. Jeho výsledky včetně neúspěchů zveřejníme zvlášť."
+    ]
+   ],
+   "w_h": "Pracujte s námi",
+   "w_p": "Čím více nezávislých účastníků, tím silnější kontrola.",
+   "w": [
+    [
+     "Operátoři.",
+     "Provozujte nezávislý ověřovatel s vlastním klíčem."
+    ],
+    [
+     "Výzkumníci.",
+     "Napište kontrolní otázky nebo najděte chybu v naší práci."
+    ],
+    [
+     "Organizace.",
+     "Vyzkoušejte jeden typ rozhodnutí ve stínovém režimu, bez vlivu na provoz."
+    ],
+    [
+     "Auditoři a donoři.",
+     "Pomozte, aby externí kontroly byly pravidelné."
+    ]
+   ],
+   "btn1": "Napište nám",
+   "btn2": "Zobrazit kód"
+  }
  },
  "sk": {
   "title": "Gravit: dôkazy skôr, než agent AI koná",
@@ -438,7 +1062,85 @@
   "x1": "Zistiť, že dvaja overovatelia bežia na rovnakom modeli. Môžu sa mýliť spoločne a aj tak sa počítať ako dva zdroje.",
   "x2": "Dokázať nezávislosť. Opiera sa o to, čo deklaruje register, a tajná dohoda sa nezisťuje.",
   "x3": "Nechať vlastníka zvoliť úroveň podľa sumy. Kde rozhodujú dôkazy, vyžaduje sa vždy Verified Fact.",
-  "x4": "Ukázať použitie mimo projektu. Všetky kľúče sú testovacie, žiadny zákazník to nepoužíva a externý audit nebol."
+  "x4": "Ukázať použitie mimo projektu. Všetky kľúče sú testovacie, žiadny zákazník to nepoužíva a externý audit nebol.",
+  "plan": {
+   "h": "Čo Gravit zatiaľ nevie a kedy to bude vedieť",
+   "intro": "Každé obmedzenie má metódu a termín. Sú to cieľové termíny, nie sľuby. Ak sa termín posunie, napíšeme to tu.",
+   "path_h": "Cesta v roku 2027",
+   "path": [
+    [
+     "Davos, 18. až 22. januára",
+     "tieto štyri obmedzenia uzavreté"
+    ],
+    [
+     "MWC Barcelona, 1. až 4. marca",
+     "výsledky pilotu"
+    ],
+    [
+     "NVIDIA GTC, 15. až 18. marca",
+     "overiteľná odpoveď jazykového modelu"
+    ]
+   ],
+   "how": "Ako.",
+   "done": "Hotové, keď",
+   "rem": "Čo zostáva:",
+   "cards": [
+    [
+     "Zistiť zdieľaný model",
+     "do 10. januára 2027",
+     "Dvaja overovatelia na rovnakom modeli sa môžu mýliť spoločne a aj tak sa počítať ako dva zdroje.",
+     "Operátori uvedú v registri, aký model každý kľúč používa. Kľúče na rovnakom modeli sa budú počítať ako jeden zdroj, rovnako ako kľúče bez uvedeného modelu. Ďalším krokom zmeriame na otázkach so známou odpoveďou, ako často sa rôzne modely mýlia spoločne.",
+     "verejný test ukazuje, že dva podpisy na jednom modeli nedávajú Verified Fact.",
+     "nepravdivý údaj o modeli možno podozrievať podľa zhodných chýb, ale nie vždy dokázať."
+    ],
+    [
+     "Urobiť nezávislosť overiteľnou",
+     "do 15. januára 2027",
+     "Nezávislosť stojí na tom, čo deklaruje register, a tajná dohoda sa nezisťuje.",
+     "Zverejníme, kto vlastní každého operátora, kde beží a čie modely a dáta používa. Operátori to každý rok potvrdzujú. Dostanú kontrolné úlohy so známou odpoveďou a my zverejníme, kde sa ich chyby zhodujú.",
+     "každý operátor produkčného registra má verejný profil a operátori dostali prvé kontrolné úlohy.",
+     "nezávislosť nemožno úplne dokázať. Opatrná tajná dohoda v jedinom prípade môže zostať nepovšimnutá."
+    ],
+    [
+     "Voliť úroveň podľa sumy",
+     "do 12. januára 2027",
+     "Kde rozhodujú dôkazy, vyžaduje sa vždy Verified Fact, bez ohľadu na sumu.",
+     "Vlastník nastaví v politike stupne: do akej sumy je potrebná aká úroveň a od koľkých nezávislých operátorov. Pri malých sumách môže prijať úroveň nižšiu ako Verified Fact. Suma sa číta zo samotnej akcie a agent nemôže zmeniť prah. Celkový limit za obdobie bráni rozdeleniu platby. Ak je suma alebo mena nejasná, platí najprísnejšie pravidlo.",
+     "kód a testy pre hranice stupňov, delené platby a neznáme meny sú verejné.",
+     "aký prah je rozumný, rozhoduje vlastník. Platby vyžadujú ľudský súhlas pri akejkoľvek sume."
+    ],
+    [
+     "Ukázať použitie mimo projektu",
+     "začína 15. januára 2027",
+     "Všetky kľúče sú testovacie, žiadny zákazník Gravit nepoužíva a externý audit nebol.",
+     "Do 12. januára päť držiteľov vytvorí produkčné koreňové kľúče a najmenej traja musia podpísať register. Od 15. januára začnú pracovať dvaja externí operátori a pilot. Externý audit začína hneď po vytvorení produkčných kľúčov.",
+     "produkčné kľúče existujú, dvaja externí operátori sú v registri, pilot beží a správa audítora je zverejnená celá.",
+     "začatý pilot ešte nedokazuje svoju hodnotu. Jeho výsledky vrátane neúspechov zverejníme osobitne."
+    ]
+   ],
+   "w_h": "Pracujte s nami",
+   "w_p": "Čím viac nezávislých účastníkov, tým silnejšia kontrola.",
+   "w": [
+    [
+     "Operátori.",
+     "Prevádzkujte nezávislý overovateľ s vlastným kľúčom."
+    ],
+    [
+     "Výskumníci.",
+     "Napíšte kontrolné otázky alebo nájdite chybu v našej práci."
+    ],
+    [
+     "Organizácie.",
+     "Vyskúšajte jeden typ rozhodnutí v tieňovom režime, bez vplyvu na prevádzku."
+    ],
+    [
+     "Audítori a donori.",
+     "Pomôžte, aby externé kontroly boli pravidelné."
+    ]
+   ],
+   "btn1": "Napíšte nám",
+   "btn2": "Zobraziť kód"
+  }
  },
  "sl": {
   "title": "Gravit: dokazi, preden agent UI ukrepa",
@@ -487,7 +1189,85 @@
   "x1": "Opaziti, da dva preverjevalca tečeta na istem modelu. Lahko se zmotita skupaj in se vseeno štejeta kot dva vira.",
   "x2": "Dokazati neodvisnosti. Temelji na tem, kar navaja register, dogovarjanje pa se ne zazna.",
   "x3": "Lastniku omogočiti izbiro stopnje glede na znesek. Kjer odločajo dokazi, se vedno zahteva Verified Fact.",
-  "x4": "Pokazati uporabe zunaj projekta. Vsi ključi so testni, nobena stranka ga ne uporablja in zunanje revizije ni bilo."
+  "x4": "Pokazati uporabe zunaj projekta. Vsi ključi so testni, nobena stranka ga ne uporablja in zunanje revizije ni bilo.",
+  "plan": {
+   "h": "Česa Gravit še ne zmore in kdaj bo",
+   "intro": "Vsaka omejitev ima metodo in rok. To so ciljni roki, ne obljube. Če se rok premakne, bomo to zapisali tukaj.",
+   "path_h": "Pot v letu 2027",
+   "path": [
+    [
+     "Davos, od 18. do 22. januarja",
+     "te štiri omejitve zaprte"
+    ],
+    [
+     "MWC Barcelona, od 1. do 4. marca",
+     "rezultati pilota"
+    ],
+    [
+     "NVIDIA GTC, od 15. do 18. marca",
+     "preverljiv odgovor jezikovnega modela"
+    ]
+   ],
+   "how": "Kako.",
+   "done": "Končano, ko",
+   "rem": "Kaj ostane:",
+   "cards": [
+    [
+     "Opaziti skupni model",
+     "do 10. januarja 2027",
+     "Dva preverjevalca na istem modelu se lahko zmotita skupaj in se vseeno štejeta kot dva vira.",
+     "Operaterji bodo v registru navedli, kateri model uporablja vsak ključ. Ključi na istem modelu bodo šteli kot en vir, prav tako ključi brez navedenega modela. Kot naslednji korak bomo na vprašanjih z znanim odgovorom izmerili, kako pogosto se različni modeli zmotijo skupaj.",
+     "javni test pokaže, da dva podpisa na enem modelu ne dasta Verified Fact.",
+     "lažen podatek o modelu je mogoče slutiti po enakih napakah, ne pa vedno dokazati."
+    ],
+    [
+     "Narediti neodvisnost preverljivo",
+     "do 15. januarja 2027",
+     "Neodvisnost temelji na tem, kar navaja register, dogovarjanje pa se ne zazna.",
+     "Objavili bomo, kdo je lastnik vsakega operaterja, kje deluje ter čigave modele in podatke uporablja. Operaterji to potrdijo vsako leto. Prejeli bodo kontrolne naloge z znanim odgovorom, mi pa bomo objavili, kje se njihove napake ujemajo.",
+     "ima vsak operater produkcijskega registra javni profil in so operaterji prejeli prve kontrolne naloge.",
+     "neodvisnosti ni mogoče povsem dokazati. Previdno dogovarjanje v enem primeru lahko ostane neopaženo."
+    ],
+    [
+     "Izbrati stopnjo glede na znesek",
+     "do 12. januarja 2027",
+     "Kjer odločajo dokazi, se vedno zahteva Verified Fact, ne glede na znesek.",
+     "Lastnik bo v politiki določil razrede: do katerega zneska je potrebna katera stopnja in od koliko neodvisnih operaterjev. Pri majhnih zneskih lahko sprejme stopnjo pod Verified Fact. Znesek se prebere iz samega dejanja in agent praga ne more spremeniti. Skupna omejitev za obdobje prepreči razdelitev plačila. Če znesek ali valuta nista jasna, velja najstrožje pravilo.",
+     "so koda in testi za meje razredov, razdeljena plačila in neznane valute javni.",
+     "kateri prag je smiseln, odloči lastnik. Plačila zahtevajo človeško soglasje pri vsakem znesku."
+    ],
+    [
+     "Pokazati uporabo zunaj projekta",
+     "začetek 15. januarja 2027",
+     "Vsi ključi so testni, nobena stranka ne uporablja Gravita in zunanje revizije ni bilo.",
+     "Do 12. januarja bo pet imetnikov ustvarilo produkcijske korenske ključe, register pa morajo podpisati vsaj trije. Od 15. januarja začneta delati dva zunanja operaterja in pilot. Zunanja revizija se začne takoj po ustvarjanju produkcijskih ključev.",
+     "produkcijski ključi obstajajo, dva zunanja operaterja sta v registru, pilot teče in poročilo revizorja je objavljeno v celoti.",
+     "začeti pilot še ne dokazuje svoje vrednosti. Njegove rezultate, tudi neuspehe, bomo objavili posebej."
+    ]
+   ],
+   "w_h": "Delajte z nami",
+   "w_p": "Več ko je neodvisnih udeležencev, močnejše je preverjanje.",
+   "w": [
+    [
+     "Operaterji.",
+     "Zaženite neodvisen preverjevalnik z lastnim ključem."
+    ],
+    [
+     "Raziskovalci.",
+     "Napišite kontrolna vprašanja ali najdite napako v našem delu."
+    ],
+    [
+     "Organizacije.",
+     "Preizkusite eno vrsto odločitev v senčnem načinu, brez vpliva na delovanje."
+    ],
+    [
+     "Revizorji in financerji.",
+     "Pomagajte, da bodo zunanji pregledi redni."
+    ]
+   ],
+   "btn1": "Pišite nam",
+   "btn2": "Poglejte kodo"
+  }
  },
  "sr": {
   "title": "Gravit: докази пре него што агент ВИ делује",
@@ -536,7 +1316,85 @@
   "x1": "Да примети да два верификатора раде на истом моделу. Могу заједно да погреше и ипак да се рачунају као два извора.",
   "x2": "Да докаже независност. Она почива на ономе што регистар изјављује, а дослух се не открива.",
   "x3": "Да власнику дозволи избор нивоа према износу. Где одлучују докази, увек се захтева Verified Fact.",
-  "x4": "Да покаже употребу ван пројекта. Сви кључеви су тест кључеви, ниједан клијент га не користи и није било спољне ревизије."
+  "x4": "Да покаже употребу ван пројекта. Сви кључеви су тест кључеви, ниједан клијент га не користи и није било спољне ревизије.",
+  "plan": {
+   "h": "Шта Gravit још не може и када ће моћи",
+   "intro": "Свако ограничење има метод и рок. То су циљни рокови, а не обећања. Ако се рок помери, написаћемо то овде.",
+   "path_h": "Пут у 2027.",
+   "path": [
+    [
+     "Давос, од 18. до 22. јануара",
+     "ова четири ограничења затворена"
+    ],
+    [
+     "MWC Barcelona, од 1. до 4. марта",
+     "резултати пилота"
+    ],
+    [
+     "NVIDIA GTC, од 15. до 18. марта",
+     "проверљив одговор језичког модела"
+    ]
+   ],
+   "how": "Како.",
+   "done": "Готово када",
+   "rem": "Шта остаје:",
+   "cards": [
+    [
+     "Приметити заједнички модел",
+     "до 10. јануара 2027.",
+     "Два верификатора на истом моделу могу заједно да погреше и ипак да се рачунају као два извора.",
+     "Оператори ће у регистру навести који модел користи сваки кључ. Кључеви на истом моделу рачунаће се као један извор, као и кључеви без наведеног модела. Следећим кораком измерићемо, на питањима са познатим одговором, колико често различити модели греше заједно.",
+     "јавни тест показује да два потписа на једном моделу не дају Verified Fact.",
+     "лажан податак о моделу може се посумњати по истим грешкама, али не увек доказати."
+    ],
+    [
+     "Учинити независност проверљивом",
+     "до 15. јануара 2027.",
+     "Независност почива на ономе што регистар изјављује, а дослух се не открива.",
+     "Објавићемо ко је власник сваког оператора, где ради и чије моделе и податке користи. Оператори то потврђују сваке године. Добијаће контролне задатке са познатим одговором, а ми ћемо објавити где им се грешке поклапају.",
+     "сваки оператор продукционог регистра има јавни профил и оператори су добили прве контролне задатке.",
+     "независност се не може потпуно доказати. Опрезан дослух у једном случају може остати непримећен."
+    ],
+    [
+     "Бирати ниво према износу",
+     "до 12. јануара 2027.",
+     "Где одлучују докази, увек се захтева Verified Fact, без обзира на износ.",
+     "Власник ће у политици одредити степене: до ког износа је потребан који ниво и од колико независних оператора. За мале износе моћи ће да прихвати ниво нижи од Verified Fact. Износ се чита из саме радње и агент не може да промени праг. Укупно ограничење по периоду спречава дељење плаћања. Ако износ или валута нису јасни, важи најстроже правило.",
+     "код и тестови за границе степена, подељена плаћања и непознате валуте су јавни.",
+     "који праг је разуман, одлучује власник. Плаћања захтевају људску сагласност при сваком износу."
+    ],
+    [
+     "Показати употребу ван пројекта",
+     "почетак 15. јануара 2027.",
+     "Сви кључеви су тест кључеви, ниједан клијент не користи Gravit и није било спољне ревизије.",
+     "До 12. јануара пет ималаца ће направити продукционе коренске кључеве, а најмање три морају потписати регистар. Од 15. јануара почињу да раде два спољна оператора и пилот. Спољна ревизија почиње одмах после стварања продукционих кључева.",
+     "продукциони кључеви постоје, два спољна оператора су у регистру, пилот траје и извештај ревизора је објављен у целости.",
+     "започети пилот још не доказује своју вредност. Његове резултате, укључујући неуспехе, објавићемо засебно."
+    ]
+   ],
+   "w_h": "Радите са нама",
+   "w_p": "Што више независних учесника, то јача провера.",
+   "w": [
+    [
+     "Оператори.",
+     "Покрените независни верификатор са сопственим кључем."
+    ],
+    [
+     "Истраживачи.",
+     "Напишите контролна питања или пронађите грешку у нашем раду."
+    ],
+    [
+     "Организације.",
+     "Испробајте једну врсту одлука у режиму сенке, без утицаја на рад."
+    ],
+    [
+     "Ревизори и финансијери.",
+     "Помозите да спољне провере буду редовне."
+    ]
+   ],
+   "btn1": "Пишите нам",
+   "btn2": "Погледајте код"
+  }
  },
  "hu": {
   "title": "Gravit: bizonyítékok, mielőtt egy MI-ügynök cselekszik",
@@ -585,7 +1443,85 @@
   "x1": "Észrevenni, hogy két ellenőrző ugyanazon a modellen fut. Együtt tévedhetnek, és mégis két forrásnak számítanak.",
   "x2": "Bizonyítani a függetlenséget. Ez azon alapul, amit a nyilvántartás kijelent, és az összejátszást nem észleli.",
   "x3": "Hagyni, hogy a tulajdonos összeg szerint válasszon szintet. Ahol bizonyítékok döntenek, mindig Verified Fact szükséges.",
-  "x4": "Projekten kívüli használatot felmutatni. Minden kulcs tesztkulcs, egyetlen ügyfél sem használja, és külső audit nem volt."
+  "x4": "Projekten kívüli használatot felmutatni. Minden kulcs tesztkulcs, egyetlen ügyfél sem használja, és külső audit nem volt.",
+  "plan": {
+   "h": "Amit a Gravit még nem tud, és mikorra fogja tudni",
+   "intro": "Minden korlátnak van módszere és határideje. Ezek célidőpontok, nem ígéretek. Ha egy időpont változik, itt jelezzük.",
+   "path_h": "Az út 2027-ben",
+   "path": [
+    [
+     "Davos, január 18. és 22. között",
+     "ez a négy korlát lezárva"
+    ],
+    [
+     "MWC Barcelona, március 1. és 4. között",
+     "a pilot eredményei"
+    ],
+    [
+     "NVIDIA GTC, március 15. és 18. között",
+     "egy nyelvi modell ellenőrizhető válasza"
+    ]
+   ],
+   "how": "Hogyan.",
+   "done": "Kész, ha",
+   "rem": "Ami marad:",
+   "cards": [
+    [
+     "Észrevenni a közös modellt",
+     "2027. január 10-ig",
+     "Két ellenőrző ugyanazon a modellen együtt tévedhet, és mégis két forrásnak számít.",
+     "Az üzemeltetők a nyilvántartásban megadják, melyik modellt használja az egyes kulcs. Az azonos modellen futó kulcsok egy forrásnak számítanak, és a modell megadása nélküli kulcsok is. Következő lépésként ismert válaszú kérdéseken mérjük, milyen gyakran tévednek együtt különböző modellek.",
+     "egy nyilvános teszt mutatja, hogy egy modellen két aláírás nem ad Verified Fact-ot.",
+     "a modellről tett hamis állítás azonos hibákból gyanítható, de nem mindig bizonyítható."
+    ],
+    [
+     "Ellenőrizhetővé tenni a függetlenséget",
+     "2027. január 15-ig",
+     "A függetlenség azon alapul, amit a nyilvántartás kijelent, és az összejátszást nem észleli.",
+     "Közzétesszük, ki birtokolja az egyes üzemeltetőket, hol működnek, és kinek a modelljeit és adatait használják. Az üzemeltetők ezt évente megerősítik. Ismert válaszú ellenőrző feladatokat kapnak, mi pedig közzétesszük, hol esnek egybe a hibáik.",
+     "az éles nyilvántartás minden üzemeltetőjének van nyilvános profilja, és az üzemeltetők megkapták az első ellenőrző feladatokat.",
+     "a függetlenség teljesen nem bizonyítható. Egy óvatos összejátszás egyetlen esetben észrevétlen maradhat."
+    ],
+    [
+     "Szintet választani összeg szerint",
+     "2027. január 12-ig",
+     "Ahol bizonyítékok döntenek, mindig Verified Fact szükséges, összegtől függetlenül.",
+     "A tulajdonos a szabályzatban sávokat állít be: mekkora összegig milyen szint kell, és hány független üzemeltetőtől. Kis összegeknél elfogadhat a Verified Fact alatti szintet is. Az összeget magából a műveletből olvassuk ki, és az ügynök nem módosíthatja a küszöböt. Egy időszakra vonatkozó összkorlát megakadályozza a fizetés szétdarabolását. Ha az összeg vagy a pénznem nem egyértelmű, a legszigorúbb szabály érvényes.",
+     "a sávhatárok, a szétdarabolt fizetések és az ismeretlen pénznemek kódja és tesztjei nyilvánosak.",
+     "hogy melyik küszöb ésszerű, a tulajdonos dönti el. A fizetésekhez bármekkora összegnél emberi hozzájárulás kell."
+    ],
+    [
+     "Projekten kívüli használat felmutatása",
+     "kezdés 2027. január 15.",
+     "Minden kulcs tesztkulcs, egyetlen ügyfél sem használja a Gravitot, és külső audit nem volt.",
+     "Január 12-ig öt kulcstartó létrehozza az éles gyökérkulcsokat, és legalább háromnak alá kell írnia a nyilvántartást. Január 15-től két külső üzemeltető és egy pilot kezdi meg a munkát. A külső audit közvetlenül az éles kulcsok létrehozása után indul.",
+     "az éles kulcsok léteznek, két külső üzemeltető szerepel a nyilvántartásban, a pilot fut, és az auditor jelentése teljes egészében megjelent.",
+     "egy elindult pilot még nem bizonyítja az értékét. Eredményeit, a kudarcokat is, külön tesszük közzé."
+    ]
+   ],
+   "w_h": "Dolgozzon velünk",
+   "w_p": "Minél több a független résztvevő, annál erősebb az ellenőrzés.",
+   "w": [
+    [
+     "Üzemeltetők.",
+     "Futtasson független ellenőrzőt saját kulccsal."
+    ],
+    [
+     "Kutatók.",
+     "Írjon ellenőrző kérdéseket, vagy találjon hibát a munkánkban."
+    ],
+    [
+     "Szervezetek.",
+     "Teszteljen egy döntéstípust árnyék üzemmódban, a működésére gyakorolt hatás nélkül."
+    ],
+    [
+     "Auditorok és támogatók.",
+     "Segítsenek rendszeressé tenni a külső felülvizsgálatokat."
+    ]
+   ],
+   "btn1": "Írjon nekünk",
+   "btn2": "A kód megtekintése"
+  }
  },
  "lt": {
   "title": "Gravit: įrodymai prieš DI agentui veikiant",
@@ -634,7 +1570,85 @@
   "x1": "Pastebėti, kad du tikrintojai veikia tuo pačiu modeliu. Jie gali kartu klysti ir vis tiek būti laikomi dviem šaltiniais.",
   "x2": "Įrodyti nepriklausomumo. Jis remiasi tuo, ką deklaruoja registras, o slaptas susitarimas neaptinkamas.",
   "x3": "Leisti savininkui pasirinkti lygį pagal sumą. Kur sprendžia įrodymai, visada reikalingas Verified Fact.",
-  "x4": "Parodyti naudojimo už projekto ribų. Visi raktai bandomieji, joks klientas jo nenaudoja ir išorinio audito nebuvo."
+  "x4": "Parodyti naudojimo už projekto ribų. Visi raktai bandomieji, joks klientas jo nenaudoja ir išorinio audito nebuvo.",
+  "plan": {
+   "h": "Ko Gravit dar negali ir kada galės",
+   "intro": "Kiekvienas apribojimas turi metodą ir terminą. Tai tiksliniai terminai, ne pažadai. Jei terminas pasikeis, parašysime čia.",
+   "path_h": "Kelias 2027 metais",
+   "path": [
+    [
+     "Davosas, sausio 18 iki 22 d.",
+     "šie keturi apribojimai panaikinti"
+    ],
+    [
+     "MWC Barcelona, kovo 1 iki 4 d.",
+     "pilotinio projekto rezultatai"
+    ],
+    [
+     "NVIDIA GTC, kovo 15 iki 18 d.",
+     "patikrinamas kalbos modelio atsakymas"
+    ]
+   ],
+   "how": "Kaip.",
+   "done": "Atlikta, kai",
+   "rem": "Kas lieka:",
+   "cards": [
+    [
+     "Pastebėti bendrą modelį",
+     "iki 2027 m. sausio 10 d.",
+     "Du tikrintojai tuo pačiu modeliu gali kartu klysti ir vis tiek būti laikomi dviem šaltiniais.",
+     "Operatoriai registre nurodys, kokį modelį naudoja kiekvienas raktas. Raktai tuo pačiu modeliu bus laikomi vienu šaltiniu, kaip ir raktai be nurodyto modelio. Kitu žingsniu klausimais su žinomu atsakymu išmatuosime, kaip dažnai skirtingi modeliai klysta kartu.",
+     "viešas testas rodo, kad du parašai tuo pačiu modeliu nesuteikia Verified Fact.",
+     "melagingą informaciją apie modelį galima įtarti iš vienodų klaidų, bet ne visada įrodyti."
+    ],
+    [
+     "Padaryti nepriklausomumą patikrinamą",
+     "iki 2027 m. sausio 15 d.",
+     "Nepriklausomumas remiasi tuo, ką deklaruoja registras, o slaptas susitarimas neaptinkamas.",
+     "Paskelbsime, kam priklauso kiekvienas operatorius, kur jis veikia ir kieno modelius bei duomenis naudoja. Operatoriai tai patvirtina kasmet. Jie gaus kontrolines užduotis su žinomu atsakymu, o mes paskelbsime, kur jų klaidos sutampa.",
+     "kiekvienas gamybinio registro operatorius turi viešą profilį, o operatoriai gavo pirmąsias kontrolines užduotis.",
+     "nepriklausomumo visiškai įrodyti neįmanoma. Atsargus slaptas susitarimas viename atvejyje gali likti nepastebėtas."
+    ],
+    [
+     "Rinktis lygį pagal sumą",
+     "iki 2027 m. sausio 12 d.",
+     "Kur sprendžia įrodymai, visada reikalaujama Verified Fact, nesvarbu, kokia suma.",
+     "Savininkas politikoje nustatys pakopas: iki kokios sumos koks lygis reikalingas ir iš kiek nepriklausomų operatorių. Mažoms sumoms jis galės priimti lygį, žemesnį už Verified Fact. Suma nuskaitoma iš paties veiksmo, ir agentas negali pakeisti ribos. Bendras laikotarpio limitas neleidžia išskaidyti mokėjimo. Jei suma ar valiuta neaiški, taikoma griežčiausia taisyklė.",
+     "pakopų ribų, išskaidytų mokėjimų ir nežinomų valiutų kodas ir testai yra vieši.",
+     "kokia riba protinga, sprendžia savininkas. Mokėjimams bet kokia suma reikia žmogaus sutikimo."
+    ],
+    [
+     "Parodyti naudojimą už projekto ribų",
+     "pradžia 2027 m. sausio 15 d.",
+     "Visi raktai bandomieji, joks klientas nenaudoja Gravit, išorinio audito nebuvo.",
+     "Iki sausio 12 d. penki turėtojai sukurs gamybinius šakninius raktus, o registrą turi pasirašyti bent trys. Nuo sausio 15 d. darbą pradeda du išoriniai operatoriai ir pilotinis projektas. Išorinis auditas prasideda iškart sukūrus gamybinius raktus.",
+     "gamybiniai raktai sukurti, du išoriniai operatoriai įtraukti į registrą, pilotinis projektas vyksta, o auditoriaus ataskaita paskelbta visa.",
+     "pradėtas pilotinis projektas dar neįrodo savo naudos. Jo rezultatus, įskaitant nesėkmes, paskelbsime atskirai."
+    ]
+   ],
+   "w_h": "Dirbkite su mumis",
+   "w_p": "Kuo daugiau nepriklausomų dalyvių, tuo stipresnis patikrinimas.",
+   "w": [
+    [
+     "Operatoriai.",
+     "Paleiskite nepriklausomą tikrintoją su savo raktu."
+    ],
+    [
+     "Tyrėjai.",
+     "Parašykite kontrolinius klausimus arba raskite klaidą mūsų darbe."
+    ],
+    [
+     "Organizacijos.",
+     "Išbandykite vieną sprendimų tipą šešėliniu režimu, nepaveikdami savo veiklos."
+    ],
+    [
+     "Auditoriai ir rėmėjai.",
+     "Padėkite išorines peržiūras padaryti reguliarias."
+    ]
+   ],
+   "btn1": "Parašykite mums",
+   "btn2": "Žiūrėti kodą"
+  }
  },
  "lv": {
   "title": "Gravit: pierādījumi, pirms MI aģents rīkojas",
@@ -683,7 +1697,85 @@
   "x1": "Pamanīt, ka divi pārbaudītāji darbojas uz viena modeļa. Tie var kļūdīties kopā un tomēr tikt skaitīti kā divi avoti.",
   "x2": "Pierādīt neatkarību. Tā balstās uz to, ko deklarē reģistrs, un slepena vienošanās netiek atklāta.",
   "x3": "Ļaut īpašniekam izvēlēties līmeni pēc summas. Kur izšķir pierādījumi, vienmēr nepieciešams Verified Fact.",
-  "x4": "Parādīt lietojumu ārpus projekta. Visas atslēgas ir testa atslēgas, neviens klients to neizmanto, un ārēja audita nav bijis."
+  "x4": "Parādīt lietojumu ārpus projekta. Visas atslēgas ir testa atslēgas, neviens klients to neizmanto, un ārēja audita nav bijis.",
+  "plan": {
+   "h": "Ko Gravit vēl nespēj un kad spēs",
+   "intro": "Katram ierobežojumam ir metode un termiņš. Tie ir mērķa termiņi, nevis solījumi. Ja termiņš mainīsies, mēs to šeit pateiksim.",
+   "path_h": "Ceļš 2027. gadā",
+   "path": [
+    [
+     "Davosa, 18. līdz 22. janvāris",
+     "šie četri ierobežojumi novērsti"
+    ],
+    [
+     "MWC Barcelona, 1. līdz 4. marts",
+     "pilotprojekta rezultāti"
+    ],
+    [
+     "NVIDIA GTC, 15. līdz 18. marts",
+     "pārbaudāma valodas modeļa atbilde"
+    ]
+   ],
+   "how": "Kā.",
+   "done": "Gatavs, kad",
+   "rem": "Kas paliek:",
+   "cards": [
+    [
+     "Pamanīt kopīgu modeli",
+     "līdz 2027. gada 10. janvārim",
+     "Divi pārbaudītāji uz viena modeļa var kļūdīties kopā un tomēr tikt skaitīti kā divi avoti.",
+     "Operatori reģistrā norādīs, kādu modeli izmanto katra atslēga. Atslēgas uz viena modeļa skaitīsies kā viens avots, tāpat arī atslēgas bez norādīta modeļa. Nākamajā solī ar jautājumiem, kuru atbilde zināma, izmērīsim, cik bieži dažādi modeļi kļūdās kopā.",
+     "publisks tests parāda, ka divi paraksti uz viena modeļa nedod Verified Fact.",
+     "nepatiesu informāciju par modeli var nojaust pēc vienādām kļūdām, bet ne vienmēr pierādīt."
+    ],
+    [
+     "Padarīt neatkarību pārbaudāmu",
+     "līdz 2027. gada 15. janvārim",
+     "Neatkarība balstās uz to, ko deklarē reģistrs, un slepena vienošanās netiek atklāta.",
+     "Publicēsim, kam pieder katrs operators, kur tas darbojas un kuru modeļus un datus izmanto. Operatori to apstiprina katru gadu. Viņi saņems kontroles uzdevumus ar zināmu atbildi, un mēs publicēsim, kur viņu kļūdas sakrīt.",
+     "katram ražošanas reģistra operatoram ir publisks profils un operatori ir saņēmuši pirmos kontroles uzdevumus.",
+     "neatkarību nevar pilnībā pierādīt. Uzmanīga slepena vienošanās vienā gadījumā var palikt nepamanīta."
+    ],
+    [
+     "Izvēlēties līmeni pēc summas",
+     "līdz 2027. gada 12. janvārim",
+     "Kur izšķir pierādījumi, vienmēr nepieciešams Verified Fact, neatkarīgi no summas.",
+     "Īpašnieks politikā noteiks pakāpes: līdz kādai summai kāds līmenis vajadzīgs un no cik neatkarīgiem operatoriem. Mazām summām viņš varēs pieņemt līmeni zem Verified Fact. Summa tiek nolasīta no pašas darbības, un aģents nevar mainīt slieksni. Kopējs limits periodā neļauj sadalīt maksājumu. Ja summa vai valūta nav skaidra, piemēro stingrāko noteikumu.",
+     "pakāpju robežu, sadalītu maksājumu un nezināmu valūtu kods un testi ir publiski.",
+     "kāds slieksnis ir saprātīgs, izlemj īpašnieks. Maksājumiem jebkurā summā vajadzīga cilvēka piekrišana."
+    ],
+    [
+     "Parādīt lietojumu ārpus projekta",
+     "sākums 2027. gada 15. janvārī",
+     "Visas atslēgas ir testa atslēgas, neviens klients neizmanto Gravit, un ārēja audita nav bijis.",
+     "Līdz 12. janvārim pieci turētāji izveidos ražošanas saknes atslēgas, un reģistru jāparaksta vismaz trim. No 15. janvāra darbu sāk divi ārēji operatori un pilotprojekts. Ārējais audits sākas uzreiz pēc ražošanas atslēgu izveides.",
+     "ražošanas atslēgas ir izveidotas, divi ārēji operatori ir reģistrā, pilotprojekts notiek un auditora ziņojums ir publicēts pilnībā.",
+     "sākts pilotprojekts vēl nepierāda savu vērtību. Tā rezultātus, arī neveiksmes, publicēsim atsevišķi."
+    ]
+   ],
+   "w_h": "Strādājiet ar mums",
+   "w_p": "Jo vairāk neatkarīgu dalībnieku, jo stiprāka pārbaude.",
+   "w": [
+    [
+     "Operatori.",
+     "Darbiniet neatkarīgu pārbaudītāju ar savu atslēgu."
+    ],
+    [
+     "Pētnieki.",
+     "Uzrakstiet kontroles jautājumus vai atrodiet kļūdu mūsu darbā."
+    ],
+    [
+     "Organizācijas.",
+     "Izmēģiniet vienu lēmumu veidu ēnas režīmā, neietekmējot darbību."
+    ],
+    [
+     "Auditori un finansētāji.",
+     "Palīdziet padarīt ārējās pārbaudes regulāras."
+    ]
+   ],
+   "btn1": "Rakstiet mums",
+   "btn2": "Skatīt kodu"
+  }
  },
  "et": {
   "title": "Gravit: tõendid enne, kui tehisintellekti agent tegutseb",
@@ -732,7 +1824,85 @@
   "x1": "Märgata, et kaks kontrollijat töötavad samal mudelil. Nad võivad koos eksida ja ikkagi lugeda kahe allikana.",
   "x2": "Tõestada sõltumatust. See tugineb sellele, mida register deklareerib, ja kokkumängu ei tuvastata.",
   "x3": "Lasta omanikul valida tase summa järgi. Kus otsustavad tõendid, nõutakse alati Verified Fact.",
-  "x4": "Näidata kasutust väljaspool projekti. Kõik võtmed on testvõtmed, ükski klient seda ei kasuta ja välisauditit pole olnud."
+  "x4": "Näidata kasutust väljaspool projekti. Kõik võtmed on testvõtmed, ükski klient seda ei kasuta ja välisauditit pole olnud.",
+  "plan": {
+   "h": "Mida Gravit veel ei oska ja millal oskab",
+   "intro": "Igal piirangul on meetod ja tähtaeg. Need on sihttähtajad, mitte lubadused. Kui tähtaeg muutub, ütleme seda siin.",
+   "path_h": "Tee aastal 2027",
+   "path": [
+    [
+     "Davos, 18. kuni 22. jaanuar",
+     "need neli piirangut suletud"
+    ],
+    [
+     "MWC Barcelona, 1. kuni 4. märts",
+     "piloodi tulemused"
+    ],
+    [
+     "NVIDIA GTC, 15. kuni 18. märts",
+     "keelemudeli kontrollitav vastus"
+    ]
+   ],
+   "how": "Kuidas.",
+   "done": "Valmis, kui",
+   "rem": "Mis jääb:",
+   "cards": [
+    [
+     "Märgata ühist mudelit",
+     "10. jaanuariks 2027",
+     "Kaks kontrollijat samal mudelil võivad koos eksida ja ikkagi lugeda kahe allikana.",
+     "Operaatorid märgivad registris, millist mudelit iga võti kasutab. Sama mudeli võtmed loetakse üheks allikaks, samuti võtmed, mille mudelit pole märgitud. Järgmise sammuna mõõdame teadaoleva vastusega küsimustel, kui sageli eri mudelid koos eksivad.",
+     "avalik test näitab, et kaks allkirja ühel mudelil ei anna Verified Fact.",
+     "valeandmeid mudeli kohta saab samade vigade järgi kahtlustada, kuid mitte alati tõestada."
+    ],
+    [
+     "Muuta sõltumatus kontrollitavaks",
+     "15. jaanuariks 2027",
+     "Sõltumatus tugineb sellele, mida register deklareerib, ja kokkumängu ei tuvastata.",
+     "Avaldame, kellele iga operaator kuulub, kus ta töötab ja kelle mudeleid ning andmeid kasutab. Operaatorid kinnitavad seda igal aastal. Nad saavad teadaoleva vastusega kontrollülesandeid ja me avaldame, kus nende vead kattuvad.",
+     "igal tootmisregistri operaatoril on avalik profiil ja operaatorid on saanud esimesed kontrollülesanded.",
+     "sõltumatust ei saa täielikult tõestada. Ettevaatlik kokkumäng üksikjuhtumil võib jääda märkamata."
+    ],
+    [
+     "Valida tase summa järgi",
+     "12. jaanuariks 2027",
+     "Kus otsustavad tõendid, nõutakse alati Verified Fact, olenemata summast.",
+     "Omanik määrab poliitikas astmed: millise summani milline tase on vajalik ja mitmelt sõltumatult operaatorilt. Väikeste summade puhul võib ta lubada Verified Fact'ist madalamat taset. Summa loetakse toimingust endast ja agent ei saa läve muuta. Perioodi koondlimiit takistab makse tükeldamist. Kui summa või valuuta on ebaselge, kehtib kõige rangem reegel.",
+     "astmepiiride, tükeldatud maksete ja tundmatute valuutade kood ja testid on avalikud.",
+     "milline lävi on mõistlik, otsustab omanik. Maksed vajavad iga summa puhul inimese nõusolekut."
+    ],
+    [
+     "Näidata kasutust väljaspool projekti",
+     "algus 15. jaanuaril 2027",
+     "Kõik võtmed on testvõtmed, ükski klient Gravitit ei kasuta ja välisauditit pole olnud.",
+     "12. jaanuariks loovad viis hoidjat tootmise juurvõtmed ja registri peavad allkirjastama vähemalt kolm. Alates 15. jaanuarist alustavad tööd kaks välist operaatorit ja piloot. Välisaudit algab kohe pärast tootmisvõtmete loomist.",
+     "tootmisvõtmed on olemas, kaks välist operaatorit on registris, piloot käib ja audiitori aruanne on avaldatud täies mahus.",
+     "alanud piloot ei tõesta veel oma väärtust. Selle tulemused, ka ebaõnnestumised, avaldame eraldi."
+    ]
+   ],
+   "w_h": "Töötage koos meiega",
+   "w_p": "Mida rohkem sõltumatuid osalejaid, seda tugevam kontroll.",
+   "w": [
+    [
+     "Operaatorid.",
+     "Käitage sõltumatut kontrollijat oma võtmega."
+    ],
+    [
+     "Teadlased.",
+     "Koostage kontrollküsimusi või leidke meie töös viga."
+    ],
+    [
+     "Organisatsioonid.",
+     "Katsetage ühte otsuseliiki varirežiimis, ilma mõjuta oma tegevusele."
+    ],
+    [
+     "Audiitorid ja rahastajad.",
+     "Aidake muuta välised ülevaatused regulaarseks."
+    ]
+   ],
+   "btn1": "Kirjutage meile",
+   "btn2": "Vaata koodi"
+  }
  },
  "sv": {
   "title": "Gravit: belägg innan en AI-agent agerar",
@@ -781,7 +1951,85 @@
   "x1": "Märka att två verifierare körs på samma modell. De kan ha fel tillsammans och ändå räknas som två källor.",
   "x2": "Bevisa oberoende. Det vilar på vad registret anger, och samordning upptäcks inte.",
   "x3": "Låta ägaren välja nivå per belopp. Där belägg avgör krävs alltid Verified Fact.",
-  "x4": "Visa användning utanför projektet. Alla nycklar är testnycklar, ingen kund använder det och ingen extern granskning har gjorts."
+  "x4": "Visa användning utanför projektet. Alla nycklar är testnycklar, ingen kund använder det och ingen extern granskning har gjorts.",
+  "plan": {
+   "h": "Vad Gravit inte kan ännu, och när det kommer att kunna",
+   "intro": "Varje begränsning har en metod och ett datum. Det är måldatum, inte löften. Om ett datum flyttas skriver vi det här.",
+   "path_h": "Vägen 2027",
+   "path": [
+    [
+     "Davos, 18 till 22 januari",
+     "dessa fyra begränsningar stängda"
+    ],
+    [
+     "MWC Barcelona, 1 till 4 mars",
+     "resultat från piloten"
+    ],
+    [
+     "NVIDIA GTC, 15 till 18 mars",
+     "ett verifierbart svar från en språkmodell"
+    ]
+   ],
+   "how": "Hur.",
+   "done": "Klart när",
+   "rem": "Vad som återstår:",
+   "cards": [
+    [
+     "Upptäcka en gemensam modell",
+     "senast 10 januari 2027",
+     "Två verifierare på samma modell kan ha fel tillsammans och ändå räknas som två källor.",
+     "Operatörerna anger i registret vilken modell varje nyckel använder. Nycklar på samma modell räknas som en källa, liksom nycklar utan angiven modell. Som nästa steg mäter vi, på frågor med kända svar, hur ofta olika modeller har fel tillsammans.",
+     "ett offentligt test visar att två signaturer på en modell inte ger ett Verified Fact.",
+     "en falsk uppgift om en modell kan misstänkas utifrån identiska fel, men inte alltid bevisas."
+    ],
+    [
+     "Göra oberoendet kontrollerbart",
+     "senast 15 januari 2027",
+     "Oberoendet vilar på vad registret anger, och samordning upptäcks inte.",
+     "Vi publicerar vem som äger varje operatör, var den körs och vems modeller och data den använder. Operatörerna bekräftar detta varje år. De får kontrolluppgifter med kända svar, och vi publicerar var deras fel sammanfaller.",
+     "varje operatör i produktionsregistret har en offentlig profil och operatörerna har fått de första kontrolluppgifterna.",
+     "oberoende kan inte bevisas fullt ut. Försiktig samordning i ett enskilt fall kan förbli oupptäckt."
+    ],
+    [
+     "Välja nivå efter belopp",
+     "senast 12 januari 2027",
+     "Där belägg avgör krävs alltid Verified Fact, oavsett belopp.",
+     "Ägaren sätter nivåer i policyn: upp till vilket belopp vilken nivå krävs och från hur många oberoende operatörer. För små belopp kan ägaren godta en nivå under Verified Fact. Beloppet läses från själva åtgärden och agenten kan inte ändra tröskeln. En total gräns per period hindrar att en betalning delas upp. Om belopp eller valuta är oklara gäller den strängaste regeln.",
+     "kod och tester för nivågränser, uppdelade betalningar och okända valutor är offentliga.",
+     "ägaren avgör vilken tröskel som är rimlig. Betalningar kräver mänskligt samtycke vid alla belopp."
+    ],
+    [
+     "Visa användning utanför projektet",
+     "börjar 15 januari 2027",
+     "Alla nycklar är testnycklar, ingen kund använder Gravit och ingen extern granskning har gjorts.",
+     "Senast 12 januari skapar fem innehavare produktionens rotnycklar, och minst tre måste signera registret. Från 15 januari börjar två externa operatörer och en pilot arbeta. Den externa granskningen börjar direkt efter att produktionsnycklarna har skapats.",
+     "produktionsnycklarna finns, två externa operatörer finns i registret, piloten pågår och granskarens rapport är publicerad i sin helhet.",
+     "en pilot som har startat bevisar ännu inte sitt värde. Vi publicerar resultaten separat, misslyckanden inräknade."
+    ]
+   ],
+   "w_h": "Arbeta med oss",
+   "w_p": "Ju fler oberoende deltagare, desto starkare kontroll.",
+   "w": [
+    [
+     "Operatörer.",
+     "Kör en oberoende verifierare med egen nyckel."
+    ],
+    [
+     "Forskare.",
+     "Skriv kontrollfrågor eller hitta ett fel i vårt arbete."
+    ],
+    [
+     "Organisationer.",
+     "Testa en typ av beslut i skuggläge, utan påverkan på verksamheten."
+    ],
+    [
+     "Granskare och finansiärer.",
+     "Hjälp till att göra externa granskningar regelbundna."
+    ]
+   ],
+   "btn1": "Kontakta oss",
+   "btn2": "Se koden"
+  }
  },
  "no": {
   "title": "Gravit: bevis før en KI-agent handler",
@@ -830,7 +2078,85 @@
   "x1": "Merke at to verifikatorer kjører på samme modell. De kan ta feil sammen og likevel telle som to kilder.",
   "x2": "Bevise uavhengighet. Den hviler på det registeret erklærer, og samarbeid oppdages ikke.",
   "x3": "La eieren velge nivå etter beløp. Der bevis avgjør, kreves alltid Verified Fact.",
-  "x4": "Vise bruk utenfor prosjektet. Alle nøkler er testnøkler, ingen kunde bruker det, og det har ikke vært ekstern revisjon."
+  "x4": "Vise bruk utenfor prosjektet. Alle nøkler er testnøkler, ingen kunde bruker det, og det har ikke vært ekstern revisjon.",
+  "plan": {
+   "h": "Hva Gravit ikke kan ennå, og når det vil kunne",
+   "intro": "Hver begrensning har en metode og en dato. Dette er måldatoer, ikke løfter. Hvis en dato flyttes, skriver vi det her.",
+   "path_h": "Veien i 2027",
+   "path": [
+    [
+     "Davos, 18. til 22. januar",
+     "disse fire begrensningene lukket"
+    ],
+    [
+     "MWC Barcelona, 1. til 4. mars",
+     "resultater fra piloten"
+    ],
+    [
+     "NVIDIA GTC, 15. til 18. mars",
+     "et verifiserbart svar fra en språkmodell"
+    ]
+   ],
+   "how": "Hvordan.",
+   "done": "Ferdig når",
+   "rem": "Hva som gjenstår:",
+   "cards": [
+    [
+     "Oppdage en felles modell",
+     "innen 10. januar 2027",
+     "To verifikatorer på samme modell kan ta feil sammen og likevel telle som to kilder.",
+     "Operatørene oppgir i registeret hvilken modell hver nøkkel bruker. Nøkler på samme modell teller som én kilde, og det samme gjør nøkler uten oppgitt modell. Som neste steg måler vi, på spørsmål med kjente svar, hvor ofte ulike modeller tar feil sammen.",
+     "en offentlig test viser at to signaturer på én modell ikke gir et Verified Fact.",
+     "en falsk opplysning om en modell kan mistenkes ut fra like feil, men ikke alltid bevises."
+    ],
+    [
+     "Gjøre uavhengighet etterprøvbar",
+     "innen 15. januar 2027",
+     "Uavhengighet hviler på det registeret erklærer, og samarbeid oppdages ikke.",
+     "Vi publiserer hvem som eier hver operatør, hvor den kjører og hvem sine modeller og data den bruker. Operatørene bekrefter dette hvert år. De får kontrolloppgaver med kjente svar, og vi publiserer hvor feilene deres sammenfaller.",
+     "hver operatør i produksjonsregisteret har en offentlig profil, og operatørene har fått de første kontrolloppgavene.",
+     "uavhengighet kan ikke bevises fullt ut. Forsiktig samarbeid i ett enkelt tilfelle kan gå ubemerket hen."
+    ],
+    [
+     "Velge nivå etter beløp",
+     "innen 12. januar 2027",
+     "Der bevis avgjør, kreves alltid Verified Fact, uansett beløp.",
+     "Eieren setter trinn i policyen: opp til hvilket beløp hvilket nivå trengs, og fra hvor mange uavhengige operatører. For små beløp kan eieren godta et nivå under Verified Fact. Beløpet leses fra selve handlingen, og agenten kan ikke endre terskelen. En samlet grense per periode hindrer at en betaling deles opp. Hvis beløp eller valuta er uklart, gjelder den strengeste regelen.",
+     "kode og tester for trinngrenser, oppdelte betalinger og ukjente valutaer er offentlige.",
+     "eieren avgjør hvilken terskel som er fornuftig. Betalinger krever menneskelig samtykke uansett beløp."
+    ],
+    [
+     "Vise bruk utenfor prosjektet",
+     "starter 15. januar 2027",
+     "Alle nøkler er testnøkler, ingen kunde bruker Gravit, og det har ikke vært ekstern revisjon.",
+     "Innen 12. januar lager fem innehavere produksjonens rotnøkler, og minst tre må signere registeret. Fra 15. januar begynner to eksterne operatører og en pilot å arbeide. Den eksterne revisjonen starter rett etter at produksjonsnøklene er laget.",
+     "produksjonsnøklene finnes, to eksterne operatører er i registeret, piloten pågår og revisorens rapport er publisert i sin helhet.",
+     "en pilot som har startet, beviser ennå ikke sin verdi. Vi publiserer resultatene for seg, feil inkludert."
+    ]
+   ],
+   "w_h": "Arbeid med oss",
+   "w_p": "Jo flere uavhengige deltakere, desto sterkere kontroll.",
+   "w": [
+    [
+     "Operatører.",
+     "Kjør en uavhengig verifikator med egen nøkkel."
+    ],
+    [
+     "Forskere.",
+     "Skriv kontrollspørsmål, eller finn en feil i arbeidet vårt."
+    ],
+    [
+     "Organisasjoner.",
+     "Test én type beslutning i skyggemodus, uten virkning på driften."
+    ],
+    [
+     "Revisorer og finansiører.",
+     "Hjelp til å gjøre eksterne gjennomganger regelmessige."
+    ]
+   ],
+   "btn1": "Kontakt oss",
+   "btn2": "Se koden"
+  }
  },
  "uk": {
   "title": "Gravit: докази до того, як агент ШІ діє",
@@ -879,7 +2205,85 @@
   "x1": "Помітити, що два верифікатори працюють на одній моделі. Вони можуть помилитися разом і все одно рахуватися як два джерела.",
   "x2": "Довести незалежність. Вона спирається на те, що заявляє реєстр, а змова не виявляється.",
   "x3": "Дозволити власнику обирати рівень залежно від суми. Де вирішують докази, завжди потрібен Verified Fact.",
-  "x4": "Показати використання поза проєктом. Усі ключі тестові, жоден клієнт ним не користується, зовнішнього аудиту не було."
+  "x4": "Показати використання поза проєктом. Усі ключі тестові, жоден клієнт ним не користується, зовнішнього аудиту не було.",
+  "plan": {
+   "h": "Чого Gravit поки не вміє і коли навчиться",
+   "intro": "Кожне обмеження має метод і строк. Це цільові строки, а не обіцянки. Якщо строк зсунеться, ми напишемо про це тут.",
+   "path_h": "Шлях у 2027 році",
+   "path": [
+    [
+     "Давос, з 18 по 22 січня",
+     "ці чотири обмеження закрито"
+    ],
+    [
+     "MWC Barcelona, з 1 по 4 березня",
+     "підсумки пілоту"
+    ],
+    [
+     "NVIDIA GTC, з 15 по 18 березня",
+     "перевірювана відповідь мовної моделі"
+    ]
+   ],
+   "how": "Як.",
+   "done": "Готово, коли",
+   "rem": "Що залишиться:",
+   "cards": [
+    [
+     "Помітити спільну модель",
+     "до 10 січня 2027",
+     "Два верифікатори на одній моделі можуть помилитися разом і все одно вважатися двома джерелами.",
+     "Оператор зазначить у реєстрі модель для кожного ключа. Ключі з однією моделлю вважатимуться одним джерелом, ключі без відомостей про модель теж. Наступним кроком виміряємо на питаннях із відомою відповіддю, як часто різні моделі помиляються разом.",
+     "відкритий тест показує: два підписи на одній моделі не дають Verified Fact.",
+     "неправдиві відомості про модель можна запідозрити за однаковими помилками, але не завжди довести."
+    ],
+    [
+     "Зробити незалежність перевірюваною",
+     "до 15 січня 2027",
+     "Незалежність спирається на те, що заявляє реєстр, а змова не виявляється.",
+     "Опублікуємо відомості про операторів: хто володіє оператором, де він працює, чиї моделі й дані використовує. Відомості підтверджуються щороку. Оператори отримуватимуть контрольні завдання з відомою відповіддю, а ми опублікуємо, де їхні помилки збігаються.",
+     "кожен оператор робочого реєстру має відкриту картку, а оператори отримали перші контрольні завдання.",
+     "повністю довести незалежність не можна. Обережна змова в одному випадку може залишитися непоміченою."
+    ],
+    [
+     "Обирати рівень залежно від суми",
+     "до 12 січня 2027",
+     "Там, де вирішують докази, завжди потрібен Verified Fact, хоч якою була б сума.",
+     "Власник задасть у політиці щаблі: до якої суми який рівень потрібен і скільки незалежних операторів. Для малих сум він зможе прийняти рівень нижче за Verified Fact. Сума береться із самої дії, і агент не може змінити поріг. Загальний ліміт за період не дасть подрібнити платіж. Якщо сума або валюта незрозуміла, діє найсуворіше правило.",
+     "відкриті код і тести на межі сум, подрібнення та невідому валюту.",
+     "який поріг розумний, вирішує власник. Згода людини на платежі потрібна за будь-якої суми."
+    ],
+    [
+     "Показати використання поза проєктом",
+     "початок 15 січня 2027",
+     "Усі ключі тестові, жоден клієнт не користується Gravit, зовнішнього аудиту не було.",
+     "До 12 січня п'ять власників створять робочі кореневі ключі, реєстр підписуватимуть щонайменше троє. З 15 січня починають роботу два зовнішні оператори й пілот. Зовнішній аудит починається одразу після створення робочих ключів.",
+     "робочі ключі створено, два зовнішні оператори внесені до реєстру, пілот триває, звіт аудитора опубліковано повністю.",
+     "початок пілоту ще не доводить користі. Його підсумки, зокрема невдачі, ми опублікуємо окремо."
+    ]
+   ],
+   "w_h": "Працюйте з нами",
+   "w_p": "Що більше незалежних учасників, то надійніша перевірка.",
+   "w": [
+    [
+     "Оператори.",
+     "Запустіть незалежний верифікатор зі своїм ключем."
+    ],
+    [
+     "Дослідники.",
+     "Складіть контрольні питання або знайдіть у нас помилку."
+    ],
+    [
+     "Організації.",
+     "Перевірте один вид рішень у тіньовому режимі, без впливу на роботу."
+    ],
+    [
+     "Аудитори та фонди.",
+     "Допоможіть зробити зовнішні перевірки регулярними."
+    ]
+   ],
+   "btn1": "Напишіть нам",
+   "btn2": "Відкрити код"
+  }
  },
  "be": {
   "title": "Gravit: доказы да таго, як агент ШІ дзейнічае",
@@ -928,7 +2332,85 @@
   "x1": "Заўважыць, што два верыфікатары працуюць на адной мадэлі. Яны могуць памыліцца разам і ўсё роўна лічыцца як дзве крыніцы.",
   "x2": "Даказаць незалежнасць. Яна абапіраецца на тое, што заяўляе рэестр, а змова не выяўляецца.",
   "x3": "Дазволіць уладальніку выбіраць узровень паводле сумы. Дзе вырашаюць доказы, заўсёды патрэбны Verified Fact.",
-  "x4": "Паказаць выкарыстанне па-за праектам. Усе ключы тэставыя, ніводзін кліент ім не карыстаецца, знешняга аўдыту не было."
+  "x4": "Паказаць выкарыстанне па-за праектам. Усе ключы тэставыя, ніводзін кліент ім не карыстаецца, знешняга аўдыту не было.",
+  "plan": {
+   "h": "Чаго Gravit пакуль не ўмее і калі навучыцца",
+   "intro": "Кожнае абмежаванне мае метад і тэрмін. Гэта мэтавыя тэрміны, а не абяцанні. Калі тэрмін зрушыцца, мы напішам пра гэта тут.",
+   "path_h": "Шлях у 2027 годзе",
+   "path": [
+    [
+     "Давос, з 18 па 22 студзеня",
+     "гэтыя чатыры абмежаванні закрыты"
+    ],
+    [
+     "MWC Barcelona, з 1 па 4 сакавіка",
+     "вынікі пілота"
+    ],
+    [
+     "NVIDIA GTC, з 15 па 18 сакавіка",
+     "правяральны адказ моўнай мадэлі"
+    ]
+   ],
+   "how": "Як.",
+   "done": "Гатова, калі",
+   "rem": "Што застанецца:",
+   "cards": [
+    [
+     "Заўважыць агульную мадэль",
+     "да 10 студзеня 2027",
+     "Два верыфікатары на адной мадэлі могуць памыліцца разам і ўсё роўна лічыцца дзвюма крыніцамі.",
+     "Аператар пазначыць у рэестры мадэль для кожнага ключа. Ключы з адной мадэллю будуць лічыцца адной крыніцай, ключы без звестак пра мадэль таксама. Наступным крокам вымераем на пытаннях з вядомым адказам, як часта розныя мадэлі памыляюцца разам.",
+     "адкрыты тэст паказвае: два подпісы на адной мадэлі не даюць Verified Fact.",
+     "ілжывыя звесткі пра мадэль можна западозрыць па аднолькавых памылках, але не заўсёды даказаць."
+    ],
+    [
+     "Зрабіць незалежнасць правяральнай",
+     "да 15 студзеня 2027",
+     "Незалежнасць абапіраецца на тое, што заяўляе рэестр, а змова не выяўляецца.",
+     "Апублікуем звесткі пра аператараў: хто валодае аператарам, дзе ён працуе, чые мадэлі і даныя выкарыстоўвае. Звесткі пацвярджаюцца кожны год. Аператары будуць атрымліваць кантрольныя заданні з вядомым адказам, а мы апублікуем, дзе іх памылкі супадаюць.",
+     "кожны аператар працоўнага рэестра мае адкрытую картку, а аператары атрымалі першыя кантрольныя заданні.",
+     "цалкам даказаць незалежнасць нельга. Асцярожная змова ў адным выпадку можа застацца незаўважанай."
+    ],
+    [
+     "Выбіраць узровень паводле сумы",
+     "да 12 студзеня 2027",
+     "Там, дзе вырашаюць доказы, заўсёды патрабуецца Verified Fact, якой бы ні была сума.",
+     "Уладальнік задасць у палітыцы прыступкі: да якой сумы які ўзровень патрэбны і колькі незалежных аператараў. Для малых сум ён зможа прыняць узровень ніжэй за Verified Fact. Сума бярэцца з самога дзеяння, і агент не можа змяніць парог. Агульны ліміт за перыяд не дасць раздрабніць плацёж. Калі сума або валюта незразумелая, дзейнічае самае строгае правіла.",
+     "адкрыты код і тэсты на межы сум, драбленне і невядомую валюту.",
+     "які парог разумны, вырашае ўладальнік. Згода чалавека на плацяжы патрэбна пры любой суме."
+    ],
+    [
+     "Паказаць выкарыстанне па-за праектам",
+     "пачатак 15 студзеня 2027",
+     "Усе ключы тэставыя, ніводзін кліент не карыстаецца Gravit, знешняга аўдыту не было.",
+     "Да 12 студзеня пяць трымальнікаў створаць працоўныя каранёвыя ключы, рэестр будуць падпісваць мінімум трое. З 15 студзеня пачынаюць працу два знешнія аператары і пілот. Знешні аўдыт пачынаецца адразу пасля стварэння працоўных ключоў.",
+     "працоўныя ключы створаны, два знешнія аператары ўнесены ў рэестр, пілот ідзе, справаздача аўдытара апублікавана цалкам.",
+     "пачатак пілота яшчэ не даказвае карысці. Яго вынікі, уключна з няўдачамі, мы апублікуем асобна."
+    ]
+   ],
+   "w_h": "Працуйце з намі",
+   "w_p": "Чым больш незалежных удзельнікаў, тым надзейнейшая праверка.",
+   "w": [
+    [
+     "Аператары.",
+     "Запусціце незалежны верыфікатар са сваім ключом."
+    ],
+    [
+     "Даследчыкі.",
+     "Складзіце кантрольныя пытанні або знайдзіце ў нас памылку."
+    ],
+    [
+     "Арганізацыі.",
+     "Праверце адзін від рашэнняў у ценявым рэжыме, без уплыву на працу."
+    ],
+    [
+     "Аўдытары і фонды.",
+     "Дапамажыце зрабіць знешнія праверкі рэгулярнымі."
+    ]
+   ],
+   "btn1": "Напішыце нам",
+   "btn2": "Адкрыць код"
+  }
  },
  "ru": {
   "title": "Gravit: доказательства до того, как агент ИИ действует",
@@ -977,7 +2459,85 @@
   "x1": "Заметить, что два верификатора работают на одной модели. Они могут ошибиться вместе и всё равно считаться двумя источниками.",
   "x2": "Доказать независимость. Она опирается на то, что заявляет реестр, а сговор не обнаруживается.",
   "x3": "Позволить владельцу выбирать уровень в зависимости от суммы. Там, где решают доказательства, всегда требуется Verified Fact.",
-  "x4": "Показать использование вне проекта. Все ключи тестовые, ни один клиент им не пользуется, внешнего аудита не было."
+  "x4": "Показать использование вне проекта. Все ключи тестовые, ни один клиент им не пользуется, внешнего аудита не было.",
+  "plan": {
+   "h": "Чего Gravit пока не умеет и когда научится",
+   "intro": "У каждого ограничения есть метод и срок. Это целевые сроки, а не обещания. Если срок сдвинется, мы напишем об этом здесь.",
+   "path_h": "Путь 2027",
+   "path": [
+    [
+     "Давос, с 18 по 22 января",
+     "эти четыре ограничения закрыты"
+    ],
+    [
+     "MWC Barcelona, с 1 по 4 марта",
+     "итоги пилота"
+    ],
+    [
+     "NVIDIA GTC, с 15 по 18 марта",
+     "проверяемый ответ языковой модели"
+    ]
+   ],
+   "how": "Как.",
+   "done": "Готово, когда",
+   "rem": "Что останется:",
+   "cards": [
+    [
+     "Заметить общую модель",
+     "до 10 января 2027",
+     "Два верификатора на одной модели могут ошибиться вместе и всё равно считаться двумя источниками.",
+     "Оператор укажет в реестре модель для каждого ключа. Ключи с одной моделью будут считаться одним источником, ключи без сведений о модели тоже. Следующим шагом измерим на вопросах с известным ответом, как часто ошибаются вместе разные модели.",
+     "открытый тест показывает: две подписи на одной модели не дают Verified Fact.",
+     "ложные сведения о модели можно заподозрить по одинаковым ошибкам, но не всегда доказать."
+    ],
+    [
+     "Сделать независимость проверяемой",
+     "до 15 января 2027",
+     "Независимость опирается на то, что заявляет реестр, а сговор не обнаруживается.",
+     "Опубликуем сведения об операторах: кто владеет оператором, где он работает, чьи модели и данные использует. Сведения подтверждаются каждый год. Операторы будут получать контрольные задания с известным ответом, а мы опубликуем, где их ошибки совпадают.",
+     "у каждого оператора рабочего реестра есть открытая карточка и операторы получили первые контрольные задания.",
+     "полностью доказать независимость нельзя. Осторожный сговор в одном случае может остаться незамеченным."
+    ],
+    [
+     "Выбирать уровень по сумме",
+     "до 12 января 2027",
+     "Там, где решают доказательства, всегда требуется Verified Fact, какой бы ни была сумма.",
+     "Владелец задаст в политике ступени: до какой суммы какой уровень нужен и сколько независимых операторов. Для малых сумм он сможет принять уровень ниже Verified Fact. Сумма берётся из самого действия, и агент не может изменить порог. Общий лимит за период не даст раздробить платёж. Если сумма или валюта непонятна, действует самое строгое правило.",
+     "открыты код и тесты на границы сумм, дробление и неизвестную валюту.",
+     "какой порог разумен, решает владелец. Согласие человека на платежи нужно при любой сумме."
+    ],
+    [
+     "Показать использование вне проекта",
+     "начало 15 января 2027",
+     "Все ключи тестовые, ни один клиент Gravit не пользуется, внешнего аудита не было.",
+     "До 12 января пять держателей создадут рабочие корневые ключи, реестр будут подписывать минимум трое. С 15 января начинают работу два внешних оператора и пилот. Внешний аудит начинается сразу после создания рабочих ключей.",
+     "рабочие ключи созданы, два внешних оператора внесены в реестр, пилот идёт, отчёт аудитора опубликован полностью.",
+     "начало пилота ещё не доказывает пользу. Его итоги, включая неудачи, мы опубликуем отдельно."
+    ]
+   ],
+   "w_h": "Работайте с нами",
+   "w_p": "Чем больше независимых участников, тем надёжнее проверка.",
+   "w": [
+    [
+     "Операторы.",
+     "Запустите независимый верификатор со своим ключом."
+    ],
+    [
+     "Исследователи.",
+     "Составьте контрольные вопросы или найдите у нас ошибку."
+    ],
+    [
+     "Организации.",
+     "Проверьте один вид решений в теневом режиме, без влияния на работу."
+    ],
+    [
+     "Аудиторы и фонды.",
+     "Помогите сделать внешние проверки регулярными."
+    ]
+   ],
+   "btn1": "Написать нам",
+   "btn2": "Открыть код"
+  }
  },
  "ja": {
   "title": "Gravit：AIエージェントが動く前の証拠",
@@ -1026,7 +2586,85 @@
   "x1": "2つの検証者が同じモデルで動いていることの検出。両者が一緒に誤っても、2つの情報源として数えられます。",
   "x2": "独立性の証明。独立性はレジストリの申告に基づいており、共謀は検出されません。",
   "x3": "金額ごとに所有者が水準を選ぶこと。証拠が判断する場面では、常にVerified Factが要求されます。",
-  "x4": "プロジェクト外での利用実績。鍵はすべてテスト鍵で、利用している顧客はおらず、外部監査も行われていません。"
+  "x4": "プロジェクト外での利用実績。鍵はすべてテスト鍵で、利用している顧客はおらず、外部監査も行われていません。",
+  "plan": {
+   "h": "Gravitにまだできないこと、そしていつできるようになるか",
+   "intro": "それぞれの制約に方法と期日があります。これは目標期日であり、約束ではありません。期日が動いた場合は、ここでお知らせします。",
+   "path_h": "2027年の道のり",
+   "path": [
+    [
+     "ダボス、1月18日から22日",
+     "この4つの制約を解消"
+    ],
+    [
+     "MWC Barcelona、3月1日から4日",
+     "パイロットの結果"
+    ],
+    [
+     "NVIDIA GTC、3月15日から18日",
+     "言語モデルの検証可能な回答"
+    ]
+   ],
+   "how": "方法。",
+   "done": "完了の条件：",
+   "rem": "残る課題：",
+   "cards": [
+    [
+     "共通モデルを見抜く",
+     "2027年1月10日まで",
+     "同じモデルで動く2つの検証者は一緒に誤りうるのに、2つの情報源として数えられます。",
+     "運営者は、各鍵が使うモデルをレジストリに記載します。同じモデルの鍵は1つの情報源として数え、モデルを記載していない鍵も同様に扱います。次の段階として、答えのわかっている質問で、異なるモデルがどれほど一緒に誤るかを測定します。",
+     "1つのモデル上の2つの署名ではVerified Factにならないことを公開テストが示すこと。",
+     "モデルについての虚偽の申告は、同一の誤りから疑うことはできても、常に証明できるとは限りません。"
+    ],
+    [
+     "独立性を検証可能にする",
+     "2027年1月15日まで",
+     "独立性はレジストリの申告に基づいており、共謀は検出されません。",
+     "各運営者の所有者、稼働場所、使用するモデルとデータの提供元を公開します。運営者は毎年これを確認します。答えのわかっている確認課題を受け取り、誤りが一致した箇所を私たちが公開します。",
+     "本番レジストリのすべての運営者に公開プロフィールがあり、運営者が最初の確認課題を受け取ったこと。",
+     "独立性を完全に証明することはできません。1件だけの慎重な共謀は見逃される可能性があります。"
+    ],
+    [
+     "金額に応じて水準を選ぶ",
+     "2027年1月12日まで",
+     "証拠が判断する場面では、金額にかかわらず常にVerified Factが求められます。",
+     "所有者はポリシーで段階を設定します。どの金額までどの水準が必要か、何人の独立した運営者が必要か、です。少額であれば、Verified Factより低い水準を認めることもできます。金額は操作そのものから読み取られ、エージェントは閾値を変更できません。期間ごとの合計上限により、支払いの分割を防ぎます。金額や通貨が不明確な場合は、最も厳しい規則が適用されます。",
+     "段階の境界、分割払い、不明な通貨についてのコードとテストが公開されていること。",
+     "どの閾値が妥当かは所有者が決めます。支払いには、金額にかかわらず人間の同意が必要です。"
+    ],
+    [
+     "プロジェクト外での利用を示す",
+     "2027年1月15日開始",
+     "鍵はすべてテスト鍵で、Gravitを使う顧客はおらず、外部監査も行われていません。",
+     "1月12日までに5人の保有者が本番のルート鍵を作成し、少なくとも3人がレジストリに署名します。1月15日から、2つの外部運営者とパイロットが稼働を始めます。外部監査は本番鍵の作成直後に始まります。",
+     "本番鍵が存在し、2つの外部運営者がレジストリに登録され、パイロットが稼働し、監査人の報告書が全文公開されていること。",
+     "パイロットが始まっただけでは、その価値はまだ証明されません。結果は失敗も含めて別途公開します。"
+    ]
+   ],
+   "w_h": "一緒に取り組みましょう",
+   "w_p": "独立した参加者が多いほど、検証は強くなります。",
+   "w": [
+    [
+     "運営者。",
+     "自分の鍵で独立した検証者を運用してください。"
+    ],
+    [
+     "研究者。",
+     "確認用の質問を作るか、私たちの仕事の誤りを見つけてください。"
+    ],
+    [
+     "組織。",
+     "1種類の判断を、業務に影響しないシャドーモードで試してください。"
+    ],
+    [
+     "監査人と資金提供者。",
+     "外部レビューを定期的なものにするためにご協力ください。"
+    ]
+   ],
+   "btn1": "お問い合わせ",
+   "btn2": "コードを見る"
+  }
  },
  "ko": {
   "title": "Gravit: AI 에이전트가 행동하기 전의 증거",
@@ -1075,6 +2713,84 @@
   "x1": "두 검증자가 같은 모델에서 실행되는지 알아차리기. 함께 틀릴 수 있는데도 두 출처로 계산됩니다.",
   "x2": "독립성 증명. 독립성은 레지스트리의 신고에 근거하며 담합은 탐지되지 않습니다.",
   "x3": "소유자가 금액별로 수준을 선택하게 하기. 증거가 결정하는 곳에서는 항상 Verified Fact가 요구됩니다.",
-  "x4": "프로젝트 밖에서의 사용 사례 제시. 모든 키는 테스트 키이고 사용하는 고객이 없으며 외부 감사도 없었습니다."
+  "x4": "프로젝트 밖에서의 사용 사례 제시. 모든 키는 테스트 키이고 사용하는 고객이 없으며 외부 감사도 없었습니다.",
+  "plan": {
+   "h": "Gravit이 아직 할 수 없는 것, 그리고 언제 할 수 있게 되는지",
+   "intro": "각 한계에는 방법과 기한이 있습니다. 이는 목표 기한이며 약속이 아닙니다. 기한이 바뀌면 여기에서 알려드립니다.",
+   "path_h": "2027년의 길",
+   "path": [
+    [
+     "다보스, 1월 18일부터 22일",
+     "이 네 가지 한계 해소"
+    ],
+    [
+     "MWC Barcelona, 3월 1일부터 4일",
+     "파일럿 결과"
+    ],
+    [
+     "NVIDIA GTC, 3월 15일부터 18일",
+     "언어 모델의 검증 가능한 답변"
+    ]
+   ],
+   "how": "방법.",
+   "done": "완료 조건:",
+   "rem": "남는 과제:",
+   "cards": [
+    [
+     "공유 모델 알아차리기",
+     "2027년 1월 10일까지",
+     "같은 모델에서 실행되는 두 검증자는 함께 틀릴 수 있는데도 두 출처로 계산됩니다.",
+     "운영자는 각 키가 사용하는 모델을 레지스트리에 기재합니다. 같은 모델의 키는 하나의 출처로 계산되며, 모델을 기재하지 않은 키도 마찬가지입니다. 다음 단계로, 답이 알려진 질문을 통해 서로 다른 모델이 얼마나 자주 함께 틀리는지 측정합니다.",
+     "공개 테스트가 한 모델에서 나온 두 서명으로는 Verified Fact가 되지 않음을 보여줄 때.",
+     "모델에 대한 허위 신고는 동일한 오류로 의심할 수는 있지만 항상 증명할 수는 없습니다."
+    ],
+    [
+     "독립성을 검증 가능하게 하기",
+     "2027년 1월 15일까지",
+     "독립성은 레지스트리의 신고에 근거하며, 담합은 탐지되지 않습니다.",
+     "각 운영자의 소유자, 운영 위치, 사용하는 모델과 데이터의 출처를 공개합니다. 운영자는 이를 매년 확인합니다. 답이 알려진 확인 과제를 받게 되며, 오류가 일치하는 부분을 저희가 공개합니다.",
+     "운영 레지스트리의 모든 운영자에게 공개 프로필이 있고, 운영자들이 첫 확인 과제를 받았을 때.",
+     "독립성은 완전히 증명할 수 없습니다. 단 한 건의 신중한 담합은 발견되지 않을 수 있습니다."
+    ],
+    [
+     "금액에 따라 수준 선택하기",
+     "2027년 1월 12일까지",
+     "증거가 결정하는 곳에서는 금액과 관계없이 항상 Verified Fact가 요구됩니다.",
+     "소유자는 정책에서 단계를 정합니다. 어느 금액까지 어떤 수준이 필요한지, 몇 명의 독립 운영자가 필요한지입니다. 소액에는 Verified Fact보다 낮은 수준을 허용할 수 있습니다. 금액은 작업 자체에서 읽으며, 에이전트는 기준값을 바꿀 수 없습니다. 기간별 총 한도로 결제 분할을 막습니다. 금액이나 통화가 불분명하면 가장 엄격한 규칙이 적용됩니다.",
+     "단계 경계, 분할 결제, 알 수 없는 통화에 대한 코드와 테스트가 공개될 때.",
+     "어떤 기준값이 합리적인지는 소유자가 정합니다. 결제에는 금액과 관계없이 사람의 동의가 필요합니다."
+    ],
+    [
+     "프로젝트 밖에서의 사용 보여주기",
+     "2027년 1월 15일 시작",
+     "모든 키는 테스트 키이며, Gravit을 사용하는 고객은 없고, 외부 감사도 없었습니다.",
+     "1월 12일까지 다섯 명의 보유자가 운영 루트 키를 만들며, 최소 세 명이 레지스트리에 서명해야 합니다. 1월 15일부터 외부 운영자 두 곳과 파일럿이 작업을 시작합니다. 외부 감사는 운영 키를 만든 직후에 시작됩니다.",
+     "운영 키가 존재하고, 외부 운영자 두 곳이 레지스트리에 있으며, 파일럿이 진행 중이고, 감사인의 보고서가 전문 공개될 때.",
+     "시작된 파일럿만으로는 아직 가치가 증명되지 않습니다. 결과는 실패를 포함해 따로 공개합니다."
+    ]
+   ],
+   "w_h": "함께 일해요",
+   "w_p": "독립적인 참여자가 많을수록 검증은 더 강해집니다.",
+   "w": [
+    [
+     "운영자.",
+     "자신의 키로 독립 검증자를 운영하세요."
+    ],
+    [
+     "연구자.",
+     "확인용 질문을 만들거나 저희 작업에서 오류를 찾아주세요."
+    ],
+    [
+     "조직.",
+     "한 가지 유형의 결정을 운영에 영향이 없는 섀도 모드로 시험해 보세요."
+    ],
+    [
+     "감사인과 후원자.",
+     "외부 검토가 정기적으로 이루어지도록 도와주세요."
+    ]
+   ],
+   "btn1": "문의하기",
+   "btn2": "코드 보기"
+  }
  }
 }

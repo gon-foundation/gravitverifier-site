@@ -205,6 +205,16 @@ nav li{white-space:nowrap}
 @media(max-width:560px){.gv .ev-q{grid-template-columns:minmax(0,1fr)}.gv .ev-q li{gap:4px;padding:14px 16px}.gv .ev-t{font-size:14px}.gv .ev-t th,.gv .ev-t td{padding:10px 6px;overflow-wrap:break-word}}
 @media(max-width:860px){.gv .ev{grid-template-columns:minmax(0,1fr);padding-top:40px}}
 </style>
+<style>
+.gv .plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 40px}
+.gv .plan-grid .tag{display:inline-block;margin:0 0 12px;white-space:normal}
+.gv .plan-grid .card p{margin:0 0 10px}
+.gv .plan-grid .card p:last-child{margin-bottom:0}
+.gv .plan-grid .card b{color:var(--text)}
+@media(max-width:860px){.gv .plan-grid{grid-template-columns:1fr}}
+.gv #plan .btns{margin-top:22px}
+</style>
+<style>.gv .path{list-style:none;padding:0;margin:18px 0 26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.gv .path li{border:1px solid var(--glow);border-radius:14px;padding:12px 16px}.gv .path b{display:block;font-size:15px}.gv .path span{color:var(--muted);font-size:14.5px}@media(max-width:860px){.gv .path{grid-template-columns:minmax(0,1fr)}}</style>
 </head>
 <body>
 <!-- Orbital background -->
@@ -317,14 +327,56 @@ nav li{white-space:nowrap}
   </table>
   <p class="ev-status">Skaičiuojama skalės pakopomis, ne kaip tikimybė. Taip pat lemia prieštaravimai, žmogaus sutikimas mokėjimams ir vienkartinis naudojimas.</p>
 </div>
-<div class="ev2">
-  <h2>Ko Gravit dar negali</h2>
+<div class="ev2" id="plan">
+  <h2>Ko Gravit dar negali ir kada galės</h2>
+  <p class="muted">Kiekvienas apribojimas turi metodą ir terminą. Tai tiksliniai terminai, ne pažadai. Jei terminas pasikeis, parašysime čia.</p>
+  <p class="kicker">Kelias 2027 metais</p><ol class="path"><li><b>Davosas, sausio 18 iki 22 d.</b><span>šie keturi apribojimai panaikinti</span></li><li><b>MWC Barcelona, kovo 1 iki 4 d.</b><span>pilotinio projekto rezultatai</span></li><li><b>NVIDIA GTC, kovo 15 iki 18 d.</b><span>patikrinamas kalbos modelio atsakymas</span></li></ol>
+  <div class="plan-grid">
+    <div class="card">
+      <h3>Pastebėti bendrą modelį</h3>
+      <span class="tag t-plan">iki 2027 m. sausio 10 d.</span>
+      <p>Du tikrintojai tuo pačiu modeliu gali kartu klysti ir vis tiek būti laikomi dviem šaltiniais.</p>
+      <p><b>Kaip.</b> Operatoriai registre nurodys, kokį modelį naudoja kiekvienas raktas. Raktai tuo pačiu modeliu bus laikomi vienu šaltiniu, kaip ir raktai be nurodyto modelio. Kitu žingsniu klausimais su žinomu atsakymu išmatuosime, kaip dažnai skirtingi modeliai klysta kartu.</p>
+      <p><b>Atlikta, kai</b> viešas testas rodo, kad du parašai tuo pačiu modeliu nesuteikia Verified Fact.</p>
+      <p><b>Kas lieka:</b> melagingą informaciją apie modelį galima įtarti iš vienodų klaidų, bet ne visada įrodyti.</p>
+    </div>
+    <div class="card">
+      <h3>Padaryti nepriklausomumą patikrinamą</h3>
+      <span class="tag t-plan">iki 2027 m. sausio 15 d.</span>
+      <p>Nepriklausomumas remiasi tuo, ką deklaruoja registras, o slaptas susitarimas neaptinkamas.</p>
+      <p><b>Kaip.</b> Paskelbsime, kam priklauso kiekvienas operatorius, kur jis veikia ir kieno modelius bei duomenis naudoja. Operatoriai tai patvirtina kasmet. Jie gaus kontrolines užduotis su žinomu atsakymu, o mes paskelbsime, kur jų klaidos sutampa.</p>
+      <p><b>Atlikta, kai</b> kiekvienas gamybinio registro operatorius turi viešą profilį, o operatoriai gavo pirmąsias kontrolines užduotis.</p>
+      <p><b>Kas lieka:</b> nepriklausomumo visiškai įrodyti neįmanoma. Atsargus slaptas susitarimas viename atvejyje gali likti nepastebėtas.</p>
+    </div>
+    <div class="card">
+      <h3>Rinktis lygį pagal sumą</h3>
+      <span class="tag t-plan">iki 2027 m. sausio 12 d.</span>
+      <p>Kur sprendžia įrodymai, visada reikalaujama Verified Fact, nesvarbu, kokia suma.</p>
+      <p><b>Kaip.</b> Savininkas politikoje nustatys pakopas: iki kokios sumos koks lygis reikalingas ir iš kiek nepriklausomų operatorių. Mažoms sumoms jis galės priimti lygį, žemesnį už Verified Fact. Suma nuskaitoma iš paties veiksmo, ir agentas negali pakeisti ribos. Bendras laikotarpio limitas neleidžia išskaidyti mokėjimo. Jei suma ar valiuta neaiški, taikoma griežčiausia taisyklė.</p>
+      <p><b>Atlikta, kai</b> pakopų ribų, išskaidytų mokėjimų ir nežinomų valiutų kodas ir testai yra vieši.</p>
+      <p><b>Kas lieka:</b> kokia riba protinga, sprendžia savininkas. Mokėjimams bet kokia suma reikia žmogaus sutikimo.</p>
+    </div>
+    <div class="card">
+      <h3>Parodyti naudojimą už projekto ribų</h3>
+      <span class="tag t-plan">pradžia 2027 m. sausio 15 d.</span>
+      <p>Visi raktai bandomieji, joks klientas nenaudoja Gravit, išorinio audito nebuvo.</p>
+      <p><b>Kaip.</b> Iki sausio 12 d. penki turėtojai sukurs gamybinius šakninius raktus, o registrą turi pasirašyti bent trys. Nuo sausio 15 d. darbą pradeda du išoriniai operatoriai ir pilotinis projektas. Išorinis auditas prasideda iškart sukūrus gamybinius raktus.</p>
+      <p><b>Atlikta, kai</b> gamybiniai raktai sukurti, du išoriniai operatoriai įtraukti į registrą, pilotinis projektas vyksta, o auditoriaus ataskaita paskelbta visa.</p>
+      <p><b>Kas lieka:</b> pradėtas pilotinis projektas dar neįrodo savo naudos. Jo rezultatus, įskaitant nesėkmes, paskelbsime atskirai.</p>
+    </div>
+  </div>
+  <h2>Dirbkite su mumis</h2>
+  <p class="muted">Kuo daugiau nepriklausomų dalyvių, tuo stipresnis patikrinimas.</p>
   <ul class="ev-l">
-    <li>Pastebėti, kad du tikrintojai veikia tuo pačiu modeliu. Jie gali kartu klysti ir vis tiek būti laikomi dviem šaltiniais.</li>
-    <li>Įrodyti nepriklausomumo. Jis remiasi tuo, ką deklaruoja registras, o slaptas susitarimas neaptinkamas.</li>
-    <li>Leisti savininkui pasirinkti lygį pagal sumą. Kur sprendžia įrodymai, visada reikalingas Verified Fact.</li>
-    <li>Parodyti naudojimo už projekto ribų. Visi raktai bandomieji, joks klientas jo nenaudoja ir išorinio audito nebuvo.</li>
+    <li><b>Operatoriai.</b> Paleiskite nepriklausomą tikrintoją su savo raktu.</li>
+    <li><b>Tyrėjai.</b> Parašykite kontrolinius klausimus arba raskite klaidą mūsų darbe.</li>
+    <li><b>Organizacijos.</b> Išbandykite vieną sprendimų tipą šešėliniu režimu, nepaveikdami savo veiklos.</li>
+    <li><b>Auditoriai ir rėmėjai.</b> Padėkite išorines peržiūras padaryti reguliarias.</li>
   </ul>
+  <div class="btns">
+    <a class="btn btn1" href="/lt/contact/">Parašykite mums</a>
+    <a class="btn btn2" href="https://github.com/gon-foundation">Žiūrėti kodą</a>
+  </div>
 </div>
 </div></main>
 <footer>

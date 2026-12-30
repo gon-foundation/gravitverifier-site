@@ -205,6 +205,16 @@ nav li{white-space:nowrap}
 @media(max-width:560px){.gv .ev-q{grid-template-columns:minmax(0,1fr)}.gv .ev-q li{gap:4px;padding:14px 16px}.gv .ev-t{font-size:14px}.gv .ev-t th,.gv .ev-t td{padding:10px 6px;overflow-wrap:break-word}}
 @media(max-width:860px){.gv .ev{grid-template-columns:minmax(0,1fr);padding-top:40px}}
 </style>
+<style>
+.gv .plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 40px}
+.gv .plan-grid .tag{display:inline-block;margin:0 0 12px;white-space:normal}
+.gv .plan-grid .card p{margin:0 0 10px}
+.gv .plan-grid .card p:last-child{margin-bottom:0}
+.gv .plan-grid .card b{color:var(--text)}
+@media(max-width:860px){.gv .plan-grid{grid-template-columns:1fr}}
+.gv #plan .btns{margin-top:22px}
+</style>
+<style>.gv .path{list-style:none;padding:0;margin:18px 0 26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.gv .path li{border:1px solid var(--glow);border-radius:14px;padding:12px 16px}.gv .path b{display:block;font-size:15px}.gv .path span{color:var(--muted);font-size:14.5px}@media(max-width:860px){.gv .path{grid-template-columns:minmax(0,1fr)}}</style>
 </head>
 <body>
 <!-- Orbital background -->
@@ -317,14 +327,56 @@ nav li{white-space:nowrap}
   </table>
   <p class="ev-status">Skaitīts skalas pakāpēs, nevis kā varbūtība. Izšķir arī pretrunas, cilvēka piekrišana maksājumiem un vienreizēja izmantošana.</p>
 </div>
-<div class="ev2">
-  <h2>Ko Gravit vēl nespēj</h2>
+<div class="ev2" id="plan">
+  <h2>Ko Gravit vēl nespēj un kad spēs</h2>
+  <p class="muted">Katram ierobežojumam ir metode un termiņš. Tie ir mērķa termiņi, nevis solījumi. Ja termiņš mainīsies, mēs to šeit pateiksim.</p>
+  <p class="kicker">Ceļš 2027. gadā</p><ol class="path"><li><b>Davosa, 18. līdz 22. janvāris</b><span>šie četri ierobežojumi novērsti</span></li><li><b>MWC Barcelona, 1. līdz 4. marts</b><span>pilotprojekta rezultāti</span></li><li><b>NVIDIA GTC, 15. līdz 18. marts</b><span>pārbaudāma valodas modeļa atbilde</span></li></ol>
+  <div class="plan-grid">
+    <div class="card">
+      <h3>Pamanīt kopīgu modeli</h3>
+      <span class="tag t-plan">līdz 2027. gada 10. janvārim</span>
+      <p>Divi pārbaudītāji uz viena modeļa var kļūdīties kopā un tomēr tikt skaitīti kā divi avoti.</p>
+      <p><b>Kā.</b> Operatori reģistrā norādīs, kādu modeli izmanto katra atslēga. Atslēgas uz viena modeļa skaitīsies kā viens avots, tāpat arī atslēgas bez norādīta modeļa. Nākamajā solī ar jautājumiem, kuru atbilde zināma, izmērīsim, cik bieži dažādi modeļi kļūdās kopā.</p>
+      <p><b>Gatavs, kad</b> publisks tests parāda, ka divi paraksti uz viena modeļa nedod Verified Fact.</p>
+      <p><b>Kas paliek:</b> nepatiesu informāciju par modeli var nojaust pēc vienādām kļūdām, bet ne vienmēr pierādīt.</p>
+    </div>
+    <div class="card">
+      <h3>Padarīt neatkarību pārbaudāmu</h3>
+      <span class="tag t-plan">līdz 2027. gada 15. janvārim</span>
+      <p>Neatkarība balstās uz to, ko deklarē reģistrs, un slepena vienošanās netiek atklāta.</p>
+      <p><b>Kā.</b> Publicēsim, kam pieder katrs operators, kur tas darbojas un kuru modeļus un datus izmanto. Operatori to apstiprina katru gadu. Viņi saņems kontroles uzdevumus ar zināmu atbildi, un mēs publicēsim, kur viņu kļūdas sakrīt.</p>
+      <p><b>Gatavs, kad</b> katram ražošanas reģistra operatoram ir publisks profils un operatori ir saņēmuši pirmos kontroles uzdevumus.</p>
+      <p><b>Kas paliek:</b> neatkarību nevar pilnībā pierādīt. Uzmanīga slepena vienošanās vienā gadījumā var palikt nepamanīta.</p>
+    </div>
+    <div class="card">
+      <h3>Izvēlēties līmeni pēc summas</h3>
+      <span class="tag t-plan">līdz 2027. gada 12. janvārim</span>
+      <p>Kur izšķir pierādījumi, vienmēr nepieciešams Verified Fact, neatkarīgi no summas.</p>
+      <p><b>Kā.</b> Īpašnieks politikā noteiks pakāpes: līdz kādai summai kāds līmenis vajadzīgs un no cik neatkarīgiem operatoriem. Mazām summām viņš varēs pieņemt līmeni zem Verified Fact. Summa tiek nolasīta no pašas darbības, un aģents nevar mainīt slieksni. Kopējs limits periodā neļauj sadalīt maksājumu. Ja summa vai valūta nav skaidra, piemēro stingrāko noteikumu.</p>
+      <p><b>Gatavs, kad</b> pakāpju robežu, sadalītu maksājumu un nezināmu valūtu kods un testi ir publiski.</p>
+      <p><b>Kas paliek:</b> kāds slieksnis ir saprātīgs, izlemj īpašnieks. Maksājumiem jebkurā summā vajadzīga cilvēka piekrišana.</p>
+    </div>
+    <div class="card">
+      <h3>Parādīt lietojumu ārpus projekta</h3>
+      <span class="tag t-plan">sākums 2027. gada 15. janvārī</span>
+      <p>Visas atslēgas ir testa atslēgas, neviens klients neizmanto Gravit, un ārēja audita nav bijis.</p>
+      <p><b>Kā.</b> Līdz 12. janvārim pieci turētāji izveidos ražošanas saknes atslēgas, un reģistru jāparaksta vismaz trim. No 15. janvāra darbu sāk divi ārēji operatori un pilotprojekts. Ārējais audits sākas uzreiz pēc ražošanas atslēgu izveides.</p>
+      <p><b>Gatavs, kad</b> ražošanas atslēgas ir izveidotas, divi ārēji operatori ir reģistrā, pilotprojekts notiek un auditora ziņojums ir publicēts pilnībā.</p>
+      <p><b>Kas paliek:</b> sākts pilotprojekts vēl nepierāda savu vērtību. Tā rezultātus, arī neveiksmes, publicēsim atsevišķi.</p>
+    </div>
+  </div>
+  <h2>Strādājiet ar mums</h2>
+  <p class="muted">Jo vairāk neatkarīgu dalībnieku, jo stiprāka pārbaude.</p>
   <ul class="ev-l">
-    <li>Pamanīt, ka divi pārbaudītāji darbojas uz viena modeļa. Tie var kļūdīties kopā un tomēr tikt skaitīti kā divi avoti.</li>
-    <li>Pierādīt neatkarību. Tā balstās uz to, ko deklarē reģistrs, un slepena vienošanās netiek atklāta.</li>
-    <li>Ļaut īpašniekam izvēlēties līmeni pēc summas. Kur izšķir pierādījumi, vienmēr nepieciešams Verified Fact.</li>
-    <li>Parādīt lietojumu ārpus projekta. Visas atslēgas ir testa atslēgas, neviens klients to neizmanto, un ārēja audita nav bijis.</li>
+    <li><b>Operatori.</b> Darbiniet neatkarīgu pārbaudītāju ar savu atslēgu.</li>
+    <li><b>Pētnieki.</b> Uzrakstiet kontroles jautājumus vai atrodiet kļūdu mūsu darbā.</li>
+    <li><b>Organizācijas.</b> Izmēģiniet vienu lēmumu veidu ēnas režīmā, neietekmējot darbību.</li>
+    <li><b>Auditori un finansētāji.</b> Palīdziet padarīt ārējās pārbaudes regulāras.</li>
   </ul>
+  <div class="btns">
+    <a class="btn btn1" href="/lv/contact/">Rakstiet mums</a>
+    <a class="btn btn2" href="https://github.com/gon-foundation">Skatīt kodu</a>
+  </div>
 </div>
 </div></main>
 <footer>

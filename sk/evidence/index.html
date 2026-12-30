@@ -205,6 +205,16 @@ nav li{white-space:nowrap}
 @media(max-width:560px){.gv .ev-q{grid-template-columns:minmax(0,1fr)}.gv .ev-q li{gap:4px;padding:14px 16px}.gv .ev-t{font-size:14px}.gv .ev-t th,.gv .ev-t td{padding:10px 6px;overflow-wrap:break-word}}
 @media(max-width:860px){.gv .ev{grid-template-columns:minmax(0,1fr);padding-top:40px}}
 </style>
+<style>
+.gv .plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 40px}
+.gv .plan-grid .tag{display:inline-block;margin:0 0 12px;white-space:normal}
+.gv .plan-grid .card p{margin:0 0 10px}
+.gv .plan-grid .card p:last-child{margin-bottom:0}
+.gv .plan-grid .card b{color:var(--text)}
+@media(max-width:860px){.gv .plan-grid{grid-template-columns:1fr}}
+.gv #plan .btns{margin-top:22px}
+</style>
+<style>.gv .path{list-style:none;padding:0;margin:18px 0 26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.gv .path li{border:1px solid var(--glow);border-radius:14px;padding:12px 16px}.gv .path b{display:block;font-size:15px}.gv .path span{color:var(--muted);font-size:14.5px}@media(max-width:860px){.gv .path{grid-template-columns:minmax(0,1fr)}}</style>
 </head>
 <body>
 <!-- Orbital background -->
@@ -317,14 +327,56 @@ nav li{white-space:nowrap}
   </table>
   <p class="ev-status">Počíta sa v stupňoch škály, nie ako pravdepodobnosť. Rozhodujú aj rozpory, ľudský súhlas s platbami a jednorazové použitie.</p>
 </div>
-<div class="ev2">
-  <h2>Čo Gravit zatiaľ nevie</h2>
+<div class="ev2" id="plan">
+  <h2>Čo Gravit zatiaľ nevie a kedy to bude vedieť</h2>
+  <p class="muted">Každé obmedzenie má metódu a termín. Sú to cieľové termíny, nie sľuby. Ak sa termín posunie, napíšeme to tu.</p>
+  <p class="kicker">Cesta v roku 2027</p><ol class="path"><li><b>Davos, 18. až 22. januára</b><span>tieto štyri obmedzenia uzavreté</span></li><li><b>MWC Barcelona, 1. až 4. marca</b><span>výsledky pilotu</span></li><li><b>NVIDIA GTC, 15. až 18. marca</b><span>overiteľná odpoveď jazykového modelu</span></li></ol>
+  <div class="plan-grid">
+    <div class="card">
+      <h3>Zistiť zdieľaný model</h3>
+      <span class="tag t-plan">do 10. januára 2027</span>
+      <p>Dvaja overovatelia na rovnakom modeli sa môžu mýliť spoločne a aj tak sa počítať ako dva zdroje.</p>
+      <p><b>Ako.</b> Operátori uvedú v registri, aký model každý kľúč používa. Kľúče na rovnakom modeli sa budú počítať ako jeden zdroj, rovnako ako kľúče bez uvedeného modelu. Ďalším krokom zmeriame na otázkach so známou odpoveďou, ako často sa rôzne modely mýlia spoločne.</p>
+      <p><b>Hotové, keď</b> verejný test ukazuje, že dva podpisy na jednom modeli nedávajú Verified Fact.</p>
+      <p><b>Čo zostáva:</b> nepravdivý údaj o modeli možno podozrievať podľa zhodných chýb, ale nie vždy dokázať.</p>
+    </div>
+    <div class="card">
+      <h3>Urobiť nezávislosť overiteľnou</h3>
+      <span class="tag t-plan">do 15. januára 2027</span>
+      <p>Nezávislosť stojí na tom, čo deklaruje register, a tajná dohoda sa nezisťuje.</p>
+      <p><b>Ako.</b> Zverejníme, kto vlastní každého operátora, kde beží a čie modely a dáta používa. Operátori to každý rok potvrdzujú. Dostanú kontrolné úlohy so známou odpoveďou a my zverejníme, kde sa ich chyby zhodujú.</p>
+      <p><b>Hotové, keď</b> každý operátor produkčného registra má verejný profil a operátori dostali prvé kontrolné úlohy.</p>
+      <p><b>Čo zostáva:</b> nezávislosť nemožno úplne dokázať. Opatrná tajná dohoda v jedinom prípade môže zostať nepovšimnutá.</p>
+    </div>
+    <div class="card">
+      <h3>Voliť úroveň podľa sumy</h3>
+      <span class="tag t-plan">do 12. januára 2027</span>
+      <p>Kde rozhodujú dôkazy, vyžaduje sa vždy Verified Fact, bez ohľadu na sumu.</p>
+      <p><b>Ako.</b> Vlastník nastaví v politike stupne: do akej sumy je potrebná aká úroveň a od koľkých nezávislých operátorov. Pri malých sumách môže prijať úroveň nižšiu ako Verified Fact. Suma sa číta zo samotnej akcie a agent nemôže zmeniť prah. Celkový limit za obdobie bráni rozdeleniu platby. Ak je suma alebo mena nejasná, platí najprísnejšie pravidlo.</p>
+      <p><b>Hotové, keď</b> kód a testy pre hranice stupňov, delené platby a neznáme meny sú verejné.</p>
+      <p><b>Čo zostáva:</b> aký prah je rozumný, rozhoduje vlastník. Platby vyžadujú ľudský súhlas pri akejkoľvek sume.</p>
+    </div>
+    <div class="card">
+      <h3>Ukázať použitie mimo projektu</h3>
+      <span class="tag t-plan">začína 15. januára 2027</span>
+      <p>Všetky kľúče sú testovacie, žiadny zákazník Gravit nepoužíva a externý audit nebol.</p>
+      <p><b>Ako.</b> Do 12. januára päť držiteľov vytvorí produkčné koreňové kľúče a najmenej traja musia podpísať register. Od 15. januára začnú pracovať dvaja externí operátori a pilot. Externý audit začína hneď po vytvorení produkčných kľúčov.</p>
+      <p><b>Hotové, keď</b> produkčné kľúče existujú, dvaja externí operátori sú v registri, pilot beží a správa audítora je zverejnená celá.</p>
+      <p><b>Čo zostáva:</b> začatý pilot ešte nedokazuje svoju hodnotu. Jeho výsledky vrátane neúspechov zverejníme osobitne.</p>
+    </div>
+  </div>
+  <h2>Pracujte s nami</h2>
+  <p class="muted">Čím viac nezávislých účastníkov, tým silnejšia kontrola.</p>
   <ul class="ev-l">
-    <li>Zistiť, že dvaja overovatelia bežia na rovnakom modeli. Môžu sa mýliť spoločne a aj tak sa počítať ako dva zdroje.</li>
-    <li>Dokázať nezávislosť. Opiera sa o to, čo deklaruje register, a tajná dohoda sa nezisťuje.</li>
-    <li>Nechať vlastníka zvoliť úroveň podľa sumy. Kde rozhodujú dôkazy, vyžaduje sa vždy Verified Fact.</li>
-    <li>Ukázať použitie mimo projektu. Všetky kľúče sú testovacie, žiadny zákazník to nepoužíva a externý audit nebol.</li>
+    <li><b>Operátori.</b> Prevádzkujte nezávislý overovateľ s vlastným kľúčom.</li>
+    <li><b>Výskumníci.</b> Napíšte kontrolné otázky alebo nájdite chybu v našej práci.</li>
+    <li><b>Organizácie.</b> Vyskúšajte jeden typ rozhodnutí v tieňovom režime, bez vplyvu na prevádzku.</li>
+    <li><b>Audítori a donori.</b> Pomôžte, aby externé kontroly boli pravidelné.</li>
   </ul>
+  <div class="btns">
+    <a class="btn btn1" href="/sk/contact/">Napíšte nám</a>
+    <a class="btn btn2" href="https://github.com/gon-foundation">Zobraziť kód</a>
+  </div>
 </div>
 </div></main>
 <footer>
