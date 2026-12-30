@@ -5,6 +5,7 @@ Source of https://gravitverifier.space: the pages in 22 languages, the API docum
 ## Layout
 
 - `index.html`, `<lang>/`: the site pages; `docs/`: API documentation; `contact/`: contact page.
+- `evidence/`, `de/evidence/`, `fr/evidence/`, `it/evidence/`: the chapter on the gap between claim and evidence, built by `tools/make_evidence_page.py` from `tools/evidence_texts.json` and the shell of the start pages.
 - `sandbox/`: the in-browser verifier. `sandbox/bundle.json` holds the verifier sources at a pinned release tag, with a SHA-256 for every file, so anyone can compare it with https://github.com/gon-foundation/verifier.
 - `tools/make_sandbox_bundle.py`: builds `sandbox/bundle.json` from a verifier checkout:
 
